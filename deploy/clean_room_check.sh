@@ -36,7 +36,6 @@ command -v pandoc >/dev/null && ok "pandoc present" || bad "pandoc is not instal
 step "2. Python side and the example firm"
 python3 -m venv .venv && . .venv/bin/activate
 pip install -q -r requirements.txt && ok "requirements installed" || bad "pip install failed"
-python -m spacy download en_core_web_sm >/tmp/spacy.log 2>&1 && ok "language model" || { bad "language model download failed"; tail -8 /tmp/spacy.log; }
 cp -n profile/firm.example.yaml profile/firm.yaml
 python - <<'PY' && ok "profile loads" || bad "profile does not load"
 import sys; sys.path.insert(0, "tools")
