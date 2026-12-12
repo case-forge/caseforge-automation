@@ -1,0 +1,67 @@
+---
+- name: "[caseforge] amend_board skipped for this box"
+  ansible.builtin.debug:
+    msg: "[caseforge] Skipping amend-board: amend_board_enabled is not set for this host."
+  when: not (amend_board_enabled | bool)
+
+- name: The encrypted data volume is mounted
+  ansible.builtin.command: "mountpoint -q {{ amend_board_volume_mount }}"
+  changed_when: false
+  when: amend_board_enabled | bool
+
+- name: Group for the amendment board service
+  ansible.builtin.group:
+    name: "{{ amend_board_group }}"
+    system: true
+  when: amend_board_enabled | bool
+
+- name: User for the amendment board service
+  ansible.builtin.user:
+    name: "{{ amend_board_user }}"
+    group: "{{ amend_board_group }}"
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+  when: amend_board_enabled | bool
+
+- name: Read the encrypted mount root's ACL
+  ansible.builtin.command: "getfacl -p {{ amend_board_volume_mount }}"
+  register: amend_board_acl_before
+  changed_when: false
+  check_mode: false
+  when: amend_board_enabled | bool
+
+- name: Let the amendment board user pass through the encrypted mount root, and nothing more
+  ansible.builtin.command: "setfacl -m u:{{ amend_board_user }}:--x {{ amend_board_volume_mount }}"
+  register: amend_board_traverse_acl
+  changed_when: "('user:' ~ amend_board_user ~ ':--x') not in (amend_board_acl_before.stdout | default(''))"
+  when: amend_board_enabled | bool
+
+- name: Store folder on the encrypted volume
+  ansible.builtin.file:
+    path: "{{ amend_board_data_dir }}"
+    state: directory
+    owner: "{{ amend_board_user }}"
+    group: "{{ amend_board_group }}"
+    mode: "2770"
+  when: amend_board_enabled | bool
+
+- name: The store file, owned by the service
+  ansible.builtin.file:
+    path: "{{ amend_board_store }}"
+    state: touch
+    owner: "{{ amend_board_user }}"
+    group: "{{ amend_board_group }}"
+    mode: "0660"
+    modification_time: preserve
+    access_time: preserve
+  when: amend_board_enabled | bool
+
+- name: Program folder
+  ansible.builtin.file:
+    path: "{{ amend_board_app_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: amend_board_enabled | bool

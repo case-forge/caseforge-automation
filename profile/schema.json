@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caseforge.uk/schemas/firm-profile/v1.json",
+  "title": "CaseForge firm profile",
+  "description": "One firm's identity and layout: names, domains, folder books, storage roots, vault name, hostnames and the firm details court forms print. Never secrets: a vault is named here, its values stay in the vault.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_version",
+    "firm_name",
+    "mail_domains",
+    "web_domains",
+    "workers",
+    "legal_aid_worker",
+    "folder_books",
+    "worker_books",
+    "shared_books",
+    "auto_books",
+    "casework_books",
+    "library_root",
+    "closed_library_root",
+    "onedrive_root_name",
+    "sharepoint_site_id",
+    "key_vault_name",
+    "access_team_domain",
+    "hostnames",
+    "legal_rep_name",
+    "legal_rep_firm",
+    "legal_rep_address_building",
+    "legal_rep_address_line2",
+    "legal_rep_address_town",
+    "legal_rep_address_county",
+    "legal_rep_postcode",
+    "legal_rep_dx",
+    "legal_rep_phone",
+    "legal_rep_email",
+    "pba_number",
+    "statement_of_truth_signer",
+    "statement_of_truth_firm",
+    "statement_of_truth_position",
+    "firm_short_name",
+    "protective_orders_book",
+    "local_model_url",
+    "backup_folder",
+    "common_documents_book",
+    "unsorted_attendance_book",
+    "office_street",
+    "office_town",
+    "office_postcode",
+    "email_heading"
+  ],
+  "$defs": {
+    "domain": {
+      "type": "string",
+      "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+    },
+    "nonEmptyName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "uniqueNames": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyName"
+      }
+    },
+    "uniqueNamesOrNone": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyName"
+      }
+    },
+    "optionalText": {
+      "type": "string",
+      "pattern": "^(\\S(.*\\S)?)?$"
+    },
+    "email": {
+      "type": "string",
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$"
+    }
+  },
+  "properties": {
+    "profile_version": {
+      "description": "Schema version this profile is written against.",
+      "const": 1
+    },
+    "firm_name": {
+      "description": "The firm's full trading name, as it appears on letters and envelopes.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "mail_domains": {
+      "description": "Domains the firm's own mailboxes send from; mail from these is internal.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/domain"
+      }
+    },
+    "web_domains": {
+      "description": "Domains the firm's web apps and signing service are served on.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/domain"
+      }
+    },
+    "workers": {
+      "description": "First names of the firm's people, in display order.",
+      "$ref": "#/$defs/uniqueNames"
+    },
+    "legal_aid_worker": {
+      "description": "The worker (one of workers) who asks the Legal Aid Agency for a client's means link.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "folder_books": {
+      "description": "Top-level matter folders (books) under library_root that hold live client matters.",
+      "$ref": "#/$defs/uniqueNames"
+    },
+    "worker_books": {
+      "description": "Each worker's own book: worker first name (one of workers) to the folder book (one of folder_books) their clients' folders sit directly in, in display order.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/nonEmptyName"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/nonEmptyName"
+      }
+    },
+    "shared_books": {
+      "description": "Folder books (each one of folder_books) that nobody owns: a client in one is assigned to no one by that fact. May be empty.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "auto_books": {
+      "description": "Workers (each a key of worker_books) whose own books the auto scan watches. May be empty.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "casework_books": {
+      "description": "Workers (each a key of worker_books) whose own book is a casework root that mail is filed against: mail filed there carries the worker's name. May be empty.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "library_root": {
+      "description": "Path of the live client-files library inside the drive, relative to its root, with no leading or trailing slash.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/](.*[^/])?$"
+    },
+    "closed_library_root": {
+      "description": "Path of the closed client-files library, in the same form as library_root.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/](.*[^/])?$"
+    },
+    "onedrive_root_name": {
+      "description": "Name of the synced OneDrive/SharePoint root folder on a desktop.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "sharepoint_site_id": {
+      "description": "Graph site id of the SharePoint site holding the library: host,site-guid,web-guid.",
+      "type": "string",
+      "pattern": "^[a-z0-9.-]+\\.sharepoint\\.com,[0-9a-f-]{36},[0-9a-f-]{36}$"
+    },
+    "key_vault_name": {
+      "description": "Azure Key Vault name (not URL) holding the deployment's secrets.",
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9-]{1,22}[a-zA-Z0-9]$"
+    },
+    "access_team_domain": {
+      "description": "Cloudflare Access team domain that signs the apps' identity tokens.",
+      "$ref": "#/$defs/domain"
+    },
+    "hostnames": {
+      "description": "Public hostnames of the firm's apps.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crm",
+        "chat",
+        "sign"
+      ],
+      "properties": {
+        "crm": {
+          "$ref": "#/$defs/domain"
+        },
+        "chat": {
+          "$ref": "#/$defs/domain"
+        },
+        "sign": {
+          "$ref": "#/$defs/domain"
+        },
+        "demo": {
+          "$ref": "#/$defs/domain"
+        },
+        "amend": {
+          "description": "The client amend page (statements sent for the client to correct). Optional.",
+          "$ref": "#/$defs/domain"
+        },
+        "pictures": {
+          "description": "The picture host that serves the logo and images linked from emails and pages. Optional.",
+          "$ref": "#/$defs/domain"
+        },
+        "export_board": {
+          "description": "The referral partner's status (export) board. Optional.",
+          "$ref": "#/$defs/domain"
+        }
+      }
+    },
+    "legal_rep_name": {
+      "description": "The legal representative named on court forms (FL401 2.11).",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "legal_rep_firm": {
+      "description": "The firm's name as court forms print it in the representative block (FL401 2.12).",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "legal_rep_address_building": {
+      "description": "Firm address: building and street (FL401 2.13).",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "legal_rep_address_line2": {
+      "description": "Firm address: second line, or empty.",
+      "$ref": "#/$defs/optionalText"
+    },
+    "legal_rep_address_town": {
+      "description": "Firm address: town or city.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "legal_rep_address_county": {
+      "description": "Firm address: county, or empty.",
+      "$ref": "#/$defs/optionalText"
+    },
+    "legal_rep_postcode": {
+      "description": "Firm address: postcode. A form whose postcode box takes seven characters gets it without the space.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "legal_rep_dx": {
+      "description": "The firm's DX number, or empty.",
+      "$ref": "#/$defs/optionalText"
+    },
+    "legal_rep_phone": {
+      "description": "The legal representative's phone number (FL401 2.14).",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "pba_number": {
+      "description": "The firm's court-fee Payment by Account (PBA) number, as it is quoted to the court, or empty when the firm has none.",
+      "$ref": "#/$defs/optionalText"
+    },
+    "legal_rep_email": {
+      "description": "The legal representative's email address (FL401 2.15).",
+      "type": "string",
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    "statement_of_truth_signer": {
+      "description": "Full name of the person who signs the statement of truth for the applicant.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "statement_of_truth_firm": {
+      "description": "The firm's name as the statement of truth prints it.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "statement_of_truth_position": {
+      "description": "The signer's position or office held.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "firm_short_name": {
+      "description": "The short form of the firm's name used in running prose, such as model prompts.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "protective_orders_book": {
+      "description": "The folder book (one of folder_books) that holds protective-order matters.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "local_model_url": {
+      "description": "Base URL of the self-hosted llama.cpp server, scheme, host and optional port, with no trailing slash.",
+      "type": "string",
+      "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$"
+    },
+    "backup_folder": {
+      "description": "Drive folder that nightly backups upload to, relative to the drive root, with no leading or trailing slash.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/](.*[^/])?$"
+    },
+    "common_documents_book": {
+      "description": "Top-level folder under library_root holding the stock documents copied into client folders.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "unsorted_attendance_book": {
+      "description": "Top-level folder under library_root for attendance notes whose client has no notes folder yet.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "office_street": {
+      "description": "Office address as letters and statements write it in running text: building and street, in ordinary case.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "office_town": {
+      "description": "Office address: town or city, in ordinary case.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "office_postcode": {
+      "description": "Office address: postcode, with its space.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "email_heading": {
+      "description": "The heading printed at the top of an email rendered to PDF for the file.",
+      "$ref": "#/$defs/nonEmptyName"
+    },
+    "index_extra_roots": {
+      "description": "Folders outside the live books that the folder index also reads: name to the folder it sits in. Optional.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/nonEmptyName"
+      }
+    },
+    "index_on_demand_books": {
+      "description": "Roots (books or extra roots) the scheduled refreshes skip; refreshed only when asked for by name. Optional.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "index_full_books": {
+      "description": "Roots the nightly full rebuild covers; every other root is kept current by the delta refresh alone. Empty or absent means all roots. Optional.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "index_high_priority_books": {
+      "description": "Roots the folder index handles first and can refresh on their own faster schedule (--tier high). Optional.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "index_split_books": {
+      "description": "Roots too large to rebuild in one go: the rolling refresh rebuilds them one client folder at a time, the oldest first. Optional.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "index_rolling_percent": {
+      "description": "Share of each split root's client folders the rolling refresh rebuilds per run. Optional; 10 when absent.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "index_discover_under": {
+      "description": "Parent folders whose sub-folders can be refreshed by name without being configured, never on a schedule. Optional.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "portal_filing_mailboxes": {
+      "description": "Mailboxes, besides the main one, that receive the court service's own confirmations (\"Application submitted\") because a person files through the court's online service under their own login. Read only, searched for those confirmations and nothing else. Optional.",
+      "$ref": "#/$defs/uniqueNamesOrNone"
+    },
+    "portal_defaults": {
+      "description": "The answers the firm gives the court portal's pages every time, shown pre-filled in the Portal tab. One block per application type (fl401, c100); a key the record answers itself is overridden by the record. Edit here, not in code. Optional.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        }
+      }
+    },
+    "firm_initials": {
+      "description": "The firm's initials as running text and labels print them (a reference prefix, a calendar's name). Optional.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9&]{1,12}$"
+    },
+    "shared_mailbox": {
+      "description": "The firm's main shared mailbox (UPN) that the tools read and draft in. Optional.",
+      "$ref": "#/$defs/email"
+    },
+    "internal_sender_address": {
+      "description": "The address a firm sender in Exchange's internal (legacy DN) form is read as wherever an address is matched by domain. Optional.",
+      "$ref": "#/$defs/email"
+    },
+    "signing": {
+      "description": "The e-signature service and the firm's values around it. Optional.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "description": "Which signing service the tools talk to, by name (documenso).",
+          "$ref": "#/$defs/slug"
+        },
+        "notify_from": {
+          "description": "The one address the signing service sends its notification email from.",
+          "$ref": "#/$defs/email"
+        },
+        "user_agent_contact": {
+          "description": "The contact address put in the User-Agent of requests to the signing service.",
+          "$ref": "#/$defs/email"
+        }
+      }
+    },
+    "referral_partners": {
+      "description": "Organisations that refer clients to the firm, each with the labels and stored values the tools use for it. Sender addresses stay in context/email-routing-rules.json. Optional.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "display_name", "route_label"],
+        "properties": {
+          "key": {
+            "description": "A stable lower-case key for the partner, such as its name in lower case with hyphens.",
+            "$ref": "#/$defs/slug"
+          },
+          "display_name": {
+            "description": "The partner's name as people read it.",
+            "$ref": "#/$defs/nonEmptyName"
+          },
+          "route_label": {
+            "description": "The mail route label for the partner's mail (a stored value: consumers match on it).",
+            "$ref": "#/$defs/nonEmptyName"
+          },
+          "intake_sources": {
+            "description": "The intake_source values the intake writes to the client record for this partner (stored values).",
+            "$ref": "#/$defs/uniqueNamesOrNone"
+          },
+          "subject_prefix": {
+            "description": "The words a referral email's subject starts with, before a dash; matched case-insensitively with any spacing between the words.",
+            "$ref": "#/$defs/nonEmptyName"
+          },
+          "folder_book": {
+            "description": "The folder book (one of folder_books) the partner's referrals are kept in.",
+            "$ref": "#/$defs/nonEmptyName"
+          },
+          "intake_log": {
+            "description": "The telemetry folder the partner's intake writes its log in.",
+            "$ref": "#/$defs/nonEmptyName"
+          },
+          "fetch": {
+            "description": "What the fetch step takes from a referral email: its attachments, and links to which file hosts.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "attachments": { "type": "boolean" },
+              "links": { "$ref": "#/$defs/uniqueNamesOrNone" }
+            }
+          }
+        }
+      }
+    },
+    "process_server": {
+      "description": "Who serves the firm's papers. When the process server is also a referral partner, referral_partner names its key. Optional.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyName"
+        },
+        "referral_partner": {
+          "$ref": "#/$defs/slug"
+        }
+      }
+    },
+    "instructed_chambers_domains": {
+      "description": "Mail domains of the barristers' chambers the firm instructs by name. The general list of chambers stays in context/email-routing-rules.json. Optional.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/domain"
+      }
+    },
+    "mail_categories": {
+      "description": "The Outlook category that marks a worker's mail: worker (a key of worker_books) to category name. A casework worker not listed uses their own first name. Optional.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/nonEmptyName"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/nonEmptyName"
+      }
+    },
+    "quality_standard": {
+      "description": "The practice quality standard the firm works to (lexcel), or empty for none. A flag: features named for a standard follow it. Optional.",
+      "type": "string",
+      "pattern": "^([a-z0-9-]+)?$"
+    }
+  }
+}

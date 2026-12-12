@@ -1,0 +1,58 @@
+---
+
+- name: Install the OEM 7.3 kernel, its headers and the NVIDIA modules built for it
+  ansible.builtin.apt:
+    name:
+      - linux-image-oem-7.3
+      - linux-headers-oem-7.3
+      - "linux-modules-nvidia-{{ portable_hardware_nvidia_branch }}-open-oem-7.3"
+    state: present
+  register: portable_hardware_oem_kernel
+
+- name: Show the GRUB menu for a few seconds, so an older kernel can be picked at boot
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    regexp: "^{{ item.key }}="
+    line: "{{ item.key }}={{ item.value }}"
+    backup: true
+  loop:
+    - { key: GRUB_TIMEOUT_STYLE, value: menu }
+    - { key: GRUB_TIMEOUT, value: "{{ portable_hardware_grub_timeout }}" }
+  notify: update grub
+
+- name: Retire the out-of-tree Wi-Fi and audio drivers and the Wi-Fi watchdog
+  when: portable_hardware_retire_dkms_drivers | bool
+  block:
+    - name: Stop and disable the Wi-Fi watchdog timer
+      ansible.builtin.systemd_service:
+        name: mt7925-wifi-recover.timer
+        state: stopped
+        enabled: false
+      failed_when: false
+
+    - name: Remove the Wi-Fi watchdog files
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - /etc/systemd/system/mt7925-wifi-recover.timer
+        - /etc/systemd/system/mt7925-wifi-recover.service
+        - /usr/local/sbin/mt7925-wifi-recover
+      notify: reload systemd manager
+
+    - name: Remove the MediaTek MT7927 DKMS package
+      ansible.builtin.apt:
+        name: mediatek-mt7927-dkms
+        state: absent
+        purge: true
+
+    - name: Remove the AW88399 audio DKMS module from every kernel
+      ansible.builtin.command: dkms remove aw88399-hda-dkms/1.0 --all
+      register: portable_hardware_aw88399_remove
+      failed_when: false
+      changed_when: "'Deleting module' in portable_hardware_aw88399_remove.stdout"
+
+    - name: Remove the AW88399 DKMS source
+      ansible.builtin.file:
+        path: /usr/src/aw88399-hda-dkms-1.0
+        state: absent

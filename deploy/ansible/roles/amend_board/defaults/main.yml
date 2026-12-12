@@ -1,0 +1,9 @@
+---
+amend_board_enabled: false
+
+amend_board_user: amend-board
+amend_board_group: amend-board
+amend_board_volume_mount: /mnt/encrypted-data
+amend_board_data_dir: "{{ amend_board_volume_mount }}/amend-board"
+amend_board_store: "{{ amend_board_data_dir }}/amend-board.sqlite3"
+amend_board_app_dir: /opt/amend-board

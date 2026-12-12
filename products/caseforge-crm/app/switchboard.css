@@ -1,0 +1,61 @@
+.switchboard-say { margin: var(--sp-1) 0 var(--sp-2); }
+.switchboard-hint { color: var(--muted); margin: 0 0 var(--sp-3); }
+.switchboard-outcome { font-weight: 600; margin: 0 0 var(--sp-2); }
+.switchboard-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.switchboard-float { position: fixed; z-index: 900; display: flex; gap: var(--sp-2); width: max-content; height: min(72vh, 48rem); }
+.switchboard-float-main { display: flex; flex-direction: column; width: min(48rem, calc(96vw - 46rem)); min-width: 16rem; background: var(--bg); color: var(--fg); border: 1px solid var(--border, currentColor); border-radius: 8px; box-shadow: var(--shadow-md); resize: horizontal; overflow: hidden; }
+.switchboard-float-head { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-1) var(--sp-2); cursor: move; touch-action: none; user-select: none; border-bottom: 1px solid var(--border, currentColor); }
+.switchboard-float-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: var(--sp-3); }
+.switchboard-float-body[hidden] { display: none; }
+.switchboard-float-body > .switchboard { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sb-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; }
+.sb-scroll:active { cursor: grabbing; }
+.sb-zoom { display: flex; gap: var(--sp-1); justify-content: flex-end; margin-bottom: var(--sp-1); }
+.sb-chart { display: block; color: var(--fg); font-size: 13px; }
+.sb-shape polygon, .sb-shape rect { fill: var(--bg); stroke: currentColor; stroke-width: 1.5; opacity: 0.7; }
+.sb-shape--end rect { stroke-dasharray: 5 3; }
+.sb-shape--lit polygon, .sb-shape--lit rect { opacity: 1; stroke: var(--accent, currentColor); }
+.sb-shape--sel polygon, .sb-shape--sel rect { opacity: 1; stroke: var(--accent, currentColor); stroke-width: 3; }
+.sb-shape text { fill: currentColor; pointer-events: none; }
+.sb-link path { stroke: currentColor; stroke-width: 1.5; opacity: 0.5; }
+.sb-link--on path { stroke: var(--accent, currentColor); opacity: 1; stroke-width: 2.5; }
+.sb-edge-label { fill: currentColor; font-size: 12px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.switchboard-say-box { display: flex; flex-direction: column; flex-shrink: 0; width: 17rem; overflow: hidden; background: var(--bg); color: var(--fg); border: 1px solid var(--border, currentColor); border-radius: 8px; box-shadow: var(--shadow-md); }
+.switchboard-say-head { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-1) var(--sp-2); cursor: move; touch-action: none; user-select: none; border-bottom: 1px solid var(--border, currentColor); }
+.switchboard-say-body { min-height: 0; overflow: auto; padding: var(--sp-3); }
+.switchboard-flow { list-style: none; margin: 0 0 var(--sp-2); padding: 0; text-align: center; }
+.switchboard-flow-done .switchboard-arrow { display: block; color: var(--muted); }
+.switchboard-box { display: inline-block; padding: var(--sp-1) var(--sp-3); border: 1px solid var(--border, currentColor); border-radius: 6px; }
+.switchboard-box small { display: block; color: var(--muted); }
+.switchboard-box--now { display: block; border-width: 2px; padding: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-2); }
+.switchboard-box--now .switchboard-say { font-size: var(--fs-body, 1rem); }
+
+.switchboard-prices-box { flex-shrink: 0; width: 22rem; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--fg); border: 1px solid var(--border, currentColor); border-radius: 8px; box-shadow: var(--shadow-md); }
+.switchboard-prices-head { cursor: move; touch-action: none; user-select: none; display: flex; align-items: center; justify-content: space-between; padding: var(--sp-1) var(--sp-2); border-bottom: 1px solid var(--border, currentColor); }
+.switchboard-prices-body { min-height: 0; overflow: auto; padding: var(--sp-2) var(--sp-3); }
+.switchboard-prices-group + .switchboard-prices-group { margin-top: var(--sp-2); }
+.switchboard-prices-group > summary { cursor: pointer; font-size: var(--fs-micro, 0.72rem); letter-spacing: var(--ls-caps, 0.04em); text-transform: uppercase; color: var(--accent, currentColor); font-weight: 700; padding: var(--sp-1) 0; }
+.switchboard-prices { width: 100%; border-collapse: collapse; font-size: var(--fs-label, 0.8rem); }
+.switchboard-prices th { text-align: left; font-weight: 400; padding: 2px var(--sp-2) 2px 0; }
+.switchboard-prices td { text-align: right; white-space: nowrap; font-weight: 600; padding: 2px 0; }
+.switchboard-prices .switchboard-prices-note { text-align: left; white-space: normal; font-weight: 400; color: var(--muted); padding: 0 0 var(--sp-1); }
+.switchboard-prices small { color: var(--muted); }
+.switchboard-stamp { margin-bottom: var(--sp-2); padding-bottom: var(--sp-1); border-bottom: 1px solid var(--border, currentColor); }
+.switchboard-stamp p { margin: 0 0 var(--sp-2); font-size: var(--fs-label, 0.8rem); color: var(--muted); }
+.switchboard-float-head, .switchboard-prices-head, .switchboard-say-head { box-sizing: border-box; height: 2.5rem; flex-shrink: 0; }
+
+.switchboard-float { pointer-events: none; }
+.switchboard-float > * { pointer-events: auto; }
+.switchboard-float > .is-folded { align-self: flex-start; width: max-content !important; min-width: 0; height: auto; resize: none; }
+.is-folded > header { gap: var(--sp-2); border-bottom: 0; }
+.switchboard-float > .is-closed { visibility: hidden; }
+.switchboard-float .is-pinned > header { cursor: default; }
+.sb-box-buttons { display: flex; align-items: center; gap: 2px; }
+.sb-box-buttons [aria-pressed="true"] { color: var(--accent); }
+.switchboard-say-body[hidden] { display: none; }
+@media (max-width: 75rem) {
+  .switchboard-float { flex-direction: column; width: 95vw; height: 85vh; overflow: auto; }
+  .switchboard-say-box, .switchboard-float-main, .switchboard-prices-box { width: auto; flex-shrink: 0; }
+  .switchboard-say-box, .switchboard-prices-box { max-height: 40vh; }
+  .switchboard-float-main:not(.is-folded) { height: 55vh; }
+}

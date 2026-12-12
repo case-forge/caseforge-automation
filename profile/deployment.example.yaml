@@ -1,0 +1,47 @@
+
+deployment_version: 1
+
+fleet:
+  inventory: deploy/ansible/inventory.ini
+  production: prod-box
+  production_group: production
+  owner_desktop: dev-desktop
+  ci_runners:
+    - dev-desktop
+  watchers:
+    - watcher-1
+  jump_box: ""
+
+tailnet:
+  domain: example-tailnet.ts.net
+
+azure:
+  tenant_id_env: GRAPH_TENANT_ID
+  app_registry: runtime-data/graph-app-registry.json
+  function_app_manifests: deploy/azure
+  key_vaults:
+    send_gate_arm: example-send-kv
+  storage_accounts:
+    - name: examplelogs01
+      resource_group: example-rg
+
+cloudflare:
+  zones:
+    - example.org
+  workers:
+    pictures: example-pictures
+  tunnel_service: cloudflared
+
+telegram:
+  bots:
+    alerts:
+      username: example_alerts_bot
+      purpose: machine and software alerts
+      token_env: CASEFORGE_TELEGRAM_BOT_TOKEN
+  chat_id_env: CASEFORGE_TELEGRAM_CHAT_ID
+
+units:
+  registry: deploy/components.json
+  manifest: deploy/ansible/group_vars/production.yml
+  prefixes:
+    - caseforge

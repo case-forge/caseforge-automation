@@ -1,0 +1,159 @@
+
+profile_version: 1
+
+firm_name: Example Family Law LLP
+
+firm_short_name: Example Family Law
+
+mail_domains:
+  - example.org
+
+web_domains:
+  - example.net
+
+workers:
+  - Alex
+  - Sam
+  - Jordan
+
+legal_aid_worker: Sam
+
+folder_books:
+  - Clients - Alex
+  - Clients - Sam
+  - Clients - Jordan
+  - Clients - Protective-Orders
+
+worker_books:
+  Alex: Clients - Alex
+  Sam: Clients - Sam
+  Jordan: Clients - Jordan
+
+shared_books:
+  - Clients - Protective-Orders
+
+auto_books:
+  - Alex
+  - Jordan
+
+casework_books:
+  - Alex
+  - Sam
+  - Jordan
+
+protective_orders_book: Clients - Protective-Orders
+
+common_documents_book: Stock Documents
+unsorted_attendance_book: Temporary Saved Docs
+
+library_root: Shared Documents/Clients Live Files - Example
+
+closed_library_root: Shared Documents/Clients Closed Files - Example
+
+onedrive_root_name: OneDrive - Example Family Law LLP
+
+sharepoint_site_id: example.sharepoint.com,00000000-0000-4000-8000-000000000001,00000000-0000-4000-8000-000000000002
+
+key_vault_name: example-firm-kv
+
+access_team_domain: example.cloudflareaccess.com
+
+hostnames:
+  crm: example.net
+  chat: chat.example.net
+  sign: sign.example.net
+  amend: amend.example.net
+  pictures: pictures.example.net
+  export_board: status.example.net
+
+legal_rep_name: Alex Example
+legal_rep_firm: Example Family Law LLP
+legal_rep_address_building: 1 Example Street
+legal_rep_address_line2: ""
+legal_rep_address_town: Exampletown
+legal_rep_address_county: ""
+legal_rep_postcode: ZZ99 9ZZ
+legal_rep_dx: ""
+legal_rep_phone: 01632 960000
+legal_rep_email: alex@example.org
+statement_of_truth_signer: Alex Example
+statement_of_truth_firm: EXAMPLE FAMILY LAW LLP
+statement_of_truth_position: Solicitor
+
+pba_number: PBA 0000000
+local_model_url: http://localhost:8080
+
+backup_folder: Shared Documents/Backups
+
+office_street: 1 Example Street
+office_town: Exampletown
+office_postcode: ZZ99 9ZZ
+
+email_heading: Example Family Law LLP
+portal_defaults:
+  fl401:
+    without_notice: 'Yes'
+    without_notice_reasons: [a, b]
+    without_notice_details: Please see witness statement attached.
+    bail_conditions: 'No'
+    respondent_lives_with_applicant: 'No'
+    other_proceedings: "Don't know"
+    speak_welsh: 'No'
+    interpreter: 'No'
+    disability: 'No'
+    special_arrangements: 'Yes'
+    special_arrangements_details:
+    - a separate waiting room in the court building
+    - a separate entrance and exit from the court building
+    - to be shielded by a privacy screen in the courtroom
+    - to join the hearing by video link rather than in person
+    intermediary: 'No'
+    welsh_documents: 'No'
+  occupation_order:
+    property_adaptations: 'No'
+    wants:
+    - The applicant wants to be able to stay in their home
+    - The applicant doesn’t want the respondent to be able to enter the home
+    - The applicant wants to keep the respondent away from the area surrounding their home
+    also_wants:
+    - The applicant needs the respondent to pay for or contribute to repairs or maintenance to the home
+    - The applicant needs the respondent to pay for or contribute to the rent or the mortgage
+
+
+firm_initials: EFL
+
+shared_mailbox: office@example.org
+
+internal_sender_address: internal-sender@example.org
+
+signing:
+  provider: documenso
+  notify_from: no-reply@example.net
+  user_agent_contact: office@example.org
+
+referral_partners:
+  - key: example-referrals
+    display_name: Example Referrals
+    route_label: ExampleReferrals
+    intake_sources:
+      - Example Referrals intro
+    subject_prefix: EXAMPLE REFERRAL
+    folder_book: Clients - Protective-Orders
+    intake_log: example-referrals-intake
+    fetch:
+      attachments: true
+      links:
+        - wetransfer
+
+process_server:
+  name: Example Process Servers
+
+instructed_chambers_domains:
+  - chambers.example.com
+
+mail_categories:
+  Alex: Alex
+  Sam: Sam
+  Jordan: Jordan
+
+quality_standard: example-standard

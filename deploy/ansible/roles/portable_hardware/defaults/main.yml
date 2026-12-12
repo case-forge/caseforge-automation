@@ -1,0 +1,7 @@
+---
+portable_hardware_retired_fstab_sources: []
+
+portable_hardware_nvidia_branch: "595"
+portable_hardware_grub_timeout: 5
+
+portable_hardware_retire_dkms_drivers: false

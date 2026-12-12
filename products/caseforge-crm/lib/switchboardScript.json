@@ -1,0 +1,295 @@
+{
+  "_note": "The call script. Edited by the owner, not in code. DRAFT WORDING: the firm approves every line. Each step is one screen: say the text, then press the answer. An end step carries an outcome tag.",
+  "start": "name",
+  "steps": {
+    "name": {
+      "greet": true,
+      "say": "May I take your name, please?",
+      "hint": "Let them speak for a moment before you carry on. Search for them in the client search if they are a client.",
+      "next": "client",
+      "title": "Name",
+      "short": "Ask their name"
+    },
+    "client": {
+      "say": "Thank you. Are you already a client of ours?",
+      "hint": "Work it out from what they say. If they are not talking about a family matter, they are probably a new prospective client.",
+      "options": [
+        {
+          "label": "Existing client",
+          "next": "existing"
+        },
+        {
+          "label": "New enquiry",
+          "next": "topic"
+        },
+        {
+          "label": "Court or counsel",
+          "next": "professional"
+        }
+      ],
+      "title": "Client?",
+      "short": "Already a client?"
+    },
+    "existing": {
+      "say": "Which matter is it about, and how can we help today?",
+      "hint": "Do not discuss the case until you have checked who they are against the file. If their solicitor is not available, take a message.",
+      "options": [
+        {
+          "label": "Message",
+          "next": "end_message_client"
+        },
+        {
+          "label": "Put through",
+          "next": "end_referred_internal"
+        }
+      ],
+      "title": "Existing client",
+      "short": "What is it about?"
+    },
+    "topic": {
+      "say": "What is your enquiry about?",
+      "hint": "Listen for the subject. Children, divorce, finances on separation and domestic abuse are family matters.",
+      "options": [
+        {
+          "label": "Family",
+          "next": "end_new_family"
+        },
+        {
+          "label": "Housing",
+          "next": "housing"
+        },
+        {
+          "label": "Price / service",
+          "next": "prices"
+        },
+        {
+          "label": "Other",
+          "next": "end_not_family"
+        }
+      ],
+      "title": "Enquiry",
+      "short": "What is the enquiry?"
+    },
+    "housing": {
+      "say": "Is this a legal aid housing matter?",
+      "options": [
+        {
+          "label": "Legal aid",
+          "next": "end_no_capacity_housing"
+        },
+        {
+          "label": "Private / unsure",
+          "next": "end_message_new"
+        }
+      ],
+      "title": "Housing",
+      "short": "Legal aid housing?"
+    },
+    "professional": {
+      "say": "Which matter is it about, and who is the message for?",
+      "options": [
+        {
+          "label": "Message",
+          "next": "end_message_client"
+        }
+      ],
+      "title": "Professional",
+      "short": "Which matter, who for?"
+    },
+    "end_message_client": {
+      "end": true,
+      "outcome": "message",
+      "say": "Take their name, number, the matter and the message. Say: \"I will pass that on to the right person today. Is this the best number to reach you on?\"",
+      "next": "close",
+      "title": "Outcome",
+      "short": "Take a message"
+    },
+    "end_referred_internal": {
+      "end": true,
+      "outcome": "referred",
+      "say": "Say: \"One moment, I will see if they are free.\" If they are not free, go back and take a message.",
+      "next": "close",
+      "title": "Outcome",
+      "short": "Put through to solicitor"
+    },
+    "end_new_family": {
+      "end": true,
+      "outcome": "message",
+      "say": "Take their full name, telephone number, email address and a one-line summary of the enquiry. Say: \"Thank you. I will pass your details to the team, and someone will be in touch.\" Do not give advice or comment on the strength of the case.",
+      "next": "close",
+      "title": "Outcome",
+      "short": "Take details"
+    },
+    "end_no_capacity_housing": {
+      "end": true,
+      "outcome": "no capacity",
+      "say": "Say: \"I am sorry, we are at full capacity for legal aid housing matters, so we cannot take this on. I would suggest speaking to Shelter or searching for a legal aid housing solicitor on the Law Society website.\"",
+      "next": "close",
+      "title": "Outcome",
+      "short": "No capacity for legal aid housing"
+    },
+    "end_message_new": {
+      "end": true,
+      "outcome": "message",
+      "say": "Take their full name, telephone number and a one-line summary. Say: \"I will pass this to the team and someone will be in touch if we can help.\"",
+      "next": "close",
+      "title": "Outcome",
+      "short": "Take details"
+    },
+    "end_not_family": {
+      "end": true,
+      "outcome": "no capacity",
+      "say": "Say: \"I am sorry, we only deal with family and children law, so we would not be able to help with that. The Law Society website has a Find a Solicitor service.\"",
+      "next": "close",
+      "title": "Outcome",
+      "short": "We only do family law"
+    },
+    "close": {
+      "close": true,
+      "say": "Is there anything else I can help you with? Thank you for calling {firmName}. Goodbye.",
+      "title": "Close",
+      "short": "Anything else? Thank them, goodbye"
+    },
+    "prices": {
+      "say": "Read out the price asked for. The figure in brackets includes VAT.",
+      "hint": "These are the firm's board prices. If the service is not listed, take a message.",
+      "showPrices": true,
+      "options": [
+        {
+          "label": "Answered",
+          "next": "end_price_given"
+        },
+        {
+          "label": "Not listed",
+          "next": "end_message_new"
+        },
+        {
+          "label": "Employment settlement",
+          "next": "employment"
+        }
+      ],
+      "title": "Prices",
+      "short": "Give the price"
+    },
+    "end_price_given": {
+      "end": true,
+      "outcome": "message",
+      "say": "Say: \"Thank you. Would you like to book an appointment?\" If yes, take their name, number and preferred day.",
+      "next": "close",
+      "title": "Outcome",
+      "short": "Offer an appointment"
+    },
+    "employment": {
+      "say": "How much is your employer willing to pay towards your legal fees?",
+      "hint": "It is usually up to £500 plus VAT (£600).",
+      "next": "end_price_given",
+      "title": "Employment settlement",
+      "short": "What will the employer pay?"
+    }
+  },
+  "prices": [
+    {
+      "group": "Rates",
+      "label": "Hourly rate",
+      "price": "£250 + VAT"
+    },
+    {
+      "group": "Rates",
+      "label": "Independent legal advice (ILA)",
+      "price": "£500 + VAT"
+    },
+    {
+      "group": "Rates",
+      "label": "Consultation (1 hour)",
+      "price": "£250 + VAT"
+    },
+    {
+      "group": "Rates",
+      "label": "Guidance / form-filling",
+      "price": "£600 + VAT"
+    },
+    {
+      "group": "Rates",
+      "label": "Court representation (per hearing)",
+      "price": "£1,200 + VAT"
+    },
+    {
+      "group": "Rates",
+      "label": "Employment settlement",
+      "price": "£500 + VAT",
+      "note": "Ask how much the employer will pay towards legal fees (usually up to £500 + VAT)."
+    },
+    {
+      "group": "Stamp & sign",
+      "label": "Draft statutory declaration",
+      "price": "£10"
+    },
+    {
+      "group": "Stamp & sign",
+      "label": "Printing",
+      "price": "£5"
+    },
+    {
+      "group": "Other services",
+      "label": "Deed poll",
+      "price": "£240 + VAT"
+    },
+    {
+      "group": "Other services",
+      "label": "ID1",
+      "price": "£120 + VAT"
+    },
+    {
+      "group": "Other services",
+      "label": "Lease under 3 years",
+      "price": "£2,000 + VAT"
+    },
+    {
+      "group": "Divorce",
+      "label": "(A) Paperwork",
+      "price": "£900 + VAT"
+    },
+    {
+      "group": "Divorce",
+      "label": "(B) Children",
+      "price": "£900 + VAT"
+    },
+    {
+      "group": "Divorce",
+      "label": "(C) Financial dispute",
+      "price": "Hourly rate"
+    }
+  ],
+  "services": [
+    {
+      "label": "Commissioner of oaths",
+      "answer": "Yes"
+    },
+    {
+      "label": "Notary",
+      "answer": "No"
+    },
+    {
+      "label": "Apostille",
+      "answer": "No"
+    }
+  ],
+  "stampAndSign": {
+    "group": "Stamp & sign",
+    "about": "Walk-in service, no appointment required, 9:30–17:30. Includes statutory declarations, certifying documents/ID, witnessing and commissioner of oaths. Prices are per person, per page. No group discounts: a couple with two separate pages to sign pays £40, not £30.",
+    "pages": [
+      {
+        "label": "Page 1",
+        "price": "£20"
+      },
+      {
+        "label": "Pages 2–10",
+        "price": "£10"
+      },
+      {
+        "label": "Page 11+",
+        "price": "£5"
+      }
+    ]
+  }
+}

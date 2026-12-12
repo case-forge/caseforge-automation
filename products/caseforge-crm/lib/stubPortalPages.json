@@ -1,0 +1,2489 @@
+{
+ "matter_id": "9001",
+ "client_name": "Sample Applicant (invented)",
+ "court": "Examplestoke",
+ "orders": [
+  "NMO",
+  "PSO"
+ ],
+ "contains_c8": false,
+ "generated_utc": "2026-12-09T00:39:43Z",
+ "routes": [
+  {
+   "id": "c100",
+   "title": "C100 Child Arrangements",
+   "tasks": [
+    {
+     "group": "Add application details",
+     "items": [
+      "Type of application",
+      "Hearing urgency"
+     ]
+    },
+    {
+     "group": "Add people to the case",
+     "items": [
+      "Applicant details",
+      "Respondent details",
+      "Other people in the case",
+      "Child details",
+      "Other children not in the case"
+     ]
+    },
+    {
+     "group": "Relationships",
+     "items": [
+      "Children and applicants",
+      "Children and respondents",
+      "Children and other people"
+     ]
+    },
+    {
+     "group": "Add required details",
+     "items": [
+      "Allegations of harm"
+     ]
+    },
+    {
+     "group": "MIAM details",
+     "items": [
+      "MIAM"
+     ]
+    },
+    {
+     "group": "Add additional information",
+     "items": [
+      "Other proceedings",
+      "Attending the hearing",
+      "International element",
+      "Litigation capacity",
+      "Welsh language requirements"
+     ]
+    },
+    {
+     "group": "View PDF application",
+     "items": [
+      "View PDF application"
+     ]
+    },
+    {
+     "group": "Submit and pay",
+     "items": [
+      "Submit and pay"
+     ]
+    }
+   ],
+   "pages": [
+    {
+     "key": "c100SolicitorCreate",
+     "title": "Solicitor application: type and court",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Which application are you applying for?",
+       "options": [
+        "C100 Child Arrangements Application",
+        "FL401 Non-Molestation &/or Occupation Order Application"
+       ],
+       "value": "C100 Child Arrangements Application",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Did you receive the case from CourtNav?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "checkbox",
+       "label": "Confidentiality statement: I understand that information should be marked as confidential if it is to be kept private.",
+       "options": [
+        "I understand"
+       ],
+       "values": [],
+       "copy": false
+      },
+      {
+       "kind": "select",
+       "label": "Select the email address of the family court you want this application to go to",
+       "value": "",
+       "copy": false,
+       "options": [],
+       "note": "The nearest court could not be worked out: the client has no postcode on record, or the court finder did not answer."
+      }
+     ]
+    },
+    {
+     "key": "typeOfApplication",
+     "title": "Type of application",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "checkbox",
+       "label": "What order(s) are you applying for?",
+       "options": [
+        "Child Arrangements Order",
+        "Prohibited Steps Order",
+        "Specific Issue Order"
+       ],
+       "values": [
+        "Prohibited Steps Order"
+       ],
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Provide more information on the type of order you are requesting",
+       "value": "A Prohibited Steps Order to prevent the Respondent from removing the children from the Applicant's care.",
+       "copy": true,
+       "optional": false,
+       "note": "For example: does the order detail who the child will live with, or how often they will spend time with a parent."
+      },
+      {
+       "kind": "radio",
+       "label": "Do you have a draft consent order?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "No",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Have you applied to the court for permission to make this application?",
+       "options": [
+        "Yes",
+        "No, permission is not required",
+        "No, permission now sought"
+       ],
+       "value": "No, permission is not required",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Why are you making this application?",
+       "value": "Please see witness statement attached.",
+       "copy": true,
+       "optional": false
+      }
+     ]
+    },
+    {
+     "key": "hearingUrgency",
+     "title": "Hearing urgency",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Is this case urgent?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Set out how soon the case needs to be heard in days and hours, and give the reason for the urgency.",
+       "value": "",
+       "copy": false,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "What efforts have you made to notify each respondent of the application?",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need a without notice hearing?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Set out the reasons for the application to be considered without notice. This information must be provided - if reasons are not given, the case will not be heard without notice.",
+       "value": "",
+       "copy": false,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you require a hearing with reduced notice?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Are respondents aware of proceedings?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "applicantDetails",
+     "title": "Applicant details",
+     "intro": "Solicitor's details are at the foot of the page.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "First name(s)",
+       "value": "Sample",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "Last name",
+       "value": "Applicant",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "Previous name (if any)",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "date",
+       "label": "Date of birth",
+       "parts": {
+        "day": "12",
+        "month": "4",
+        "year": "1990"
+       },
+       "copy": true
+      },
+      {
+       "kind": "radio",
+       "label": "Gender",
+       "options": [
+        "Female",
+        "Male",
+        "They identify in another way"
+       ],
+       "value": "Female",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Place of birth (town)",
+       "value": "",
+       "copy": false,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Does the applicant currently live in a refuge?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Enter a UK postcode",
+       "value": "",
+       "copy": false,
+       "optional": false,
+       "note": "Press Find address, then pick the address from the Select an address dropdown."
+      },
+      {
+       "kind": "select",
+       "label": "Select an address",
+       "value": "1 Example Road Exampletown",
+       "copy": true,
+       "options": []
+      },
+      {
+       "kind": "text",
+       "label": "Building and Street",
+       "value": "1 Example Road",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "Address Line 2",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Address Line 3",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Town or City",
+       "value": "Exampletown",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "County",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Postcode/Zipcode",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Country",
+       "value": "United Kingdom",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their address confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Has applicant lived at this address for less than 5 years?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Can you provide their email address?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Email address",
+       "value": "sample@example.invalid",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their email address confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Contact Number",
+       "value": "",
+       "copy": false,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their contact number confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Representative's first name",
+       "value": "Sample",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Representative's last name",
+       "value": "Solicitor",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Email address",
+       "value": "solicitor@example.invalid",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Telephone number",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Solicitor reference",
+       "value": "000000/00XX",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Search for an organisation",
+       "value": "Sample Solicitors",
+       "copy": true,
+       "optional": true,
+       "note": "Type this, then pick the result whose address matches the one below. The button beside it says Select until you have picked: press Select. Once picked it says Clear."
+      },
+      {
+       "kind": "text",
+       "label": "Organisation address (to tell the search results apart)",
+       "value": "1 Example Street, Exampletown, AB1 2CD",
+       "copy": true,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "key": "respondentDetails",
+     "title": "Respondent details",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "First name(s)",
+       "value": "Sample",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Last name",
+       "value": "Respondent",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Previous name (if any)",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Is date of birth known?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "date",
+       "label": "Date of birth",
+       "parts": {
+        "day": "30",
+        "month": "9",
+        "year": "1988"
+       },
+       "copy": true
+      },
+      {
+       "kind": "radio",
+       "label": "Gender",
+       "options": [
+        "Female",
+        "Male",
+        "They identify in another way"
+       ],
+       "value": "Male",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Is place of birth known?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do they live in a refuge?",
+       "options": [
+        "Yes",
+        "No",
+        "I don't know"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you know their current address?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Enter a UK postcode",
+       "value": "",
+       "copy": false,
+       "optional": false,
+       "note": "Press Find address, then pick the address from the Select an address dropdown."
+      },
+      {
+       "kind": "select",
+       "label": "Select an address",
+       "value": "2 Example Close Exampletown",
+       "copy": true,
+       "options": []
+      },
+      {
+       "kind": "text",
+       "label": "Building and Street",
+       "value": "2 Example Close",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "Address Line 2",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Address Line 3",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Town or City",
+       "value": "Exampletown",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "County",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Postcode/Zipcode",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Country",
+       "value": "United Kingdom",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep the address confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Has respondent lived at this address for less than 5 years?",
+       "options": [
+        "Yes",
+        "No",
+        "Don't know"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Can you provide their email address?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Email address",
+       "value": "respondent@example.invalid",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their email address confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Can you provide a contact number?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Contact Number",
+       "value": "0700 011 122",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their contact number confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do they have legal representation?",
+       "options": [
+        "Yes",
+        "No",
+        "Don't know"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "childDetails",
+     "title": "Child details",
+     "intro": "One block per child. Use Add new child for the next.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "Child 1: first name(s)",
+       "value": "Sample",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Child 1: last name",
+       "value": "Child",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "date",
+       "label": "Child 1: date of birth",
+       "parts": {
+        "day": "1",
+        "month": "6",
+        "year": "2020"
+       },
+       "copy": true
+      },
+      {
+       "kind": "radio",
+       "label": "Child 1: gender",
+       "options": [
+        "Female",
+        "Male",
+        "They identify in another way"
+       ],
+       "value": "Female",
+       "copy": false
+      },
+      {
+       "kind": "checkbox",
+       "label": "Child 1: order applied for",
+       "options": [
+        "Child Arrangements Order",
+        "Prohibited Steps Order",
+        "Specific Issue Order"
+       ],
+       "values": [
+        "Prohibited Steps Order"
+       ],
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Child 1: state who has parental responsibility for the child and how they have parental responsibility",
+       "value": "Child's mother, Child's father.",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "select",
+       "label": "Child 1: who does the child live with most of the time?",
+       "value": "Sample Applicant - 1 Example Road",
+       "copy": true,
+       "options": [],
+       "note": "The applicant, as the Prohibited Steps wording puts the children in her care. The portal offers the name only once the applicant has been added."
+      },
+      {
+       "kind": "radio",
+       "label": "Are any of the children known to the local authority children's services?",
+       "options": [
+        "Yes",
+        "No",
+        "Don't know"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Are any of the children the subject of a child protection plan?",
+       "options": [
+        "Yes",
+        "No",
+        "Don't know"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "otherChildren",
+     "title": "Other children not in the case",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Do you or respondents have other children who are not part of this application?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "childrenApplicants",
+     "title": "Children and applicants",
+     "intro": "If any applicants aren't displayed, add them in Applicant details. Do not use Add new to include applicants.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "Applicant 1: applicant's full name (the portal shows it)",
+       "value": "Sample Applicant",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Applicant 1: child's name (the portal shows it)",
+       "value": "Sample Child",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "select",
+       "label": "Applicant 1: what is the applicant's relationship to the child?",
+       "value": "Mother",
+       "copy": true,
+       "options": []
+      },
+      {
+       "kind": "radio",
+       "label": "Applicant 1: does the child live with this person?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "childrenRespondents",
+     "title": "Children and respondents",
+     "intro": "If any respondents aren't displayed, add them in Respondent details. Do not use Add new to include respondents.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "Respondent 1: respondent's full name (the portal shows it)",
+       "value": "Sample Respondent",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Respondent 1: child's name (the portal shows it)",
+       "value": "Sample Child",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "select",
+       "label": "Respondent 1: what is the respondent's relationship to the child?",
+       "value": "Father",
+       "copy": true,
+       "options": []
+      },
+      {
+       "kind": "radio",
+       "label": "Respondent 1: does the child live with this person?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "allegationsOfHarm",
+     "title": "Allegations of harm",
+     "intro": "Filling this section means no separate C1A is needed. Are there allegations that the child(ren) or applicant(s) have experienced, or are at risk of experiencing, harm from any of the following by any person who has had contact with the child? Has the applicant had (or does the applicant currently have) any of these orders?",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Are there allegations of harm?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Any form of domestic abuse towards the applicant",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Child abuse towards the children in this application",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Child abduction",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Drugs, alcohol or substance abuse?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Other safety or welfare concerns?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Orders: non-molestation order",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Orders: occupation order",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Orders: forced marriage protection order",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Orders: restraining order",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Orders: other injunctive order",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Orders: undertaking in place of order",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "domesticAbuseBehaviours",
+     "title": "Domestic abuse - Behaviours",
+     "intro": "Give a short description of what happened and any relevant information so the court can decide what needs to be done. Use Add new for another behaviour.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Type of abuse",
+       "options": [
+        "Physical abuse",
+        "Psychological abuse",
+        "Sexual abuse",
+        "Emotional abuse",
+        "Financial abuse"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Describe the nature of the behaviour, what happened and who was involved.",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "When did the behaviour start and how long did it continue? (Does not need to be exact date and indicate if abuse is ongoing).",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Did the applicant seek help?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Who did they seek help from, and what they did to help?",
+       "value": "",
+       "copy": false,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "key": "childAbuseBehaviours",
+     "title": "Child abuse - Behaviours",
+     "intro": "Give a short description of what happened and any relevant information so the court can decide what needs to be done.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "checkbox",
+       "label": "Type of abuse",
+       "options": [
+        "Physical abuse",
+        "Psychological abuse",
+        "Sexual abuse",
+        "Emotional abuse",
+        "Financial abuse"
+       ],
+       "values": [],
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "childAbusePhysical",
+     "title": "Child abuse - Physical abuse",
+     "intro": "Give short description of what happened and any relevant information so the court can decide what needs to be done. The portal gives one page for each type of abuse ticked on the page before.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Are all the children in the application at risk from this behaviour?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Describe the nature of the behaviour, what happened and who was involved.",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "When did the behaviour start and how long did it continue? (Does not need to be exact date and indicate if abuse is ongoing).",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Did the applicant seek help?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Who did they seek help from, and what they did to help?",
+       "value": "",
+       "copy": false,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "key": "otherConcerns",
+     "title": "Other concerns",
+     "intro": "Child contact is the second heading on this page.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "textarea",
+       "label": "What steps or orders does the applicant want the court to take or make to protect the safety of the child(ren) and/or themselves?",
+       "value": "",
+       "copy": false,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you agree to the child(ren) spending unsupervised time with the other person(s) in receipt of this form?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you agree to the child(ren) spending supervised time with the other person(s) in receipt of this form?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you agree to the child having other forms of contact with the other person in receipt of this form? (by telephone, text, email, social media)",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "miam",
+     "title": "MIAM",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Has any application been made for a care order, a supervision order, an emergency protection order or an order requiring someone to disclose where a child is or to deliver the child to another person and which: a) is still going on? or b) has finished but the order is still in place?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Has the applicant attended a Mediation Information & Assessment Meeting (MIAM)?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Is the applicant claiming exemption from the requirement to attend a MIAM ?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "miamExemptionReasons",
+     "title": "MIAM exemption: why not attending",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "checkbox",
+       "label": "Why is the applicant not attending a MIAM? Select all reasons that apply",
+       "options": [
+        "Domestic abuse",
+        "Child protection concerns",
+        "Urgency",
+        "Previous attendance of a MIAM or non-court dispute resolution",
+        "Other"
+       ],
+       "values": [],
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "miamDomesticAbuse",
+     "title": "MIAM exemption: domestic abuse evidence",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "checkbox",
+       "label": "What evidence of domestic abuse does the applicant have? Select all evidence that applies",
+       "options": [
+        "Evidence that a prospective party has been arrested for a relevant domestic abuse offence.",
+        "Evidence of a relevant police caution for a domestic abuse offence.",
+        "Evidence of relevant criminal proceedings for a domestic abuse offence which have not concluded.",
+        "Evidence of a relevant conviction for a domestic abuse offence.",
+        "A court order binding a prospective party over in connection with a domestic abuse offence.",
+        "A domestic violence protection notice issued under section 24 of the Crime and Security Act 2010 against a prospective party.",
+        "A letter from an officer employed by a local authority or housing association (or their equivalent in Scotland or Northern Ireland) for the purpose of supporting tenants containing- (i) a statement to the effect that, in their reasonable professional judgment, a person with whom a prospective party is or has been personally connected to is, or is at risk of being, a victim of domestic abuse by that prospective party; (ii) a description of the specific matters relied upon to support that judgment; and (iii) a description of the support they provided to the victim of domestic abuse or the person at risk of domestic abuse by that prospective party.",
+        "A letter which- (i) is from an organisation providing domestic abuse support services, which letter confirms that it- (a) is situated in the United Kingdom, (b) has been operating for an uninterrupted period of six months or more; and (c) provided a prospective party with support in relation to that person\u2019s needs as a victim, or a person at risk, of domestic abuse; and (ii) contains- (a) a statement to the effect that, in the reasonable professional judgment of the author of the letter, the prospective party is, or is at risk of being, a victim of domestic abuse; (b) a description of the specific matters relied upon to support that judgment; (c) a description of the support provided to the prospective party; and (d) a statement of the reasons why the prospective party needed that support.",
+        "A letter or report from an organisation providing domestic abuse support services in the United Kingdom confirming- (i) that a person with whom a prospective party is or was personally connected was refused admission to a refuge; (ii) the date on which they were refused admission to the refuge; and (iii) they sought admission to the refuge because of allegations of domestic abuse by the prospective party referred to in paragraph (i).",
+        "A letter from a public authority confirming that a person with whom a prospective party is or was personally connected, was assessed as being, or at risk of being, a victim of domestic abuse by that prospective party (or a copy of that assessment).",
+        "A letter from the Secretary of State for the Home Department confirming that a prospective party has been granted leave to remain in the United Kingdom as a victim of domestic abuse.",
+        "Evidence which demonstrates that a prospective party has been, or is at risk of being, the victim of domestic abuse by another prospective party in the form of abuse which relates to financial matters."
+       ],
+       "values": [],
+       "copy": false,
+       "note": "The portal's list is longer than this one: options between the sixth and seventh have not been screenshotted yet."
+      },
+      {
+       "kind": "radio",
+       "label": "Can you provide evidence?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Upload evidence: file to upload",
+       "value": "",
+       "copy": false,
+       "optional": false,
+       "note": "The file goes in with Choose File. Nothing to copy but the name."
+      }
+     ]
+    },
+    {
+     "key": "miamUrgency",
+     "title": "MIAM exemption: urgency",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Why must the application be made urgently? Select one",
+       "options": [
+        "There is risk to the life, liberty or physical safety of the prospective applicant or his or her family or his or her home.",
+        "Any delay caused by attending a MIAM would cause a risk of harm to a child.",
+        "Any delay caused by attending a MIAM would cause a risk of unlawful removal of a child from the United Kingdom, or a risk of unlawful retention of a child who is currently outside England and Wales.",
+        "Any delay caused by attending a MIAM would cause a significant risk of a miscarriage of justice.",
+        "Any delay caused by attending a MIAM would cause significant financial hardship to the prospective applicant.",
+        "Any delay caused by attending a MIAM would cause irretrievable problems in dealing with the dispute (including the irretrievable loss of significant evidence).",
+        "There is a significant risk that in the period necessary to schedule and attend a MIAM, proceedings relating to the dispute will be brought in another state in which a valid claim to jurisdiction may exist, such that a court in that other State would be seized of the dispute before a court in England and Wales."
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "miamOtherGrounds",
+     "title": "MIAM exemption: other grounds",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "What other grounds of exemption apply? Select one",
+       "options": [
+        "The application would be made without notice (Paragraph 5.1 of Practice Direction 18A sets out the circumstances in which applications may be made without notice)",
+        "A child is one of the prospective parties.",
+        "(i) The prospective applicant is not able to attend a MIAM online or by video-link and an explanation of why this is the case is provided to the court using the text box provided; and (ii) the prospective applicant has contacted as many authorised family mediators as have an office within 15 miles of his or her home (or 5 of them if there are 5 or more mediators), and all of them have stated that they are not available to conduct a MIAM within 15 business days of the date of contact.",
+        "(i) The prospective applicant is not able to attend a MIAM online or by video-link and an explanation of why this is the case is provided to the court using the text box provided; and (ii) the prospective applicant is subject to a disability or other inability that would prevent attendance in person at a MIAM unless appropriate facilities can be offered by an authorised mediator; and (iii) the prospective applicant has contacted as many authorised family mediators as have an office within 15 miles of his or her home (or 5 of them if there are 5 or more mediators), and all have stated that they are unable to provide such facilities.",
+        "(i) The prospective applicant is not able to attend a MIAM online or by video-link; and (ii) there is no authorised family mediator with an office within 15 miles of the prospective applicant\u2019s home."
+       ],
+       "value": "",
+       "copy": false,
+       "note": "The portal lists more options after these five; they have not been screenshotted yet."
+      }
+     ]
+    },
+    {
+     "key": "c100OtherProceedings",
+     "title": "Other proceedings",
+     "intro": "Other court cases which concern the children listed.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Are there previous or ongoing proceedings for the child(ren)?",
+       "options": [
+        "Yes",
+        "No",
+        "Don't know"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "c100AttendingHearing",
+     "title": "Attending the hearing",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Will the applicant, or anyone else attending court, want to speak Welsh or read and write in Welsh during the proceedings?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you know if an interpreter will be needed in the court to explain information in a certain language?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Does the applicant, or anyone else attending the court, have a disability?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Will the court need to make special arrangements for the applicant, or any child involved in the case?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Give details of the special arrangements that are required.",
+       "value": "",
+       "copy": false,
+       "optional": false,
+       "note": "For example, a screen to separate the applicant from the respondent. On the C100 this is a text box, not tick boxes."
+      },
+      {
+       "kind": "radio",
+       "label": "Do you know if an intermediary will be required?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "c100InternationalElement",
+     "title": "International element",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Do you have any reason to believe that any child, parent or potentially significant adult in the child's life may be habitually resident in another country abroad or in Scotland or Northern Ireland?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you have any reason to believe that there may be an issue as to jurisdiction, relating to a country abroad or to Scotland or Northern Ireland, in this case?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Has a request been made or should a request be made to a Central Authority or other competent authority in a foreign state or a consular authority in England and Wales?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "c100LitigationCapacity",
+     "title": "Litigation capacity",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "textarea",
+       "label": "Give details of any factors affecting litigation capacity",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "textarea",
+       "label": "Provide details of any referral to or assessment by the Adult Learning Disability team, and/or any adult health service, where known, together with the outcome",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Are you aware of any other factors which may affect the ability of the person concerned to take part in the proceedings?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "c100WelshLanguage",
+     "title": "Welsh language requirements",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Does any person in this case want orders or documents in Welsh?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "c100ViewPdf",
+     "title": "View PDF application",
+     "intro": "Download the draft C100 (Draft_C100_application.pdf) and the C1A draft (C1A_DocumentDraft.pdf) from the portal and check them. Nothing to type or copy on this page.",
+     "entered": false,
+     "fields": []
+    },
+    {
+     "key": "c100Submit",
+     "title": "Submit and pay",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "checkbox",
+       "label": "Confidentiality checks: ensure that no private information has been disclosed in the application.",
+       "options": [
+        "I have checked the application to ensure private information has not been disclosed."
+       ],
+       "values": [],
+       "copy": false
+      },
+      {
+       "kind": "checkbox",
+       "label": "Declaration: the legal representative signs the statement of truth for the applicant.",
+       "options": [
+        "I agree with this statement"
+       ],
+       "values": [],
+       "copy": false,
+       "note": "Only tick this when the legal representative is signing the form on behalf of the applicant."
+      },
+      {
+       "kind": "radio",
+       "label": "Has the applicant applied for Help with Fees?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "How is the fee paid? The application fee is \u00a3270.00.",
+       "options": [
+        "Pay fee using Payment by Account (PBA)",
+        "Pay by credit or debit card"
+       ],
+       "value": "Pay fee using Payment by Account (PBA)",
+       "copy": false,
+       "note": "Select the firm's PBA from the dropdown in the portal. The account number is not kept here."
+      },
+      {
+       "kind": "text",
+       "label": "Enter a reference for your PBA account statements",
+       "value": "000000/00XX-Sample Applicant",
+       "copy": true,
+       "optional": false,
+       "note": "Your own unique reference to identify the case: it appears on the PBA statement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fl401",
+   "title": "FL401 Non-Molestation / Occupation",
+   "pages": [
+    {
+     "key": "solicitorCreate",
+     "title": "Solicitor application: type and court",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Which application are you applying for?",
+       "options": [
+        "C100 Child Arrangements Application",
+        "FL401 Non-Molestation &/or Occupation Order Application"
+       ],
+       "value": "FL401 Non-Molestation &/or Occupation Order Application",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Did you receive the case from CourtNav?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "No",
+       "copy": false,
+       "note": "Our cases come from referrer, never CourtNav."
+      },
+      {
+       "kind": "checkbox",
+       "label": "Confidentiality statement: I understand that information should be marked as confidential if it is to be kept private.",
+       "options": [
+        "I understand"
+       ],
+       "values": [
+        "I understand"
+       ],
+       "copy": false
+      },
+      {
+       "kind": "select",
+       "label": "Select the email address of the family court you want this application to go to",
+       "value": "",
+       "copy": false,
+       "options": [
+        "Aberystwyth Justice Centre",
+        "Aldershot Justice Centre",
+        "Barnet Civil and Family Centre",
+        "Barnsley Law Courts",
+        "Basingstoke County",
+        "Blackwood Civil and Family Court",
+        "Bournemouth Combined Court",
+        "Brentford County and Family Court",
+        "Bury St Edmunds County Court and Family Court",
+        "Caernarfon Justice Centre",
+        "Cardiff Civil and Family Justice Centre",
+        "Carmarthen County Court and Family Court",
+        "Chelmsford County and Family Court",
+        "Coventry Combined Court Centre",
+        "Dartford County Court and Family Court",
+        "Derby Combined Court Centre",
+        "Doncaster Justice Centre",
+        "Dudley County (and Magistrates\u2019) Court",
+        "East London Family Court",
+        "Edmonton County Court and Family Court",
+        "Exeter Combined Court Centre",
+        "Gloucestershire Family and Civil Court",
+        "Grimsby Combined Court Centre",
+        "Haverfordwest County and Family",
+        "Ipswich County Court and Family Hearing Centre",
+        "Isle of Wight Combined (and Magistrates) Court",
+        "Kingston upon Thames County Court",
+        "Kingston-upon-Hull Combined Court Centre",
+        "Lincoln County Court and Family Court",
+        "Llanelli Law Courts",
+        "Mansfield Magistrates' and County Court",
+        "Medway County Court and Family Court",
+        "Merthyr Tydfil Combined Court Centre",
+        "Newcastle Civil & Family Courts and Tribunals Centre",
+        "Newport (South Wales) County Court and Family Court",
+        "Nottingham County Court and Family Court (and Crown)",
+        "Nottingham Magistrates\u2019 Court /Nottingham Justice Centre",
+        "Peterborough Combined Court Centre",
+        "Pontypridd County Court and Family Court",
+        "Port Talbot Justice Centre",
+        "Portsmouth Combined Court Centre",
+        "Prestatyn Justice Centre",
+        "Sheffield Family Hearing Centre",
+        "Southampton Combined Court Centre",
+        "Southend Court House: County Court and Family Court and Magistrates\u2019 Court",
+        "Swansea Civil Justice Centre",
+        "Telford Justice Centre",
+        "Uxbridge County Court and Family Court",
+        "Walsall County and Family Court",
+        "West London Family Court",
+        "Weymouth Combined Court",
+        "Willesden County Court and Family Court",
+        "Winchester Combined Court Centre",
+        "Wolverhampton Combined Court Centre",
+        "Wrexham Law Courts"
+       ],
+       "note": "The nearest court could not be worked out: the client has no postcode on record, or the court finder did not answer."
+      }
+     ]
+    },
+    {
+     "key": "fl401TypeOfApplication",
+     "title": "Type of application",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "checkbox",
+       "label": "Which order(s) are you applying for?",
+       "options": [
+        "Non-molestation order",
+        "Occupation order"
+       ],
+       "values": [
+        "Non-molestation order"
+       ],
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Is this linked to a C100 application?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Child Arrangements Case Number (FamilyMan cases not supported)",
+       "value": "",
+       "copy": false,
+       "optional": true,
+       "note": "The C100's own 16-digit portal case number. A C100 and an FL401 each have their own number: never paste this application's number here."
+      }
+     ]
+    },
+    {
+     "key": "withoutNoticeOrderDetails",
+     "title": "Without notice order",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Do you want to apply for the order without giving notice to the respondent?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "checkbox",
+       "label": "Why do you want to apply without giving notice to respondent? You can select more than one reason.",
+       "options": [
+        "There is risk of significant harm to the applicant or a relevant child, attributable to conduct of the respondent, if the order is not made immediately",
+        "It is likely that the applicant will be deterred or prevented from pursuing the application if an order is not made immediately",
+        "The applicant believes that the respondent is aware of the proceedings but is deliberately evading service and that the applicant or a relevant child will be seriously prejudiced by the delay in effecting substituted service"
+       ],
+       "values": [],
+       "copy": false,
+       "note": "Not in the record: tick from the witness statement."
+      },
+      {
+       "kind": "textarea",
+       "label": "Provide further details of why a without notice hearing is required.",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Is the respondent subject to any bail conditions?",
+       "options": [
+        "Yes",
+        "No",
+        "Don't know"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Is there anything else about the applicant's situation that you would like the court to be aware of, or know about or consider?",
+       "value": "Please see witness statement attached.",
+       "copy": true,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "key": "applicantsDetails",
+     "title": "Applicant details",
+     "intro": "Solicitor's details are at the foot of the page.",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "First name(s)",
+       "value": "Sample",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "Last name",
+       "value": "Applicant",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "Previous name (if any)",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "date",
+       "label": "Date of birth",
+       "parts": {
+        "day": "12",
+        "month": "4",
+        "year": "1990"
+       },
+       "copy": true
+      },
+      {
+       "kind": "radio",
+       "label": "Gender",
+       "options": [
+        "Female",
+        "Male",
+        "They identify in another way"
+       ],
+       "value": "Female",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Does the applicant currently live in a refuge?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Enter a UK postcode",
+       "value": "",
+       "copy": false,
+       "optional": false,
+       "note": "Press Find address, then pick the address from the Select an address dropdown."
+      },
+      {
+       "kind": "select",
+       "label": "Select an address",
+       "value": "1 Example Road Exampletown",
+       "copy": true,
+       "options": []
+      },
+      {
+       "kind": "text",
+       "label": "Building and Street",
+       "value": "1 Example Road",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "text",
+       "label": "Address Line 2",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Town or City",
+       "value": "Exampletown",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Postcode/Zipcode",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Country",
+       "value": "United Kingdom",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their address confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "No",
+       "copy": false,
+       "note": "A C8 is generated by the portal when this is Yes."
+      },
+      {
+       "kind": "radio",
+       "label": "Can you provide their email address?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Email address",
+       "value": "sample@example.invalid",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their email address confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "No",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Contact Number",
+       "value": "",
+       "copy": false,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their contact number confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "No",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Representative's first name",
+       "value": "Sample",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Representative's last name",
+       "value": "Solicitor",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Email address",
+       "value": "solicitor@example.invalid",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Telephone number",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Solicitor reference",
+       "value": "000000/00XX",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Search for an organisation",
+       "value": "Sample Solicitors",
+       "copy": true,
+       "optional": true,
+       "note": "Type this, then pick the result whose address matches the one below. The button beside it says Select until you have picked: press Select. Once picked it says Clear."
+      },
+      {
+       "kind": "text",
+       "label": "Organisation address (to tell the search results apart)",
+       "value": "1 Example Street, Exampletown, AB1 2CD",
+       "copy": true,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "key": "respondentsDetails",
+     "title": "Respondent details",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "First name(s)",
+       "value": "Sample",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Last name",
+       "value": "Respondent",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Previous name (if any)",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Is date of birth known?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "date",
+       "label": "Date of birth",
+       "parts": {
+        "day": "30",
+        "month": "9",
+        "year": "1988"
+       },
+       "copy": true
+      },
+      {
+       "kind": "radio",
+       "label": "Does the respondent live with the applicant?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you know their current address?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Enter a UK postcode",
+       "value": "",
+       "copy": false,
+       "optional": false
+      },
+      {
+       "kind": "select",
+       "label": "Select an address",
+       "value": "2 Example Close Exampletown",
+       "copy": true,
+       "options": []
+      },
+      {
+       "kind": "text",
+       "label": "Building and Street",
+       "value": "2 Example Close",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Address Line 2",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Town or City",
+       "value": "Exampletown",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Postcode/Zipcode",
+       "value": "",
+       "copy": false,
+       "optional": true
+      },
+      {
+       "kind": "text",
+       "label": "Country",
+       "value": "United Kingdom",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Can you provide their email address?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Email address",
+       "value": "respondent@example.invalid",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their email address confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Can you provide a contact number?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Contact Number",
+       "value": "0700 011 122",
+       "copy": true,
+       "optional": true
+      },
+      {
+       "kind": "radio",
+       "label": "Do you need to keep their contact number confidential?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "fl401Family",
+     "title": "Applicant's family",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Does the applicant have any children, have parental responsibility for any children or need to protect other children with this application?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Child 1: child's full name",
+       "value": "Sample Child",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "date",
+       "label": "Child 1: child's date of birth",
+       "parts": {
+        "day": "1",
+        "month": "6",
+        "year": "2020"
+       },
+       "copy": true
+      },
+      {
+       "kind": "text",
+       "label": "Child 1: applicant's relationship to child",
+       "value": "Mother",
+       "copy": true,
+       "optional": false
+      },
+      {
+       "kind": "radio",
+       "label": "Child 1: do the applicant and the respondent have shared parental responsibility?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "Yes",
+       "copy": false
+      },
+      {
+       "kind": "text",
+       "label": "Child 1: respondent's relationship to child",
+       "value": "Father",
+       "copy": true,
+       "optional": false
+      }
+     ]
+    },
+    {
+     "key": "respondentRelationship",
+     "title": "Relationship to respondent",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Select the applicant's relationship to the respondent:",
+       "options": [
+        "Married or in a civil partnership",
+        "Formerly married or in a civil partnership",
+        "Engaged or proposed civil partnership",
+        "Formerly engaged or proposed civil partnership",
+        "Live together as a couple",
+        "Formerly lived together as a couple",
+        "Boyfriend, girlfriend or partner who does not live with them",
+        "Formerly boyfriend, girlfriend or partner who has not lived with them",
+        "None of the above"
+       ],
+       "value": "",
+       "copy": false,
+       "note": "Not in the record: choose from the witness statement."
+      },
+      {
+       "kind": "date",
+       "label": "Relationship start (approximate if unknown)",
+       "parts": {
+        "day": "",
+        "month": "3",
+        "year": "2019"
+       },
+       "copy": true
+      },
+      {
+       "kind": "date",
+       "label": "Relationship end",
+       "parts": {
+        "day": "",
+        "month": "1",
+        "year": "2026"
+       },
+       "copy": true
+      },
+      {
+       "kind": "date",
+       "label": "If married or in a civil partnership: date of the wedding or civil ceremony",
+       "parts": {
+        "day": "",
+        "month": "",
+        "year": ""
+       },
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "respondentBehaviour",
+     "title": "Respondent's behaviour",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "checkbox",
+       "label": "What does the applicant want to stop the respondent from doing?",
+       "options": [
+        "Being violent or threatening towards them",
+        "Harassing or intimidating them",
+        "Posting or publishing about them either in print or digitally",
+        "Contacting them directly",
+        "Causing damage to their possessions",
+        "Causing damage to their home",
+        "Going to their home",
+        "Going near their home",
+        "Going near their workplace"
+       ],
+       "values": [],
+       "copy": false,
+       "note": "Not in the record: tick from the witness statement."
+      },
+      {
+       "kind": "checkbox",
+       "label": "What does the applicant want to stop the respondent from doing to their child or children (if applicable)?",
+       "options": [
+        "Being violent or threatening towards their child or children",
+        "Harassing or intimidating their child or children",
+        "Posting or publishing anything about their child or children in print or digitally",
+        "Contacting their child or children directly without the applicant's consent",
+        "Going to or near the child or child's school or nursery"
+       ],
+       "values": [],
+       "copy": false
+      },
+      {
+       "kind": "textarea",
+       "label": "Is there anything else the applicant wants the respondent to stop doing that is not mentioned in the questions above?",
+       "value": "Don't molest the applicant.",
+       "copy": true,
+       "optional": false
+      }
+     ]
+    },
+    {
+     "key": "fl401OtherProceedings",
+     "title": "Other proceedings",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Are there previous or ongoing family court proceedings involving the applicant and respondent?",
+       "options": [
+        "Yes",
+        "No",
+        "Don't know"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "attendingTheHearing",
+     "title": "Attending the hearing",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Will the applicant, or anyone else attending court, want to speak Welsh or read and write in Welsh during the proceedings?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you know if an interpreter will be needed in the court to explain information in a certain language?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Does the applicant, or anyone else attending the court, have a disability?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Will the court need to make special arrangements for the applicant, or any child involved in the case?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      },
+      {
+       "kind": "checkbox",
+       "label": "Give details of the special arrangements that are required.",
+       "options": [
+        "a separate waiting room in the court building",
+        "a separate entrance and exit from the court building",
+        "to be shielded by a privacy screen in the courtroom",
+        "to join the hearing by video link rather than in person"
+       ],
+       "values": [],
+       "copy": false
+      },
+      {
+       "kind": "radio",
+       "label": "Do you know if an intermediary will be required?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "welshLanguageRequirements",
+     "title": "Welsh language requirements",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "radio",
+       "label": "Does any person in this case want orders or documents in Welsh?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "value": "",
+       "copy": false
+      }
+     ]
+    },
+    {
+     "key": "fl401UploadDocuments",
+     "title": "Upload documents",
+     "intro": "",
+     "entered": false,
+     "fields": [
+      {
+       "kind": "text",
+       "label": "1. Upload witness statement (required)",
+       "value": "",
+       "copy": false,
+       "optional": false,
+       "note": "Upload the signed witness statement as a Word or PDF file. Nothing to copy."
+      },
+      {
+       "kind": "text",
+       "label": "2. Upload any other supporting documents",
+       "value": "",
+       "copy": false,
+       "optional": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
