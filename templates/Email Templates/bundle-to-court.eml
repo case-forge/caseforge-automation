@@ -1,0 +1,30 @@
+To: {{COURT_EMAIL}}
+Subject: {{CASE_REF}} | {{CASE_NAME}} | Hearing bundle
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Court Office,
+
+The bundle for the hearing on {{HEARING_DAY}} {{HEARING_DATE}} at {{HEARING_TIME}} is attached.
+
+Please place it before the judge.
+
+Yours faithfully,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear Court Office,</p>
+<p>The bundle for the hearing on {{HEARING_DAY}} {{HEARING_DATE}} at {{HEARING_TIME}} is attached.</p>
+<p>Please place it before the judge.</p>
+<p>Yours faithfully,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

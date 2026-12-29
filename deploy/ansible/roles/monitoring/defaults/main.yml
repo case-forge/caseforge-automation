@@ -1,0 +1,38 @@
+---
+monitoring_components: []
+
+monitoring_compose_root: /opt/caseforge/monitoring
+
+monitoring_legacy_root: "{{ repo_checkout_dir }}/deploy"
+
+monitoring_healthchecks_port: 8000
+
+monitoring_healthchecks_registration_open: false
+
+monitoring_healthchecks_image: "healthchecks/healthchecks:v4.4"
+
+monitoring_stacks:
+  - name: healthchecks
+    project: monitoring
+    template: healthchecks.yml.j2
+    legacy_dir: monitoring
+    uses_env: true
+    needs_env: false
+    needs_ping_base: false
+    ready:
+      - url: "http://127.0.0.1:{{ monitoring_healthchecks_port }}/api/v3/status/"
+        ok: [200, 401, 403]
+
+monitoring_retired_stacks:
+  - name: beszel
+    volumes: [beszel-data]
+  - name: semaphore
+    volumes: [semaphore-data]
+  - name: beszel-agent
+    compose_dir: /root/beszel-agent
+    compose_file: agent-compose.yml
+    volumes: [beszel-agent-data]
+
+monitoring_archive_root: /mnt/encrypted-data/archive/retired-monitoring
+
+monitoring_retire_here: []

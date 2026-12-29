@@ -1,0 +1,19 @@
+---
+checkout_owner_home: "{{ '/root' if ansible_user == 'root' else '/home/' + ansible_user }}"
+
+dev_tooling_enabled: false
+
+base_packages_tier: "{{ 'dev' if dev_tooling_enabled | bool else 'production' }}"
+
+key_vault_name: caseforge-dev-kv-01
+doc_author: CaseForge
+key_vault_mgmt_name: caseforge-mgmt-kv-01
+secrets_bootstrap_vault_name: "{{ key_vault_name }}"
+cron_jobs_fleet_names: "{{ groups.get('production', []) | map('extract', hostvars, 'cron_jobs') | flatten | map(attribute='name') | list }}"
+
+portable_hardware_retired_fstab_sources:
+  - "UUID=00000000-0000-4000-8000-000000000012"
+  - "UUID=00000000-0000-4000-8000-000000000013"
+  - "UUID=00000000-0000-4000-8000-000000000011"
+  - "/mnt/cf-swap-ci/swapfile"
+claude_tools_url: "https://github.com/case-forge/claude-tools.git"

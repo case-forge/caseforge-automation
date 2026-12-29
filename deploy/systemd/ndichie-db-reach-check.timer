@@ -1,0 +1,10 @@
+[Unit]
+Description=Check every five minutes that the app can reach the client database
+
+[Timer]
+OnCalendar=*:0/5:41
+AccuracySec=1s
+Unit=ndichie-db-reach-check.service
+
+[Install]
+WantedBy=timers.target

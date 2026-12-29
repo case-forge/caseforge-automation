@@ -1,0 +1,19 @@
+[Unit]
+Description=CaseForge database reach check (does the client database answer at the address the app uses)
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=oneshot
+TimeoutStartSec=4min
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=db-reach-check
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/db_reach_check.py --heal-unit postgresql@16-main.service'

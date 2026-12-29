@@ -1,0 +1,16 @@
+To: {{CLIENT_EMAIL}}
+Subject: Check your statement
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_FULL_NAME}},</p>
+{{PROGRESS}}
+<p>Your draft statement is ready. Open the page below to read it and tell us about anything that is wrong or missing.</p>
+{{AMEND_LINK_BUTTON}}
+<p>The link works for {{LINK_LIFE}} and ends on {{LINK_ENDS}}.</p>
+{{FAQ_BUTTON}}
+<p>Kind regards,</p>
+</body></html>

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge postcode sweep nightly
+
+[Timer]
+OnCalendar=*-*-* 03:40:07
+AccuracySec=1s
+RandomizedDelaySec=10m
+Persistent=true
+Unit=ikenga-postcode-sweep.service
+
+[Install]
+WantedBy=timers.target

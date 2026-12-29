@@ -1,0 +1,6 @@
+{
+  "resource_group": "example-group",
+  "app": "caseforge-canary",
+  "files": ["function_app.py", "canary.py", "policy.json", "host.json", "requirements.txt"],
+  "probe": {"path": "/api/beat", "method": "POST", "expect": 401}
+}

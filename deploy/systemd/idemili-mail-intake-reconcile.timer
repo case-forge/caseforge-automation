@@ -1,0 +1,13 @@
+[Unit]
+Description=Run CaseForge mail-intake mailbox catch-up scan
+
+[Timer]
+OnBootSec=5min
+OnCalendar=*:09,39:41
+AccuracySec=1s
+RandomizedDelaySec=2m
+Persistent=true
+Unit=idemili-mail-intake-reconcile.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=Collect backup freshness, certificate and secret expiry, and storage use for the CRM System health and Storage pages
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+ExecStart=-/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/backup_status.py'
+ExecStart=-/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/expiry_status.py'
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/storage_status.py'
+TimeoutStartSec=240
+Nice=10

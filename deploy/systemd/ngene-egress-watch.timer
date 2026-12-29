@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the egress watch every minute
+
+[Timer]
+OnCalendar=*:*:44
+AccuracySec=1s
+Persistent=false
+Unit=ngene-egress-watch.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+{
+  "_note": "House numbers that were written in prose and belong where they are easy to edit. Change a value here; nothing else needs touching. attendance_note.title_max_words is used when a note is named. The other three are recorded for the code that will use them and are not read by anything yet (see tools/house_rules.py).",
+  "attendance_note": {
+    "title_max_words": 6,
+    "default_minutes": 24
+  },
+  "final_hearing_bundle": {
+    "copies": 2,
+    "days_before_hearing": 5
+  }
+}

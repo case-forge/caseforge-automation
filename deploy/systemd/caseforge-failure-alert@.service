@@ -1,0 +1,15 @@
+[Unit]
+Description=CaseForge page: the unit %i failed
+
+[Service]
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=oneshot
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=failure-alert
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/unit_failure_alert.py "%i"'

@@ -1,0 +1,3664 @@
+{
+  "schema": "caseforge.omni-list.v1",
+  "updatedOn": "2026-11-16",
+  "defaultTravelMiles": 35,
+  "courts": [
+    {
+      "id": "central-family-court",
+      "name": "Central Family Court",
+      "location": "London",
+      "lat": 51.5175,
+      "lon": -0.1181,
+      "aliases": [
+        "Central",
+        "London"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/central-family-court"
+    },
+    {
+      "id": "barnet-family-court",
+      "name": "Barnet Family Court",
+      "location": "Barnet, London",
+      "lat": 51.6004,
+      "lon": -0.1955,
+      "aliases": [
+        "Barnet",
+        "Barnet, London",
+        "Barnet Civil and Family Courts Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/barnet-civil-and-family-courts-centre"
+    },
+    {
+      "id": "kingston-upon-thames-family-court",
+      "name": "Kingston-Upon-Thames Family Court",
+      "location": "Kingston, London",
+      "lat": 51.4085,
+      "lon": -0.3064,
+      "aliases": [
+        "Kingston-Upon-Thames",
+        "Kingston, London",
+        "Kingston upon Thames County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/kingston-upon-thames-county-court-and-family-court"
+    },
+    {
+      "id": "willesden-magistrates-court",
+      "name": "Willesden Magistrates' Court",
+      "location": "Willesden, London",
+      "lat": 51.5354,
+      "lon": -0.2488,
+      "aliases": [
+        "Willesden",
+        "Willesden, London",
+        "Willesden County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/willesden-county-court-and-family-court"
+    },
+    {
+      "id": "edmonton-magistrates-court",
+      "name": "Edmonton Magistrates' Court",
+      "location": "Edmonton, London",
+      "lat": 51.6134,
+      "lon": -0.073,
+      "aliases": [
+        "Edmonton",
+        "Edmonton, London",
+        "Edmonton County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/edmonton-county-court-and-family-court"
+    },
+    {
+      "id": "birkenhead-county-court",
+      "name": "Birkenhead County Court",
+      "location": "Birkenhead",
+      "lat": 53.393,
+      "lon": -3.0149,
+      "aliases": [
+        "Birkenhead"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/birkenhead-county-court"
+    },
+    {
+      "id": "chester-family-court",
+      "name": "Chester Family Court",
+      "location": "Chester",
+      "lat": 53.1905,
+      "lon": -2.8908,
+      "aliases": [
+        "Chester",
+        "Chester Civil and Family Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/chester-civil-and-family-justice-centre"
+    },
+    {
+      "id": "crewe-family-court",
+      "name": "Crewe Family Court",
+      "location": "Crewe",
+      "lat": 53.0979,
+      "lon": -2.4416,
+      "aliases": [
+        "Crewe",
+        "Crewe County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/crewe-county-court-and-family-court"
+    },
+    {
+      "id": "lancaster-family-court",
+      "name": "Lancaster Family Court",
+      "location": "Lancaster",
+      "lat": 54.0465,
+      "lon": -2.8007,
+      "aliases": [
+        "Lancaster",
+        "Lancaster Courthouse"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/lancaster-courthouse"
+    },
+    {
+      "id": "liverpool-family-court",
+      "name": "Liverpool Family Court",
+      "location": "Liverpool",
+      "lat": 53.4084,
+      "lon": -2.9916,
+      "aliases": [
+        "Liverpool",
+        "Liverpool Civil and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/liverpool-civil-and-family-court"
+    },
+    {
+      "id": "manchester-family-court",
+      "name": "Manchester Family Court",
+      "location": "Manchester",
+      "lat": 53.4808,
+      "lon": -2.2426,
+      "aliases": [
+        "Manchester",
+        "Manchester Civil Justice Centre (Civil and Family Courts)"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/manchester-civil-justice-centre-civil-and-family-courts"
+    },
+    {
+      "id": "st-helens-magistrates-court",
+      "name": "St Helens Magistrates' Court",
+      "location": "St Helens",
+      "lat": 53.453,
+      "lon": -2.7373,
+      "aliases": [
+        "St Helens",
+        "St Helens County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/st-helens-county-court-and-family-court"
+    },
+    {
+      "id": "stockport-magistrates-court",
+      "name": "Stockport Magistrates' Court",
+      "location": "Stockport",
+      "lat": 53.4106,
+      "lon": -2.1575,
+      "aliases": [
+        "Stockport"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/stockport-magistrates-court",
+      "rule_name": "Stockport",
+      "match": [
+        [
+          "stockport"
+        ]
+      ]
+    },
+    {
+      "id": "wigan-magistrates-court",
+      "name": "Wigan Magistrates' Court",
+      "location": "Wigan",
+      "lat": 53.5448,
+      "lon": -2.6318,
+      "aliases": [
+        "Wigan",
+        "Wigan County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/wigan-county-court-and-family-court"
+    },
+    {
+      "id": "bradford-family-court",
+      "name": "Bradford Family Court",
+      "location": "Bradford",
+      "lat": 53.796,
+      "lon": -1.7594,
+      "aliases": [
+        "Bradford",
+        "Bradford Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bradford-combined-court-centre"
+    },
+    {
+      "id": "doncaster-family-court",
+      "name": "Doncaster Family Court",
+      "location": "Doncaster",
+      "lat": 53.5228,
+      "lon": -1.1285,
+      "aliases": [
+        "Doncaster",
+        "Doncaster Justice Centre North",
+        "Doncaster Justice Centre South"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/doncaster-justice-centre-south"
+    },
+    {
+      "id": "gateshead-magistrates-court",
+      "name": "Gateshead Magistrates' Court",
+      "location": "Gateshead",
+      "lat": 54.9526,
+      "lon": -1.6034,
+      "aliases": [
+        "Gateshead",
+        "Gateshead County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/gateshead-county-court-and-family-court"
+    },
+    {
+      "id": "huddersfield-family-court",
+      "name": "Huddersfield Family Court",
+      "location": "Huddersfield",
+      "lat": 53.6458,
+      "lon": -1.785,
+      "aliases": [
+        "Huddersfield",
+        "Huddersfield County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/huddersfield-county-court-and-family-court"
+    },
+    {
+      "id": "kingston-upon-hull-family-court",
+      "name": "Kingston-Upon-Hull Family Court",
+      "location": "Hull",
+      "lat": 53.7457,
+      "lon": -0.3367,
+      "aliases": [
+        "Kingston-Upon-Hull",
+        "Hull",
+        "Kingston-upon-Hull Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/kingston-upon-hull-combined-court-centre",
+      "rule_name": "Hull (Kingston upon Hull)",
+      "match": [
+        [
+          "hull"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "leeds-family-court",
+      "name": "Leeds Family Court",
+      "location": "Leeds",
+      "lat": 53.8008,
+      "lon": -1.5491,
+      "aliases": [
+        "Leeds",
+        "Leeds Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/leeds-combined-court-centre"
+    },
+    {
+      "id": "middlesbrough-family-court",
+      "name": "Middlesbrough Family Court",
+      "location": "Middlesbrough",
+      "lat": 54.5742,
+      "lon": -1.235,
+      "aliases": [
+        "Middlesbrough",
+        "Middlesbrough County Court at Teesside Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/middlesbrough-county-court-at-teesside-combined-court"
+    },
+    {
+      "id": "newcastle-upon-tyne-family-court",
+      "name": "Newcastle upon Tyne Family Court",
+      "location": "Newcastle",
+      "lat": 54.9783,
+      "lon": -1.6178,
+      "aliases": [
+        "Newcastle upon Tyne",
+        "Newcastle",
+        "Newcastle Civil & Family Courts and Tribunals Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/newcastle-civil-family-courts-and-tribunals-centre",
+      "rule_name": "Newcastle upon Tyne",
+      "match": [
+        [
+          "newcastle",
+          "upon",
+          "tyne"
+        ],
+        [
+          "newcastle",
+          "civil"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "sheffield-family-court",
+      "name": "Sheffield Family Court",
+      "location": "Sheffield",
+      "lat": 53.3811,
+      "lon": -1.4701,
+      "aliases": [
+        "Sheffield",
+        "Sheffield Designated Family Court",
+        "Sheffield Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/sheffield-combined-court-centre"
+    },
+    {
+      "id": "sunderland-family-court",
+      "name": "Sunderland Family Court",
+      "location": "Sunderland",
+      "lat": 54.9069,
+      "lon": -1.3838,
+      "aliases": [
+        "Sunderland",
+        "Sunderland County, Family, Magistrates’ and Tribunal Hearings"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/sunderland-county-family-magistrates-and-tribunal-hearings"
+    },
+    {
+      "id": "york-family-court",
+      "name": "York Family Court",
+      "location": "York",
+      "lat": 53.9591,
+      "lon": -1.0815,
+      "aliases": [
+        "York",
+        "York County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/york-county-court-and-family-court"
+    },
+    {
+      "id": "birmingham-family-court",
+      "name": "Birmingham Family Court",
+      "location": "Birmingham",
+      "lat": 52.4862,
+      "lon": -1.8904,
+      "aliases": [
+        "Birmingham",
+        "Birmingham Civil and Family Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/birmingham-civil-and-family-justice-centre",
+      "rule_name": "Birmingham",
+      "match": [
+        [
+          "birmingham"
+        ]
+      ]
+    },
+    {
+      "id": "coventry-family-court",
+      "name": "Coventry Family Court",
+      "location": "Coventry",
+      "lat": 52.4056,
+      "lon": -1.5064,
+      "aliases": [
+        "Coventry",
+        "Coventry Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/coventry-combined-court-centre",
+      "rule_name": "Coventry",
+      "match": [
+        [
+          "coventry"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "leicester-family-court",
+      "name": "Leicester Family Court",
+      "location": "Leicester",
+      "lat": 52.6299,
+      "lon": -1.1274,
+      "aliases": [
+        "Leicester",
+        "Leicester County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/leicester-county-court-and-family-court"
+    },
+    {
+      "id": "lincoln-family-court",
+      "name": "Lincoln Family Court",
+      "location": "Lincoln",
+      "lat": 53.2307,
+      "lon": -0.5406,
+      "aliases": [
+        "Lincoln",
+        "Lincoln County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/lincoln-county-court-and-family-court",
+      "rule_name": "Lincoln",
+      "match": [
+        [
+          "lincoln"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "northampton-family-court",
+      "name": "Northampton Family Court",
+      "location": "Northampton",
+      "lat": 52.2405,
+      "lon": -0.9027,
+      "aliases": [
+        "Northampton",
+        "Northampton Crown, County and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/northampton-crown-county-and-family-court"
+    },
+    {
+      "id": "nottingham-family-court",
+      "name": "Nottingham Family Court",
+      "location": "Nottingham",
+      "lat": 52.9485,
+      "lon": -1.1467,
+      "aliases": [
+        "Nottingham",
+        "Nottingham County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/nottingham-county-court-and-family-court",
+      "rule_name": "Nottingham",
+      "match": [
+        [
+          "nottingham"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "stoke-on-trent-family-court",
+      "name": "Stoke-on-Trent Family Court",
+      "location": "Stoke-on-Trent",
+      "lat": 53.022,
+      "lon": -2.1758,
+      "aliases": [
+        "Stoke-on-Trent",
+        "Stoke-on-Trent Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/stoke-on-trent-combined-court"
+    },
+    {
+      "id": "telford-magistrates-court",
+      "name": "Telford Magistrates' Court",
+      "location": "Telford",
+      "lat": 52.6766,
+      "lon": -2.4474,
+      "aliases": [
+        "Telford",
+        "Telford County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/telford-county-court-and-family-court",
+      "rule_name": "Telford",
+      "match": [
+        [
+          "telford"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "wolverhampton-family-court",
+      "name": "Wolverhampton Family Court",
+      "location": "Wolverhampton",
+      "lat": 52.5855,
+      "lon": -2.129,
+      "aliases": [
+        "Wolverhampton",
+        "Wolverhampton Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/wolverhampton-combined-court-centre",
+      "rule_name": "Wolverhampton",
+      "match": [
+        [
+          "wolverhampton"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "worcester-family-court",
+      "name": "Worcester Family Court",
+      "location": "Worcester",
+      "lat": 52.1936,
+      "lon": -2.221,
+      "aliases": [
+        "Worcester",
+        "Worcester Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/worcester-combined-court"
+    },
+    {
+      "id": "aldershot-magistrates-court",
+      "name": "Aldershot Magistrates' Court",
+      "location": "Aldershot",
+      "lat": 51.248,
+      "lon": -0.7636,
+      "aliases": [
+        "Aldershot",
+        "Aldershot Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/aldershot-justice-centre",
+      "rule_name": "Aldershot",
+      "match": [
+        [
+          "aldershot"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "basingstoke-magistrates-court",
+      "name": "Basingstoke Magistrates' Court",
+      "location": "Basingstoke",
+      "lat": 51.2664,
+      "lon": -1.0871,
+      "aliases": [
+        "Basingstoke",
+        "Basingstoke Law Courts",
+        "North Hampshire",
+        "North Hampshire Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/basingstoke-law-courts",
+      "rule_name": "North Hampshire (Basingstoke)",
+      "match": [
+        [
+          "north",
+          "hampshire"
+        ],
+        [
+          "basingstoke"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "bedford-magistrates-court",
+      "name": "Bedford Magistrates' Court",
+      "location": "Bedford",
+      "lat": 52.1357,
+      "lon": -0.4669,
+      "aliases": [
+        "Bedford",
+        "Bedford County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bedford-county-court-and-family-court"
+    },
+    {
+      "id": "canterbury-family-court",
+      "name": "Canterbury Family Court",
+      "location": "Canterbury",
+      "lat": 51.2802,
+      "lon": 1.0789,
+      "aliases": [
+        "Canterbury",
+        "Canterbury Magistrates' Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/canterbury-magistrates-court",
+      "rule_name": "Canterbury",
+      "match": [
+        [
+          "canterbury"
+        ]
+      ],
+      "email": {
+        "default": "Family.kent@justice.gov.uk"
+      }
+    },
+    {
+      "id": "chelmsford-family-court",
+      "name": "Chelmsford Family Court",
+      "location": "Chelmsford",
+      "lat": 51.7356,
+      "lon": 0.4685,
+      "aliases": [
+        "Chelmsford",
+        "Chelmsford Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/chelmsford-county-and-family-court",
+      "rule_name": "Chelmsford",
+      "match": [
+        [
+          "chelmsford"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "colchester-magistrates-court",
+      "name": "Colchester Magistrates' Court",
+      "location": "Colchester",
+      "lat": 51.886,
+      "lon": 0.9035,
+      "aliases": [
+        "Colchester",
+        "Colchester Magistrates' Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/colchester-magistrates-court-and-family-court"
+    },
+    {
+      "id": "guildford-family-court",
+      "name": "Guildford Family Court",
+      "location": "Guildford",
+      "lat": 51.2362,
+      "lon": -0.5704,
+      "aliases": [
+        "Guildford",
+        "Guildford County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/guildford-county-court-and-family-court"
+    },
+    {
+      "id": "ipswich-family-court",
+      "name": "Ipswich Family Court",
+      "location": "Ipswich",
+      "lat": 52.0594,
+      "lon": 1.1556,
+      "aliases": [
+        "Ipswich",
+        "Ipswich County Court and Family Hearing Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/ipswich-county-court-and-family-hearing-centre",
+      "rule_name": "Ipswich",
+      "match": [
+        [
+          "ipswich"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "luton-family-court",
+      "name": "Luton Family Court",
+      "location": "Luton",
+      "lat": 51.8787,
+      "lon": -0.42,
+      "aliases": [
+        "Luton",
+        "Luton Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/luton-justice-centre"
+    },
+    {
+      "id": "medway-magistrates-court",
+      "name": "Medway Magistrates' Court",
+      "location": "Medway",
+      "lat": 51.3886,
+      "lon": 0.5214,
+      "aliases": [
+        "Medway",
+        "Medway County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/medway-county-court-and-family-court",
+      "rule_name": "Medway",
+      "match": [
+        [
+          "medway"
+        ]
+      ],
+      "email": {
+        "default": "Family.kent@justice.gov.uk"
+      }
+    },
+    {
+      "id": "norwich-family-court",
+      "name": "Norwich Family Court",
+      "location": "Norwich",
+      "lat": 52.6309,
+      "lon": 1.2974,
+      "aliases": [
+        "Norwich",
+        "Norwich Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/norwich-combined-court-centre"
+    },
+    {
+      "id": "oxford-family-court",
+      "name": "Oxford Family Court",
+      "location": "Oxford",
+      "lat": 51.752,
+      "lon": -1.2577,
+      "aliases": [
+        "Oxford",
+        "Oxford Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/oxford-combined-court-centre"
+    },
+    {
+      "id": "portsmouth-family-court",
+      "name": "Portsmouth Family Court",
+      "location": "Portsmouth",
+      "lat": 50.7958,
+      "lon": -1.0912,
+      "aliases": [
+        "Portsmouth",
+        "Portsmouth Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/portsmouth-combined-court-centre"
+    },
+    {
+      "id": "reading-family-court",
+      "name": "Reading Family Court",
+      "location": "Reading",
+      "lat": 51.4543,
+      "lon": -0.9781,
+      "aliases": [
+        "Reading",
+        "Reading Magistrates' Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/reading-magistrates-court-and-family-court"
+    },
+    {
+      "id": "slough-family-court",
+      "name": "Slough Family Court",
+      "location": "Slough",
+      "lat": 51.5105,
+      "lon": -0.595,
+      "aliases": [
+        "Slough",
+        "Slough County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/slough-county-court-and-family-court"
+    },
+    {
+      "id": "southampton-family-court",
+      "name": "Southampton Family Court",
+      "location": "Southampton",
+      "lat": 50.9097,
+      "lon": -1.4044,
+      "aliases": [
+        "Southampton",
+        "Southampton Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/southampton-combined-court-centre",
+      "rule_name": "Southampton",
+      "match": [
+        [
+          "southampton"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "worthing-magistrates-court",
+      "name": "Worthing Magistrates' Court",
+      "location": "Worthing",
+      "lat": 50.8145,
+      "lon": -0.3716,
+      "aliases": [
+        "Worthing",
+        "Worthing County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/worthing-county-court-and-family-court"
+    },
+    {
+      "id": "bristol-family-court",
+      "name": "Bristol Family Court",
+      "location": "Bristol",
+      "lat": 51.4545,
+      "lon": -2.5879,
+      "aliases": [
+        "Bristol",
+        "Bristol Civil and Family Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bristol-civil-and-family-justice-centre"
+    },
+    {
+      "id": "cardiff-family-court",
+      "name": "Cardiff Family Court",
+      "location": "Cardiff",
+      "lat": 51.4816,
+      "lon": -3.1791,
+      "aliases": [
+        "Cardiff",
+        "Cardiff Civil and Family Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/cardiff-civil-and-family-justice-centre"
+    },
+    {
+      "id": "exeter-family-court",
+      "name": "Exeter Family Court",
+      "location": "Exeter",
+      "lat": 50.7184,
+      "lon": -3.5339,
+      "aliases": [
+        "Exeter",
+        "Exeter Law Courts"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/exeter-law-courts",
+      "rule_name": "Exeter",
+      "match": [
+        [
+          "exeter"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "newport-family-court",
+      "name": "Newport Family Court",
+      "location": "Newport",
+      "lat": 51.5909,
+      "lon": -2.9925,
+      "aliases": [
+        "Newport",
+        "Newport (South Wales) County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/newport-south-wales-county-court-and-family-court"
+    },
+    {
+      "id": "swansea-family-court",
+      "name": "Swansea Family Court",
+      "location": "Swansea",
+      "lat": 51.6214,
+      "lon": -3.9436,
+      "aliases": [
+        "Swansea",
+        "Swansea Civil Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/swansea-civil-justice-centre",
+      "rule_name": "Swansea",
+      "match": [
+        [
+          "swansea"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "taunton-family-court",
+      "name": "Taunton Family Court",
+      "location": "Taunton",
+      "lat": 51.015,
+      "lon": -3.1006,
+      "aliases": [
+        "Taunton",
+        "Taunton Crown, County and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/taunton-crown-county-and-family-court"
+    },
+    {
+      "id": "truro-family-court",
+      "name": "Truro Family Court",
+      "location": "Truro, Cornwall",
+      "lat": 50.2632,
+      "lon": -5.051,
+      "aliases": [
+        "Truro",
+        "Truro, Cornwall",
+        "Truro Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/truro-county-court-and-family-court"
+    },
+    {
+      "id": "wrexham-magistrates-court",
+      "name": "Wrexham Magistrates' Court",
+      "location": "Wrexham",
+      "lat": 53.0462,
+      "lon": -2.993,
+      "aliases": [
+        "Wrexham",
+        "Wrexham County and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/wrexham-county-and-family--court"
+    },
+    {
+      "id": "plymouth-family-court",
+      "name": "Plymouth Family Court",
+      "location": "Plymouth",
+      "lat": 50.3755,
+      "lon": -4.1427,
+      "aliases": [
+        "Plymouth",
+        "Plymouth Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/plymouth-combined-court"
+    },
+    {
+      "id": "preston-family-court",
+      "name": "Preston Family Court",
+      "location": "Preston",
+      "lat": 53.759,
+      "lon": -2.7038,
+      "aliases": [
+        "Preston",
+        "Preston Crown Court and Family Court (Sessions House)"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/preston-crown-court-and-family-court-sessions-house"
+    },
+    {
+      "id": "blackpool-family-court",
+      "name": "Blackpool Family Court",
+      "location": "Blackpool",
+      "lat": 53.8175,
+      "lon": -3.0516,
+      "aliases": [
+        "Blackpool",
+        "Blackpool Family and Civil Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/blackpool-family-and-civil-court"
+    },
+    {
+      "id": "carlisle-family-court",
+      "name": "Carlisle Family Court",
+      "location": "Carlisle",
+      "lat": 54.8951,
+      "lon": -2.9382,
+      "aliases": [
+        "Carlisle",
+        "Carlisle Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/carlisle-combined-court"
+    },
+    {
+      "id": "winchester-family-court",
+      "name": "Winchester Family Court",
+      "location": "Winchester",
+      "lat": 51.0629,
+      "lon": -1.3169,
+      "aliases": [
+        "Winchester",
+        "Winchester Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/winchester-combined-court-centre"
+    },
+    {
+      "id": "bournemouth-family-court",
+      "name": "Bournemouth Family Court",
+      "location": "Bournemouth",
+      "lat": 50.7479,
+      "lon": -1.8163,
+      "aliases": [
+        "Bournemouth",
+        "Bournemouth Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bournemouth-and-poole-county-court-and-family-court"
+    },
+    {
+      "id": "brighton-family-court",
+      "name": "Brighton Family Court",
+      "location": "Brighton",
+      "lat": 50.8229,
+      "lon": -0.1417,
+      "aliases": [
+        "Brighton",
+        "Brighton-Hearing Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/brighton-hearing-centre"
+    },
+    {
+      "id": "cambridge-family-court",
+      "name": "Cambridge Family Court",
+      "location": "Cambridge",
+      "lat": 52.2044,
+      "lon": 0.1321,
+      "aliases": [
+        "Cambridge",
+        "Cambridge County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/cambridge-county-court-and-family-court"
+    },
+    {
+      "id": "peterborough-family-court",
+      "name": "Peterborough Family Court",
+      "location": "Peterborough",
+      "lat": 52.5697,
+      "lon": -0.2429,
+      "aliases": [
+        "Peterborough",
+        "Peterborough Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/peterborough-combined-court-centre",
+      "rule_name": "Peterborough",
+      "match": [
+        [
+          "peterborough"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "derby-family-court",
+      "name": "Derby Family Court",
+      "location": "Derby",
+      "lat": 52.9225,
+      "lon": -1.4746,
+      "aliases": [
+        "Derby",
+        "Derby Combined Court Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/derby-combined-court-centre"
+    },
+    {
+      "id": "gloucester-family-court",
+      "name": "Gloucester Family Court",
+      "location": "Gloucester",
+      "lat": 51.8637,
+      "lon": -2.243,
+      "aliases": [
+        "Gloucester",
+        "Gloucester and Cheltenham County and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/gloucester-and-cheltenham-county-and-family-court",
+      "rule_name": "Gloucestershire (Gloucester)",
+      "match": [
+        [
+          "gloucestershire"
+        ],
+        [
+          "gloucester"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "shrewsbury-family-court",
+      "name": "Shrewsbury Family Court",
+      "location": "Shrewsbury",
+      "lat": 52.7118,
+      "lon": -2.7528,
+      "aliases": [
+        "Shrewsbury"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/shrewsbury-crown-court"
+    },
+    {
+      "id": "swindon-family-court",
+      "name": "Swindon Family Court",
+      "location": "Swindon",
+      "lat": 51.5639,
+      "lon": -1.784,
+      "aliases": [
+        "Swindon",
+        "Swindon Combined Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/swindon-combined-court"
+    },
+    {
+      "id": "bath-family-court",
+      "name": "Bath Family Court",
+      "location": "Bath",
+      "lat": 51.3797,
+      "lon": -2.3596,
+      "aliases": [
+        "Bath",
+        "Bath Law Courts (Civil, Family and Magistrates)"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bath-law-courts-civil-family-and-magistrates"
+    },
+    {
+      "id": "blackburn-family-court",
+      "name": "Blackburn Family Court",
+      "location": "Blackburn",
+      "lat": 53.749,
+      "lon": -2.4839,
+      "aliases": [
+        "Blackburn"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/blackburn-family-court"
+    },
+    {
+      "id": "bolton-family-court",
+      "name": "Bolton Family Court",
+      "location": "Bolton",
+      "lat": 53.5778,
+      "lon": -2.4284,
+      "aliases": [
+        "Bolton"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bolton-crown-court"
+    },
+    {
+      "id": "warrington-family-court",
+      "name": "Warrington Family Court",
+      "location": "Warrington",
+      "lat": 53.3896,
+      "lon": -2.5966,
+      "aliases": [
+        "Warrington"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/warrington-crown-court"
+    },
+    {
+      "id": "barrow-family-court",
+      "name": "Barrow-in-Furness Family Court",
+      "location": "Barrow-in-Furness",
+      "lat": 54.1121,
+      "lon": -3.2183,
+      "aliases": [
+        "Barrow",
+        "Barrow-in-Furness",
+        "Barrow-in-Furness County Court and Family Court"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/barrow-in-furness-county-court-and-family-court"
+    },
+    {
+      "id": "burnley-family-court",
+      "name": "Burnley Family Court",
+      "location": "Burnley",
+      "lat": 53.8181,
+      "lon": -2.2347,
+      "aliases": [
+        "Burnley",
+        "Reedley Family Hearing Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/reedley-family-hearing-centre"
+    },
+    {
+      "id": "hereford-family-court",
+      "name": "Hereford Family Court",
+      "location": "Hereford",
+      "lat": 52.0553,
+      "lon": -2.7136,
+      "aliases": [
+        "Hereford"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/hereford-justice-centre"
+    },
+    {
+      "id": "barnstaple-magistrates-county-and-family-court",
+      "name": "Barnstaple Magistrates', County and Family Court",
+      "location": "Barnstaple",
+      "lat": 51.0813,
+      "lon": -4.0648,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/barnstaple-magistrates-county-and-family-court"
+    },
+    {
+      "id": "basildon-magistrates-court-and-family-court",
+      "name": "Basildon Magistrates' Court and Family Court",
+      "location": "Basildon",
+      "lat": 51.5719,
+      "lon": 0.4586,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/basildon-magistrates-court-and-family-court"
+    },
+    {
+      "id": "blackwood-civil-and-family-court",
+      "name": "Blackwood Civil and Family Court",
+      "location": "Blackwood",
+      "lat": 51.6665,
+      "lon": -3.1929,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/blackwood-civil-and-family-court"
+    },
+    {
+      "id": "bradford-and-keighley-magistrates-court-and-family-court",
+      "name": "Bradford and Keighley Magistrates' Court and Family Court",
+      "location": "Bradford",
+      "lat": 53.7917,
+      "lon": -1.7552,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bradford-and-keighley-magistrates-court-and-family-court"
+    },
+    {
+      "id": "brentford-county-and-family-court",
+      "name": "Brentford County and Family Court",
+      "location": "Brentford",
+      "lat": 51.4843,
+      "lon": -0.3044,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/brentford-county-and-family-court"
+    },
+    {
+      "id": "bromley-county-court-and-family-court",
+      "name": "Bromley County Court and Family Court",
+      "location": "Bromley",
+      "lat": 51.4088,
+      "lon": 0.0134,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bromley-county-court-and-family-court"
+    },
+    {
+      "id": "bury-st-edmunds-county-court-and-family-court",
+      "name": "Bury St Edmunds County Court and Family Court",
+      "location": "Bury St Edmunds",
+      "lat": 52.2486,
+      "lon": 0.711,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bury-st-edmunds-county-court-and-family-court",
+      "rule_name": "Bury St Edmunds",
+      "match": [
+        [
+          "bury",
+          "st",
+          "edmunds"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "carmarthen-county-court-and-family-court",
+      "name": "Carmarthen County Court and Family Court",
+      "location": "Carmarthen",
+      "lat": 51.855,
+      "lon": -4.3179,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/carmarthen-county-court-and-family-court",
+      "rule_name": "Carmarthen",
+      "match": [
+        [
+          "carmarthen"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "clerkenwell-and-shoreditch-county-court-and-family-court",
+      "name": "Clerkenwell and Shoreditch County Court and Family Court",
+      "location": "London",
+      "lat": 51.5247,
+      "lon": -0.0976,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/clerkenwell-and-shoreditch-county-court-and-family-court"
+    },
+    {
+      "id": "croydon-county-court-and-family-court",
+      "name": "Croydon County Court and Family Court",
+      "location": "Croydon",
+      "lat": 51.3733,
+      "lon": -0.0921,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/croydon-county-court-and-family-court"
+    },
+    {
+      "id": "darlington-county-court-and-family-court",
+      "name": "Darlington County Court and Family Court",
+      "location": "Darlington",
+      "lat": 54.5236,
+      "lon": -1.5584,
+      "aliases": [
+        "Darlington Justice Centre"
+      ],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/darlington-justice-centre"
+    },
+    {
+      "id": "darlington-magistrates-court-and-family-court",
+      "name": "Darlington Magistrates' Court and Family Court",
+      "location": "Darlington",
+      "lat": 54.524,
+      "lon": -1.5498,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/darlington-magistrates-court-and-family-court"
+    },
+    {
+      "id": "dartford-county-court-and-family-court",
+      "name": "Dartford County Court and Family Court",
+      "location": "Dartford",
+      "lat": 51.4453,
+      "lon": 0.2203,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/dartford-county-court-and-family-court",
+      "rule_name": "Dartford",
+      "match": [
+        [
+          "dartford"
+        ]
+      ],
+      "email": {
+        "default": "Family.kent@justice.gov.uk"
+      }
+    },
+    {
+      "id": "dudley-county-court-and-family-court",
+      "name": "Dudley County Court and Family Court",
+      "location": "Dudley",
+      "lat": 52.5099,
+      "lon": -2.0879,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/dudley-county-court-and-family-court",
+      "rule_name": "Dudley",
+      "match": [
+        [
+          "dudley"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "durham-county-court-and-family-court",
+      "name": "Durham County Court and Family Court",
+      "location": "Durham",
+      "lat": 54.7727,
+      "lon": -1.5694,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/durham-county-court-and-family-court"
+    },
+    {
+      "id": "east-london-family-court",
+      "name": "East London Family Court",
+      "location": "London",
+      "lat": 51.5059,
+      "lon": -0.0256,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/east-london-family-court",
+      "rule_name": "East London",
+      "match": [
+        [
+          "east",
+          "london"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "great-yarmouth-magistrates-court-and-family-court",
+      "name": "Great Yarmouth Magistrates' Court and Family Court",
+      "location": "Great Yarmouth",
+      "lat": 52.6132,
+      "lon": 1.7249,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/great-yarmouth-magistrates-court-and-family-court"
+    },
+    {
+      "id": "grimsby-magistrates-court-and-family-court",
+      "name": "Grimsby Magistrates' Court and Family Court",
+      "location": "Grimsby",
+      "lat": 53.5675,
+      "lon": -0.0814,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/grimsby-magistrates-court-and-family-court",
+      "rule_name": "Grimsby",
+      "match": [
+        [
+          "grimsby"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "hastings-county-court-and-family-court",
+      "name": "Hastings County Court and Family Court",
+      "location": "Hastings",
+      "lat": 50.8594,
+      "lon": 0.5666,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/hastings-county-court-and-family-court"
+    },
+    {
+      "id": "haverfordwest-county-court-and-family-court",
+      "name": "Haverfordwest County Court and Family Court",
+      "location": "Haverfordwest",
+      "lat": 51.801,
+      "lon": -4.9806,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/haverfordwest-county-court-and-family-court",
+      "rule_name": "Haverfordwest",
+      "match": [
+        [
+          "haverfordwest"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "hertford-county-court-and-family-court",
+      "name": "Hertford County Court and Family Court",
+      "location": "Hertford",
+      "lat": 51.7963,
+      "lon": -0.078,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/hertford-county-court-and-family-court"
+    },
+    {
+      "id": "high-wycombe-magistrates-court-and-family-court",
+      "name": "High Wycombe Magistrates' Court and Family Court",
+      "location": "High Wycombe",
+      "lat": 51.6276,
+      "lon": -0.7461,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/high-wycombe-magistrates-court-and-family-court"
+    },
+    {
+      "id": "horsham-county-court-and-family-court",
+      "name": "Horsham County Court and Family Court",
+      "location": "Horsham",
+      "lat": 51.0685,
+      "lon": -0.3227,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/horsham-county-court-and-family-court"
+    },
+    {
+      "id": "kings-lynn-magistrates-court-and-family-court",
+      "name": "King's Lynn Magistrates' Court and Family Court",
+      "location": "King's Lynn",
+      "lat": 52.7517,
+      "lon": 0.394,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/kings-lynn-magistrates-court-and-family-court"
+    },
+    {
+      "id": "kirklees-huddersfield-magistrates-court-and-family-court",
+      "name": "Kirklees (Huddersfield) Magistrates' Court and Family Court",
+      "location": "Huddersfield",
+      "lat": 53.6443,
+      "lon": -1.7839,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/kirklees-huddersfield-magistrates-court-and-family-court"
+    },
+    {
+      "id": "leeds-district-magistrates-court-and-family-court",
+      "name": "Leeds District Magistrates' Court and Family Court",
+      "location": "Leeds",
+      "lat": 53.801,
+      "lon": -1.5529,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/leeds-district-magistrates-court-and-family-court"
+    },
+    {
+      "id": "leyland-family-hearing-centre",
+      "name": "Leyland Family Hearing Centre",
+      "location": "Leyland",
+      "lat": 53.6905,
+      "lon": -2.6998,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/leyland-family-hearing-centre"
+    },
+    {
+      "id": "llandrindod-wells-magistrates-and-family-court",
+      "name": "Llandrindod Wells Magistrates' and Family Court",
+      "location": "Llandrindod Wells",
+      "lat": 52.2518,
+      "lon": -3.3698,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/llandrindod-wells-magistrates-and-family-court"
+    },
+    {
+      "id": "milton-keynes-county-court-and-family-court",
+      "name": "Milton Keynes County Court and Family Court",
+      "location": "Milton Keynes",
+      "lat": 52.0412,
+      "lon": -0.7654,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/milton-keynes-county-court-and-family-court"
+    },
+    {
+      "id": "milton-keynes-magistrates-court-and-family-court",
+      "name": "Milton Keynes Magistrates' Court and Family Court",
+      "location": "Milton Keynes",
+      "lat": 52.041,
+      "lon": -0.7663,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/milton-keynes-magistrates-court-and-family-court"
+    },
+    {
+      "id": "north-shields-county-court-and-family-court",
+      "name": "North Shields County Court and Family Court",
+      "location": "North Shields",
+      "lat": 54.9976,
+      "lon": -1.4594,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/north-shields-county-court-and-family-court"
+    },
+    {
+      "id": "pontypridd-county-court-and-family-court",
+      "name": "Pontypridd County Court and Family Court",
+      "location": "Pontypridd",
+      "lat": 51.5998,
+      "lon": -3.3443,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/pontypridd-county-court-and-family-court"
+    },
+    {
+      "id": "reedley-family-hearing-centre",
+      "name": "Reedley Family Hearing Centre",
+      "location": "Burnley",
+      "lat": 53.8181,
+      "lon": -2.2347,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/reedley-family-hearing-centre"
+    },
+    {
+      "id": "romford-county-court-and-family-court",
+      "name": "Romford County Court and Family Court",
+      "location": "Romford",
+      "lat": 51.5826,
+      "lon": 0.1876,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/romford-county-court-and-family-court"
+    },
+    {
+      "id": "sevenoaks-magistrates-court-and-family-court",
+      "name": "Sevenoaks Magistrates' Court and Family Court",
+      "location": "Sevenoaks",
+      "lat": 51.2801,
+      "lon": 0.1773,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/sevenoaks-magistrates-court-and-family-court"
+    },
+    {
+      "id": "skipton-county-court-and-family-court",
+      "name": "Skipton County Court and Family Court",
+      "location": "Skipton",
+      "lat": 53.9613,
+      "lon": -2.0132,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/skipton-county-court-and-family-court"
+    },
+    {
+      "id": "south-tyneside-county-court-and-family-court",
+      "name": "South Tyneside County Court and Family Court",
+      "location": "South Shields",
+      "lat": 54.9931,
+      "lon": -1.4389,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/south-tyneside-county-court-and-family-court"
+    },
+    {
+      "id": "southend-county-court-and-family-court",
+      "name": "Southend County Court and Family Court",
+      "location": "Southend-on-Sea",
+      "lat": 51.5437,
+      "lon": 0.7097,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/southend-county-court-and-family-court",
+      "rule_name": "Southend",
+      "match": [
+        [
+          "southend"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "staines-county-court-and-family-court",
+      "name": "Staines County Court and Family Court",
+      "location": "Staines",
+      "lat": 51.4291,
+      "lon": -0.4981,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/staines-county-court-and-family-court"
+    },
+    {
+      "id": "staines-magistrates-court-and-family-court",
+      "name": "Staines Magistrates' Court and Family Court",
+      "location": "Staines",
+      "lat": 51.4291,
+      "lon": -0.4981,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/staines-magistrates-court-and-family-court"
+    },
+    {
+      "id": "thanet-county-court-and-family-court",
+      "name": "Thanet County Court and Family Court",
+      "location": "Margate",
+      "lat": 51.3876,
+      "lon": 1.3818,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/thanet-county-court-and-family-court",
+      "rule_name": "Thanet",
+      "match": [
+        [
+          "thanet"
+        ]
+      ],
+      "email": {
+        "default": "Family.kent@justice.gov.uk"
+      }
+    },
+    {
+      "id": "torquay-and-newton-abbot-county-court-and-family-court",
+      "name": "Torquay and Newton Abbot County and Family Court",
+      "location": "Torquay",
+      "lat": 50.4868,
+      "lon": -3.5518,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/torquay-and-newton-abbot-county-court-and-family-court"
+    },
+    {
+      "id": "uxbridge-county-court-and-family-court",
+      "name": "Uxbridge County Court and Family Court",
+      "location": "Hayes",
+      "lat": 51.5223,
+      "lon": -0.4215,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/uxbridge-county-court-and-family-court"
+    },
+    {
+      "id": "wakefield-civil-and-family-justice-centre",
+      "name": "Wakefield Civil and Family Justice Centre",
+      "location": "Wakefield",
+      "lat": 53.6833,
+      "lon": -1.5062,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/wakefield-civil-and-family-justice-centre"
+    },
+    {
+      "id": "walsall-county-and-family-court",
+      "name": "Walsall County and Family Court",
+      "location": "Walsall",
+      "lat": 52.5848,
+      "lon": -1.978,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/walsall-county-and-family-court",
+      "rule_name": "Walsall",
+      "match": [
+        [
+          "walsall"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "watford-county-court-and-family-court",
+      "name": "Watford County Court and Family Court",
+      "location": "Watford",
+      "lat": 51.6535,
+      "lon": -0.3945,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/watford-county-court-and-family-court"
+    },
+    {
+      "id": "west-london-family-court",
+      "name": "West London Family Court",
+      "location": "Feltham",
+      "lat": 51.4585,
+      "lon": -0.4126,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/west-london-family-court"
+    },
+    {
+      "id": "weston-super-mare-county-court-and-family-court",
+      "name": "Weston-Super-Mare County Court and Family Court",
+      "location": "Weston-super-Mare",
+      "lat": 51.3607,
+      "lon": -2.9051,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/weston-super-mare-county-court-and-family-court"
+    },
+    {
+      "id": "yeovil-county-family-and-magistrates-court",
+      "name": "Yeovil County, Family and Magistrates' Court",
+      "location": "Yeovil",
+      "lat": 50.9396,
+      "lon": -2.6338,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/yeovil-county-family-and-magistrates-court"
+    },
+    {
+      "id": "aberystwyth-justice-centre",
+      "name": "Aberystwyth Justice Centre",
+      "location": "Aberystwyth",
+      "lat": 52.4091,
+      "lon": -4.0871,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/aberystwyth-justice-centre",
+      "rule_name": "Aberystwyth",
+      "match": [
+        [
+          "aberystwyth"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "barnsley-law-courts",
+      "name": "Barnsley Law Courts",
+      "location": "Barnsley",
+      "lat": 53.5547,
+      "lon": -1.4844,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/barnsley-law-courts"
+    },
+    {
+      "id": "beverley-magistrates-court-and-hearing-centre",
+      "name": "Beverley Magistrates' Court and Hearing Centre",
+      "location": "Beverley",
+      "lat": 53.8404,
+      "lon": -0.4286,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/beverley-magistrates-court-and-hearing-centre"
+    },
+    {
+      "id": "bodmin-county-court-and-family-court",
+      "name": "Bodmin Law Courts",
+      "location": "Bodmin",
+      "lat": 50.4695,
+      "lon": -4.7089,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bodmin-county-court-and-family-court"
+    },
+    {
+      "id": "bridlington-magistrates-court-and-hearing-centre",
+      "name": "Bridlington Magistrates' Court and Hearing Centre",
+      "location": "Bridlington",
+      "lat": 54.0851,
+      "lon": -0.2001,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/bridlington-magistrates-court-and-hearing-centre"
+    },
+    {
+      "id": "caernarfon-justice-centre",
+      "name": "Caernarfon Justice Centre",
+      "location": "Caernarfon",
+      "lat": 53.1404,
+      "lon": -4.2636,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/caernarfon-justice-centre"
+    },
+    {
+      "id": "chesterfield-justice-centre",
+      "name": "Chesterfield Justice Centre",
+      "location": "Chesterfield",
+      "lat": 53.237,
+      "lon": -1.4237,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/chesterfield-justice-centre"
+    },
+    {
+      "id": "harrogate-justice-centre",
+      "name": "Harrogate Justice Centre",
+      "location": "Harrogate",
+      "lat": 53.9903,
+      "lon": -1.5397,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/harrogate-justice-centre"
+    },
+    {
+      "id": "huntingdon-law-courts",
+      "name": "Huntingdon Law Courts",
+      "location": "Huntingdon",
+      "lat": 52.3302,
+      "lon": -0.1858,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/huntingdon-law-courts"
+    },
+    {
+      "id": "isle-of-wight-combined-court",
+      "name": "Isle of Wight Combined Court",
+      "location": "Newport",
+      "lat": 50.7012,
+      "lon": -1.2919,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/isle-of-wight-combined-court"
+    },
+    {
+      "id": "llandudno-magistrates-court",
+      "name": "Llandudno Magistrates' Court",
+      "location": "Llandudno",
+      "lat": 53.3202,
+      "lon": -3.8233,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/llandudno-magistrates-court"
+    },
+    {
+      "id": "llanelli-law-courts",
+      "name": "Llanelli Law Courts",
+      "location": "Llanelli",
+      "lat": 51.6821,
+      "lon": -4.1631,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/llanelli-law-courts",
+      "rule_name": "Llanelli",
+      "match": [
+        [
+          "llanelli"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "loughborough-court",
+      "name": "Loughborough Court",
+      "location": "Loughborough",
+      "lat": 52.7722,
+      "lon": -1.2022,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/loughborough-court"
+    },
+    {
+      "id": "maidstone-combined-court-centre",
+      "name": "Maidstone Combined Court Centre",
+      "location": "Maidstone",
+      "lat": 51.271,
+      "lon": 0.5187,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/maidstone-combined-court-centre",
+      "rule_name": "Maidstone",
+      "match": [
+        [
+          "maidstone"
+        ]
+      ],
+      "email": {
+        "default": "Family.kent@justice.gov.uk"
+      }
+    },
+    {
+      "id": "mansfield-magistrates-and-county-court",
+      "name": "Mansfield Magistrates' and County Court",
+      "location": "Mansfield",
+      "lat": 53.1487,
+      "lon": -1.2056,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/mansfield-magistrates-and-county-court"
+    },
+    {
+      "id": "merthyr-tydfil-combined-court-centre",
+      "name": "Merthyr Tydfil Combined Court Centre",
+      "location": "Merthyr Tydfil",
+      "lat": 51.7476,
+      "lon": -3.3805,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/merthyr-tydfil-combined-court-centre"
+    },
+    {
+      "id": "mold-justice-centre",
+      "name": "Mold Justice Centre",
+      "location": "Mold",
+      "lat": 53.177,
+      "lon": -3.1372,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/mold-justice-centre"
+    },
+    {
+      "id": "newton-aycliffe-magistrates-court",
+      "name": "Newton Aycliffe Magistrates' Court",
+      "location": "Newton Aycliffe",
+      "lat": 54.6204,
+      "lon": -1.5696,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/newton-aycliffe-magistrates-court"
+    },
+    {
+      "id": "port-talbot-justice-centre",
+      "name": "Port Talbot Justice Centre",
+      "location": "Port Talbot",
+      "lat": 51.5906,
+      "lon": -3.7859,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/port-talbot-justice-centre",
+      "rule_name": "Port Talbot",
+      "match": [
+        [
+          "port",
+          "talbot"
+        ]
+      ],
+      "portal_only": true
+    },
+    {
+      "id": "prestatyn-justice-centre",
+      "name": "Prestatyn Justice Centre",
+      "location": "Prestatyn",
+      "lat": 53.3366,
+      "lon": -3.4164,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/prestatyn-justice-centre"
+    },
+    {
+      "id": "redditch-magistrates-court",
+      "name": "Redditch Magistrates' Court",
+      "location": "Redditch",
+      "lat": 52.3061,
+      "lon": -1.9372,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/redditch-magistrates-court"
+    },
+    {
+      "id": "salisbury-law-courts",
+      "name": "Salisbury Law Courts",
+      "location": "Salisbury",
+      "lat": 51.0734,
+      "lon": -1.8104,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/salisbury-law-courts"
+    },
+    {
+      "id": "scarborough-justice-centre",
+      "name": "Scarborough Justice Centre",
+      "location": "Scarborough",
+      "lat": 54.2815,
+      "lon": -0.408,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/scarborough-justice-centre"
+    },
+    {
+      "id": "st-albans-magistrates-court",
+      "name": "St Albans Magistrates' Court",
+      "location": "St Albans",
+      "lat": 51.7525,
+      "lon": -0.3368,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/st-albans-magistrates-court"
+    },
+    {
+      "id": "stafford-combined-court-centre",
+      "name": "Stafford Combined Court Centre",
+      "location": "Stafford",
+      "lat": 52.8054,
+      "lon": -2.1194,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/stafford-combined-court-centre"
+    },
+    {
+      "id": "tameside-magistrates-court",
+      "name": "Tameside Magistrates' Court",
+      "location": "Ashton-under-Lyne",
+      "lat": 53.4857,
+      "lon": -2.1022,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/tameside-magistrates-court"
+    },
+    {
+      "id": "welshpool-magistrates-court",
+      "name": "Welshpool Magistrates' Court",
+      "location": "Welshpool",
+      "lat": 52.659,
+      "lon": -3.1463,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/welshpool-magistrates-court"
+    },
+    {
+      "id": "west-cumbria-courthouse",
+      "name": "West Cumbria Courthouse",
+      "location": "Workington",
+      "lat": 54.644,
+      "lon": -3.5423,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/west-cumbria-courthouse"
+    },
+    {
+      "id": "weymouth-combined-court",
+      "name": "Weymouth Combined Court",
+      "location": "Weymouth",
+      "lat": 50.6084,
+      "lon": -2.4601,
+      "aliases": [],
+      "website": "https://www.find-court-tribunal.service.gov.uk/courts/weymouth-combined-court"
+    }
+  ],
+  "chambers": [
+    {
+      "id": "10kbw",
+      "name": "10KBW",
+      "website": "https://10kbw.co.uk",
+      "phone": "020 7353 7742",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5139,
+          "lon": -0.1115,
+          "phone": "020 7353 7742",
+          "address": "Ground Floor, 10 King's Bench Walk, Temple, London EC4Y 7EB"
+        },
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4844,
+          "lon": -1.9096,
+          "phone": "0121 809 8667",
+          "address": "10 King's Bench Walk, 6 Sovereign Court, Graham Street, Birmingham B1 3JR"
+        }
+      ]
+    },
+    {
+      "id": "12-old-square",
+      "name": "12 Old Square",
+      "website": "https://12oldsquare.com",
+      "phone": "020 7404 0875",
+      "aliases": [
+        "12OS"
+      ],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5174,
+          "lon": -0.1164,
+          "phone": "020 7404 0875",
+          "address": "12 Old Square, Lincoln's Inn, London WC2A 3TX"
+        }
+      ]
+    },
+    {
+      "id": "18-st-john-street",
+      "name": "18 St John Street",
+      "website": "https://www.18sjs.com",
+      "phone": "0161 278 8263",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.4779,
+          "lon": -2.2513,
+          "phone": "0161 278 8263",
+          "address": "18 St John Street Chambers, Manchester M3 4EA"
+        }
+      ]
+    },
+    {
+      "id": "1gc-family-law",
+      "name": "1GC Family Law",
+      "website": "https://1gc.com",
+      "phone": "020 7797 7900",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.517,
+          "lon": -0.118,
+          "phone": "020 7797 7900",
+          "address": "10 Lincoln's Inn Fields, London WC2A 3BP"
+        }
+      ]
+    },
+    {
+      "id": "2-new-street",
+      "name": "2 New Street",
+      "website": "https://2newstreet.com",
+      "phone": "0116 262 5906",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Leicester",
+          "city": "Leicester",
+          "lat": 52.6369,
+          "lon": -1.1398,
+          "phone": "0116 262 5906",
+          "address": "2 New Street, Leicester LE1 5NA"
+        }
+      ]
+    },
+    {
+      "id": "2kbw",
+      "name": "2KBW",
+      "website": "https://2kbw.com",
+      "phone": "023 9283 6880",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Portsmouth",
+          "city": "Portsmouth",
+          "lat": 50.7963,
+          "lon": -1.0928,
+          "phone": "023 9283 6880",
+          "address": "3 Guildhall Walk, Portsmouth PO1 2RY"
+        },
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5132,
+          "lon": -0.109,
+          "phone": "020 7353 1746",
+          "address": "2 King's Bench Walk, Temple, London EC4Y 7DE"
+        }
+      ]
+    },
+    {
+      "id": "33-bedford-row",
+      "name": "33 Bedford Row",
+      "website": "https://www.33bedfordrow.co.uk",
+      "phone": "020 7242 6476",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5196,
+          "lon": -0.1181,
+          "phone": "020 7242 6476",
+          "address": "33 Bedford Row, London WC1R 4JH"
+        },
+        {
+          "name": "York",
+          "city": "York",
+          "lat": 53.9572,
+          "lon": -1.0863,
+          "address": "23 Micklegate, York YO1 6JH"
+        },
+        {
+          "name": "Sheffield",
+          "city": "Sheffield",
+          "lat": 53.3822,
+          "lon": -1.4724,
+          "address": "Steel City House, West Street, Sheffield S1 2GQ"
+        },
+        {
+          "name": "Chepstow",
+          "city": "Chepstow",
+          "lat": 51.645,
+          "lon": -2.67,
+          "address": "Stuart House, The Back, Chepstow NP16 5HH"
+        }
+      ]
+    },
+    {
+      "id": "39-park-square",
+      "name": "39 Park Square",
+      "website": "https://39parksquare.com",
+      "phone": "0113 245 6633",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7997,
+          "lon": -1.5492,
+          "phone": "0113 245 6633",
+          "address": "39 Park Square North, Leeds LS1 2NU"
+        }
+      ]
+    },
+    {
+      "id": "3pb-barristers",
+      "name": "3PB Barristers",
+      "website": "https://3pb.co.uk",
+      "phone": "0330 332 0773",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5132,
+          "lon": -0.1092,
+          "phone": "020 7583 8055",
+          "address": "3 Paper Buildings, Temple, London EC4Y 7EU"
+        },
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4814,
+          "lon": -1.8998,
+          "phone": "0121 289 4333",
+          "address": "Colmore Building, 20 Colmore Circus, Queensway, Birmingham B4 6AT"
+        },
+        {
+          "name": "Bournemouth",
+          "city": "Bournemouth",
+          "lat": 50.7228,
+          "lon": -1.8595,
+          "phone": "01202 292 102",
+          "address": "30 Christchurch Road, Bournemouth BH1 3PD"
+        },
+        {
+          "name": "Bristol",
+          "city": "Bristol",
+          "lat": 51.4533,
+          "lon": -2.5901,
+          "phone": "0117 928 1520",
+          "address": "Royal Talbot House, 2 Victoria Street, Bristol BS1 6BB"
+        },
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.4808,
+          "lon": -2.2426,
+          "phone": "0161 359 5333",
+          "address": "First Floor, 11 York Street, Manchester M2 2AW"
+        },
+        {
+          "name": "Oxford",
+          "city": "Oxford",
+          "lat": 51.752,
+          "lon": -1.2577,
+          "phone": "01865 793 736",
+          "address": "23 Beaumont Street, Oxford OX1 2NP"
+        },
+        {
+          "name": "Winchester",
+          "city": "Winchester",
+          "lat": 51.0629,
+          "lon": -1.3169,
+          "phone": "01962 868 884",
+          "address": "4 St Peter Street, Winchester SO23 8BW"
+        }
+      ]
+    },
+    {
+      "id": "4pb",
+      "name": "4 Paper Buildings",
+      "website": "https://4pb.com",
+      "phone": "020 7427 5200",
+      "aliases": [
+        "4PB"
+      ],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5159,
+          "lon": -0.1084,
+          "phone": "020 7427 5200",
+          "address": "3rd Floor, 3 New Street Square, London EC4A 3BF"
+        }
+      ]
+    },
+    {
+      "id": "6-pump-court",
+      "name": "6 Pump Court",
+      "website": "https://www.6pumpcourt.co.uk",
+      "phone": "020 7797 8400",
+      "aliases": [
+        "Six Pump Court"
+      ],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.513,
+          "lon": -0.111,
+          "phone": "020 7797 8400",
+          "address": "6 Pump Court, Temple, London EC4Y 7AR"
+        },
+        {
+          "name": "Maidstone",
+          "city": "Maidstone",
+          "lat": 51.2722,
+          "lon": 0.5206,
+          "phone": "020 7797 8400",
+          "address": "6-8 Mill Street, Maidstone ME15 6XH"
+        }
+      ]
+    },
+    {
+      "id": "7-harrington-street",
+      "name": "7 Harrington Street",
+      "website": "https://7hs.co.uk",
+      "phone": "0151 242 0707",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Liverpool",
+          "city": "Liverpool",
+          "lat": 53.4094,
+          "lon": -2.9877,
+          "phone": "0151 242 0707",
+          "address": "7 Harrington Street, Liverpool L2 9YH"
+        }
+      ]
+    },
+    {
+      "id": "albion-chambers",
+      "name": "Albion Chambers",
+      "website": "https://albionchambers.co.uk",
+      "phone": "0117 927 2144",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Bristol",
+          "city": "Bristol",
+          "lat": 51.4536,
+          "lon": -2.5916,
+          "phone": "0117 927 2144",
+          "address": "Albion Chambers, Broad Street, Bristol BS1 1DR"
+        },
+        {
+          "name": "Taunton",
+          "city": "Taunton",
+          "lat": 51.0135,
+          "lon": -3.1094,
+          "phone": "0117 927 2144",
+          "address": "29 Park Street, Taunton TA1 4DG"
+        }
+      ]
+    },
+    {
+      "id": "atlantic-chambers",
+      "name": "Hundred Court Chambers",
+      "website": "https://hundredcourt.co.uk",
+      "phone": "0151 242 0222",
+      "aliases": [
+        "Atlantic Chambers",
+        "Atlantic and Oriel Chambers",
+        "Oriel Chambers"
+      ],
+      "branches": [
+        {
+          "name": "Liverpool",
+          "city": "Liverpool",
+          "lat": 53.4094,
+          "lon": -2.9906,
+          "phone": "0151 242 0222",
+          "address": "Exchange Station, Tithebarn Street, Liverpool L2 2QP"
+        }
+      ]
+    },
+    {
+      "id": "bank-house-chambers",
+      "name": "Bank House Chambers",
+      "website": "https://www.bankhousechambers.co.uk",
+      "phone": "0114 275 1223",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Sheffield",
+          "city": "Sheffield",
+          "lat": 53.3836,
+          "lon": -1.4675,
+          "phone": "0114 275 1223",
+          "address": "Old Bank House, 3 Hartshead, Sheffield S1 2EL"
+        }
+      ]
+    },
+    {
+      "id": "becket-chambers",
+      "name": "Becket Chambers",
+      "website": "https://becket-chambers.co.uk",
+      "phone": "01227 786331",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Canterbury",
+          "city": "Canterbury",
+          "lat": 51.2921,
+          "lon": 1.0647,
+          "phone": "01227 786331",
+          "address": "Canterbury Innovation Centre, University Road, Canterbury CT2 7FG"
+        },
+        {
+          "name": "Brighton",
+          "city": "Brighton",
+          "lat": 50.8294,
+          "lon": -0.1399,
+          "phone": "01323 407299",
+          "address": "Mocatta House, Trafalgar Place, Brighton BN1 4DU"
+        },
+        {
+          "name": "Dartford",
+          "city": "Dartford",
+          "lat": 51.4557,
+          "lon": 0.2488,
+          "phone": "01322 473182",
+          "address": "Regus, Victory Way, Admirals Park, Crossways, Dartford DA2 6QD"
+        },
+        {
+          "name": "Kings Hill",
+          "city": "Kings Hill",
+          "lat": 51.2765,
+          "lon": 0.3944,
+          "phone": "01622 230957",
+          "address": "26 Kings Hill Avenue, Kings Hill, West Malling, Kent ME19 4UA"
+        },
+        {
+          "name": "Tunbridge Wells",
+          "city": "Tunbridge Wells",
+          "lat": 51.1272,
+          "lon": 0.2601,
+          "phone": "01892 575254",
+          "address": "The Pantiles Chambers, 85 High Street, Tunbridge Wells, Kent TN1 1XP"
+        }
+      ]
+    },
+    {
+      "id": "broadway-house-chambers",
+      "name": "Broadway House Chambers",
+      "website": "https://broadwayhouse.co.uk",
+      "phone": "01274 722560",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Bradford",
+          "city": "Bradford",
+          "lat": 53.7941,
+          "lon": -1.7467,
+          "phone": "01274 722560",
+          "address": "Devere House, Vicar Lane, Little Germany, Bradford BD1 5AH"
+        },
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7967,
+          "lon": -1.5489,
+          "phone": "0113 246 2600",
+          "address": "1 City Square, Leeds LS1 2ES"
+        }
+      ]
+    },
+    {
+      "id": "central-chambers",
+      "name": "Central Chambers",
+      "website": "https://centralchambers.co.uk",
+      "phone": "0161 236 1133",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.4798,
+          "lon": -2.2419,
+          "phone": "0161 236 1133",
+          "address": "Chancery Place, 50 Brown Street, Manchester M2 2JG"
+        }
+      ]
+    },
+    {
+      "id": "charterhouse-chambers",
+      "name": "Charterhouse Chambers",
+      "website": "https://www.charterhousechambers.com",
+      "phone": "0151 705 9345",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Liverpool",
+          "city": "Liverpool",
+          "lat": 53.4077,
+          "lon": -2.9941,
+          "phone": "0151 705 9345",
+          "address": "20 Chapel Street, Liverpool L3 9AG"
+        },
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.4823,
+          "lon": -2.249,
+          "phone": "0161 667 7795",
+          "address": "Arkwright House, Manchester M3 2LF"
+        }
+      ]
+    },
+    {
+      "id": "chartlands-chambers",
+      "name": "Chartlands Chambers",
+      "website": "https://www.chartlands.org",
+      "phone": "01604 603322",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Northampton",
+          "city": "Northampton",
+          "lat": 52.2383,
+          "lon": -0.882,
+          "phone": "01604 603322",
+          "address": "34 Billing Road, Northampton NN1 5DQ"
+        }
+      ]
+    },
+    {
+      "id": "college-chambers",
+      "name": "College Chambers",
+      "website": "https://www.college-chambers.co.uk",
+      "phone": "023 8023 0338",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Southampton",
+          "city": "Southampton",
+          "lat": 50.914,
+          "lon": -1.4053,
+          "phone": "023 8023 0338",
+          "address": "19 Carlton Crescent, Southampton SO15 2ET"
+        }
+      ]
+    },
+    {
+      "id": "coram-chambers",
+      "name": "Coram Chambers",
+      "website": "https://coramchambers.co.uk",
+      "phone": "020 7092 3700",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5177,
+          "lon": -0.1183,
+          "phone": "020 7092 3700",
+          "address": "9-11 Fulwood Place, London WC1V 6HG"
+        }
+      ]
+    },
+    {
+      "id": "cornwall-street-chambers",
+      "name": "Cornwall Street Chambers",
+      "website": "https://cornwallstreet.co.uk",
+      "phone": "0121 233 7500",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4802,
+          "lon": -1.9014,
+          "phone": "0121 233 7500",
+          "address": "Christchurch House, 30 Waterloo Street, Birmingham B2 5TJ"
+        },
+        {
+          "name": "Oxford",
+          "city": "Oxford",
+          "lat": 51.7475,
+          "lon": -1.2567,
+          "phone": "01865 311066",
+          "address": "60 St Aldate's, Oxford OX1 1ST"
+        },
+        {
+          "name": "Maidstone",
+          "city": "Maidstone",
+          "lat": 51.2709,
+          "lon": 0.5239,
+          "phone": "01622 688592",
+          "address": "Kestrel House, Knightrider Street, Maidstone ME15 6LU"
+        }
+      ]
+    },
+    {
+      "id": "crown-chambers",
+      "name": "Crown Chambers",
+      "website": "https://www.crown-chambers.com",
+      "phone": "01482 014658",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Hull",
+          "city": "Hull",
+          "lat": 53.7447,
+          "lon": -0.3316,
+          "phone": "01482 014658",
+          "address": "93-95 Alfred Gelder Street, Hull HU1 1EP"
+        }
+      ]
+    },
+    {
+      "id": "deans-court-chambers",
+      "name": "Deans Court Chambers",
+      "website": "https://deanscourt.co.uk",
+      "phone": "0161 214 6000",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.478,
+          "lon": -2.2516,
+          "phone": "0161 214 6000",
+          "address": "24 St John Street, Manchester M3 4DF"
+        },
+        {
+          "name": "Preston Chambers Annex",
+          "city": "Preston",
+          "lat": 53.7613,
+          "lon": -2.6925,
+          "phone": "01772 565600",
+          "address": "Ringway House, Percy Street, Preston PR1 1HQ"
+        }
+      ]
+    },
+    {
+      "id": "dere-street-barristers",
+      "name": "Dere Street Barristers",
+      "website": "https://derestreet.co.uk",
+      "phone": "0344 335 1551",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Newcastle upon Tyne",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9697,
+          "lon": -1.6043,
+          "phone": "0344 335 1551",
+          "address": "33 Broad Chare, Newcastle upon Tyne NE1 3DQ",
+          "label": "Newcastle, Broad Chare"
+        },
+        {
+          "name": "York",
+          "city": "York",
+          "lat": 53.957,
+          "lon": -1.0903,
+          "phone": "0344 335 1551",
+          "address": "14 Toft Green, York YO1 6JT"
+        },
+        {
+          "name": "Middlesbrough",
+          "city": "Middlesbrough",
+          "lat": 54.5745,
+          "lon": -1.2308,
+          "phone": "0344 335 1551",
+          "address": "Ground Floor, 2 Centre Square, Middlesbrough TS1 2BF"
+        },
+        {
+          "name": "Newcastle, Northumberland Street",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9773,
+          "lon": -1.6131,
+          "key": "Newcastle, Northumberland Street",
+          "label": "Newcastle, Northumberland Street",
+          "phone": "0344 335 1551",
+          "address": "Provincial House, 150 Northumberland Street, Newcastle upon Tyne NE1 7DQ"
+        }
+      ]
+    },
+    {
+      "id": "east-anglian-chambers",
+      "name": "East Anglian Chambers",
+      "website": "https://ealaw.co.uk",
+      "phone": "01473 214481",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Ipswich",
+          "city": "Ipswich",
+          "lat": 52.0594,
+          "lon": 1.1556,
+          "phone": "01473 214481",
+          "address": "5 Museum Street, Ipswich IP1 1HQ"
+        },
+        {
+          "name": "Norwich",
+          "city": "Norwich",
+          "lat": 52.6309,
+          "lon": 1.3013,
+          "phone": "01603 617351",
+          "address": "4 The Close, Norwich NR1 4DH"
+        },
+        {
+          "name": "Chelmsford",
+          "city": "Chelmsford",
+          "lat": 51.7282,
+          "lon": 0.466,
+          "phone": "01245 215660",
+          "address": "140 New London Road, Chelmsford CM2 0AW"
+        }
+      ]
+    },
+    {
+      "id": "exchange-chambers",
+      "name": "Exchange Chambers",
+      "website": "https://exchangechambers.co.uk",
+      "phone": "0161 833 2722",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.4788,
+          "lon": -2.249,
+          "phone": "0161 833 2722",
+          "address": "201 Deansgate, Manchester M3 3NW"
+        },
+        {
+          "name": "Liverpool",
+          "city": "Liverpool",
+          "lat": 53.4054,
+          "lon": -2.9894,
+          "phone": "0151 236 7747",
+          "address": "One Derby Square, Liverpool L2 9XX"
+        },
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7978,
+          "lon": -1.5494,
+          "phone": "0113 203 1970",
+          "address": "Oxford House, Oxford Row, Leeds LS1 3BE"
+        }
+      ]
+    },
+    {
+      "id": "fenners-chambers",
+      "name": "Fenners Chambers",
+      "website": "https://fennerschambers.com",
+      "phone": "01223 368761",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Cambridge",
+          "city": "Cambridge",
+          "lat": 52.2113,
+          "lon": 0.1078,
+          "phone": "01223 368761",
+          "address": "3 Madingley Road, Cambridge CB3 0EE"
+        }
+      ]
+    },
+    {
+      "id": "fountain-chambers",
+      "name": "Fountain Chambers",
+      "website": "https://fountainchambers.co.uk",
+      "phone": "01642 804040",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Middlesbrough",
+          "city": "Middlesbrough",
+          "lat": 54.5742,
+          "lon": -1.235,
+          "phone": "01642 804040",
+          "address": "Cleveland Business Centre, 1 Watson Street, Middlesbrough TS1 2RQ"
+        },
+        {
+          "name": "Newcastle upon Tyne",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9684,
+          "lon": -1.6122,
+          "address": "Clavering House, Clavering Place, Newcastle upon Tyne NE1 3NG"
+        }
+      ]
+    },
+    {
+      "id": "fourteen",
+      "name": "Fourteen",
+      "website": "https://fourteen.co.uk",
+      "phone": "020 7242 0858",
+      "aliases": [
+        "14 Gray's Inn Square"
+      ],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5195,
+          "lon": -0.1123,
+          "phone": "020 7242 0858",
+          "address": "14 Gray's Inn Square, London WC1R 5JP"
+        }
+      ]
+    },
+    {
+      "id": "garden-court-chambers",
+      "name": "Garden Court Chambers",
+      "website": "https://gardencourtchambers.co.uk",
+      "phone": "020 7993 7600",
+      "aliases": [
+        "GCC"
+      ],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5114,
+          "lon": -0.1067,
+          "phone": "020 7993 7600",
+          "address": "9 Carmelite Street, London EC4Y 0DR"
+        }
+      ]
+    },
+    {
+      "id": "guildford-chambers",
+      "name": "Guildford Chambers",
+      "website": "https://guildfordchambers.com",
+      "phone": "01483 539131",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Guildford",
+          "city": "Guildford",
+          "lat": 51.2362,
+          "lon": -0.5704,
+          "phone": "01483 539131",
+          "address": "Stoke House, Leapale Lane, Guildford GU1 4LY"
+        },
+        {
+          "name": "Reading",
+          "city": "Reading",
+          "lat": 51.4557,
+          "lon": -0.968,
+          "phone": "0118 900 0704",
+          "address": "Davidson House, Forbury Square, Reading RG1 3EU"
+        },
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5056,
+          "lon": -0.1362,
+          "phone": "020 7152 6050",
+          "address": "78-79 Pall Mall, London SW1Y 5ES"
+        }
+      ]
+    },
+    {
+      "id": "halcyon-chambers",
+      "name": "Halcyon Chambers",
+      "website": "https://www.halcyonchambers.com",
+      "phone": "0121 237 6035",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.482,
+          "lon": -1.8958,
+          "phone": "0121 237 6035",
+          "address": "The Lewis Building, 35 Bull Street, Birmingham B4 6EQ"
+        }
+      ]
+    },
+    {
+      "id": "harcourt-chambers",
+      "name": "Harcourt Chambers",
+      "website": "https://harcourtchambers.co.uk",
+      "phone": "020 7353 6961",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5141,
+          "lon": -0.1102,
+          "phone": "020 7353 6961",
+          "address": "2 Harcourt Buildings, Temple, London EC4Y 9DB"
+        },
+        {
+          "name": "Oxford",
+          "city": "Oxford",
+          "lat": 51.7479,
+          "lon": -1.2559,
+          "phone": "01865 791559",
+          "address": "Churchill House, 3 St Aldate's Courtyard, 38 St Aldate's, Oxford OX1 1BN"
+        }
+      ]
+    },
+    {
+      "id": "iscoed-chambers",
+      "name": "Iscoed Chambers",
+      "website": "https://www.iscoedchambers.co.uk",
+      "phone": "01792 652988",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Swansea",
+          "city": "Swansea",
+          "lat": 51.6157,
+          "lon": -3.957,
+          "phone": "01792 652988",
+          "address": "86 St Helens Road, Swansea SA1 4BQ"
+        }
+      ]
+    },
+    {
+      "id": "kbg-chambers",
+      "name": "KBG Chambers",
+      "website": "https://kbgchambers.co.uk",
+      "phone": "01752 221551",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Plymouth",
+          "city": "Plymouth",
+          "lat": 50.3598,
+          "lon": -4.1669,
+          "phone": "01752 221551",
+          "address": "Unit 18, Mills Bakery, Royal William Yard, Plymouth PL1 3GE"
+        },
+        {
+          "name": "Truro",
+          "city": "Truro",
+          "lat": 50.2632,
+          "lon": -5.051,
+          "phone": "01872 672551",
+          "address": "13 Walsingham Place, Truro TR1 2RP"
+        },
+        {
+          "name": "Exeter",
+          "city": "Exeter",
+          "lat": 50.7217,
+          "lon": -3.5262,
+          "address": "The Senate, Third Floor, Exeter EX1 1UG"
+        }
+      ]
+    },
+    {
+      "id": "kbw-chambers",
+      "name": "KBW Chambers",
+      "website": "https://kbwchambers.com",
+      "phone": "0113 297 1200",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7912,
+          "lon": -1.5519,
+          "phone": "0113 297 1200",
+          "address": "The Engine House, No 1 Foundry Square, Leeds LS11 5DL"
+        }
+      ]
+    },
+    {
+      "id": "kch-garden-square",
+      "name": "KCH Garden Square",
+      "website": "https://kchgardensquare.co.uk",
+      "phone": "0115 941 8851",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Nottingham",
+          "city": "Nottingham",
+          "lat": 52.9535,
+          "lon": -1.1577,
+          "phone": "0115 941 8851",
+          "address": "1 Oxford Street, Nottingham NG1 5BH"
+        },
+        {
+          "name": "Leicester",
+          "city": "Leicester",
+          "lat": 52.629,
+          "lon": -1.1257,
+          "phone": "0116 298 7500",
+          "address": "96a New Walk, Leicester LE1 7EA"
+        }
+      ]
+    },
+    {
+      "id": "kenworthy-s-chambers",
+      "name": "Kenworthy's Chambers",
+      "website": "https://www.kenworthysbarristers.co.uk",
+      "phone": "0161 832 4036",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.4816,
+          "lon": -2.2388,
+          "phone": "0161 832 4036",
+          "address": "3rd Floor, Victoria Buildings, 1-7 Princess Street, Albert Square, Manchester M2 4DF"
+        }
+      ]
+    },
+    {
+      "id": "lincoln-house-chambers",
+      "name": "Lincoln House Chambers",
+      "website": "https://lincolnhousechambers.com",
+      "phone": "0161 832 5701",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.4811,
+          "lon": -2.2467,
+          "phone": "0161 832 5701",
+          "address": "Tower 12, 18-22 Bridge Street, Manchester M3 3BZ"
+        }
+      ]
+    },
+    {
+      "id": "linenhall-chambers",
+      "name": "Linenhall Chambers",
+      "website": "https://www.lhchambers.co.uk",
+      "phone": "01244 348282",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Chester",
+          "city": "Chester",
+          "lat": 53.1905,
+          "lon": -2.8908,
+          "phone": "01244 348282",
+          "address": "1 Stanley Place, Chester CH1 2LU"
+        }
+      ]
+    },
+    {
+      "id": "magdalen-chambers",
+      "name": "Magdalen Chambers",
+      "website": "https://magdalenchambers.co.uk",
+      "phone": "01392 285200",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Exeter",
+          "city": "Exeter",
+          "lat": 50.7204,
+          "lon": -3.5272,
+          "phone": "01392 285200",
+          "address": "Victory House, Dean Clarke Gardens, Exeter EX2 4AA"
+        }
+      ]
+    },
+    {
+      "id": "new-bailey-chambers",
+      "name": "New Bailey Chambers",
+      "website": "https://newbailey.com",
+      "phone": "0151 236 9402",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Liverpool",
+          "city": "Liverpool",
+          "lat": 53.4019,
+          "lon": -2.9837,
+          "phone": "0151 236 9402",
+          "address": "2nd Floor, 10 Duke Street, Liverpool L1 5AS"
+        }
+      ]
+    },
+    {
+      "id": "new-park-court",
+      "name": "New Park Court",
+      "website": "https://newparkcourt.co.uk",
+      "phone": "0113 243 3277",
+      "aliases": [
+        "Park Court Chambers",
+        "Park Court"
+      ],
+      "branches": [
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7974,
+          "lon": -1.5501,
+          "phone": "0113 243 3277",
+          "address": "16 Park Place, Leeds LS1 2SJ"
+        },
+        {
+          "name": "Newcastle",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9701,
+          "lon": -1.6116,
+          "phone": "0191 232 1980",
+          "address": "3 Broad Chare, Newcastle upon Tyne NE1 3DQ"
+        }
+      ]
+    },
+    {
+      "id": "new-walk-chambers",
+      "name": "New Walk Chambers",
+      "website": "https://www.newwalkchambers.co.uk",
+      "phone": "0116 255 9144",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Leicester",
+          "city": "Leicester",
+          "lat": 52.635,
+          "lon": -1.13,
+          "phone": "0116 255 9144",
+          "address": "PO Box 11024, Leicester LE1 8FH"
+        }
+      ]
+    },
+    {
+      "id": "nine-chambers",
+      "name": "Nine Chambers",
+      "website": "https://ninechambers.com",
+      "phone": "0161 955 9000",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.478,
+          "lon": -2.2446,
+          "phone": "0161 955 9000",
+          "address": "37 Peter Street, Manchester M2 5GB"
+        }
+      ]
+    },
+    {
+      "id": "no-18-chambers",
+      "name": "No.18 Chambers",
+      "website": "https://no18chambers.com",
+      "phone": "023 8073 6812",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Southampton",
+          "city": "Southampton",
+          "lat": 50.9097,
+          "lon": -1.4044,
+          "phone": "023 8073 6812",
+          "address": "21 Carlton Crescent, Southampton SO15 2ET"
+        }
+      ]
+    },
+    {
+      "id": "no-5-barristers-chambers",
+      "name": "No.5 Barristers' Chambers",
+      "website": "https://no5.com",
+      "phone": "0345 210 5555",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4797,
+          "lon": -1.8951,
+          "phone": "0345 210 5555",
+          "address": "103 Colmore Row, Birmingham B3 3AG"
+        },
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5105,
+          "lon": -0.1209,
+          "phone": "020 7420 7500",
+          "address": "Fifth Floor, 7 Savoy Court, London WC2R 0EX"
+        },
+        {
+          "name": "Bristol",
+          "city": "Bristol",
+          "lat": 51.4496,
+          "lon": -2.5937,
+          "phone": "0117 917 8500",
+          "address": "30 Queen Square, Bristol BS1 4ND"
+        }
+      ]
+    },
+    {
+      "id": "no8-chambers",
+      "name": "No8 Chambers",
+      "website": "https://www.no8chambers.co.uk",
+      "phone": "0121 236 5514",
+      "aliases": [
+        "No.8 Chambers",
+        "No 8 Chambers"
+      ],
+      "branches": [
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4807,
+          "lon": -1.9001,
+          "phone": "0121 236 5514",
+          "address": "Portman House, 5-7 Temple Row West, Birmingham B2 5NY"
+        }
+      ]
+    },
+    {
+      "id": "north-square-barristers",
+      "name": "North Square Barristers",
+      "website": "https://www.northsquarebarristers.com",
+      "phone": "0191 429 3838",
+      "aliases": [
+        "NSQB"
+      ],
+      "branches": [
+        {
+          "name": "Newcastle upon Tyne",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9753,
+          "lon": -1.6089,
+          "phone": "0191 429 3838",
+          "address": "6 Higham Place, Newcastle upon Tyne NE1 8AF"
+        }
+      ]
+    },
+    {
+      "id": "northampton-chambers",
+      "name": "Northampton Chambers",
+      "website": "https://northampton-chambers.co.uk",
+      "phone": "01604 636271",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Northampton",
+          "city": "Northampton",
+          "lat": 52.2379,
+          "lon": -0.8882,
+          "phone": "01604 636271",
+          "address": "10 Spencer Parade, Northampton NN1 5AQ"
+        }
+      ]
+    },
+    {
+      "id": "octagon-chambers",
+      "name": "Octagon Chambers",
+      "website": "https://www.octagon-legal.co.uk",
+      "phone": "01603 623 186",
+      "aliases": [
+        "Octagon Legal"
+      ],
+      "branches": [
+        {
+          "name": "Norwich",
+          "city": "Norwich",
+          "lat": 52.6334,
+          "lon": 1.2957,
+          "phone": "01603 623 186",
+          "address": "19 Colegate, Norwich NR3 1BN"
+        }
+      ]
+    },
+    {
+      "id": "one-pump-court",
+      "name": "One Pump Court",
+      "website": "https://onepumpcourt.co.uk",
+      "phone": "020 7842 7070",
+      "aliases": [
+        "OPC"
+      ],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5134,
+          "lon": -0.1098,
+          "phone": "020 7842 7070",
+          "address": "1 Pump Court, Elm Court, Temple, London EC4Y 7AH"
+        }
+      ]
+    },
+    {
+      "id": "pallant-chambers",
+      "name": "Pallant Chambers",
+      "website": "https://www.pallantchambers.co.uk",
+      "phone": "01243 784538",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Chichester",
+          "city": "Chichester",
+          "lat": 50.8357,
+          "lon": -0.778,
+          "phone": "01243 784538",
+          "address": "12 North Pallant, Chichester PO19 1TQ"
+        },
+        {
+          "name": "Southampton",
+          "city": "Southampton",
+          "lat": 50.9147,
+          "lon": -1.4043,
+          "phone": "023 8080 3008",
+          "address": "Director General's House, Rockstone Place, Southampton SO15 2EP"
+        }
+      ]
+    },
+    {
+      "id": "park-square-barristers",
+      "name": "Park Square Barristers",
+      "website": "https://www.parksquarebarristers.co.uk",
+      "phone": "0113 245 9763",
+      "aliases": [
+        "PSQB",
+        "Park Square"
+      ],
+      "branches": [
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7995,
+          "lon": -1.5517,
+          "phone": "0113 245 9763",
+          "address": "6 Park Square East, Leeds LS1 2LW"
+        },
+        {
+          "name": "Teesside",
+          "city": "Middlesbrough",
+          "lat": 54.5742,
+          "lon": -1.235,
+          "phone": "01642 232523",
+          "address": "Ground Floor, 2 Centre Square, Middlesbrough TS1 2BF"
+        },
+        {
+          "name": "Newcastle",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9701,
+          "lon": -1.6116,
+          "phone": "0191 406 7800",
+          "address": "3-7 Broad Chare, First Floor, Baltic Chambers, Newcastle upon Tyne NE1 3DQ"
+        }
+      ]
+    },
+    {
+      "id": "parklane-plowden",
+      "name": "Parklane Plowden",
+      "website": "https://parklaneplowden.co.uk",
+      "phone": "0330 390 4303",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.8008,
+          "lon": -1.5491,
+          "phone": "0113 228 5000",
+          "address": "19 Westgate, Leeds, West Yorkshire LS1 2RD"
+        },
+        {
+          "name": "Newcastle",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9744,
+          "lon": -1.6112,
+          "phone": "0191 221 2121",
+          "address": "Portland House, New Bridge Street West, Newcastle upon Tyne NE1 8AL"
+        }
+      ]
+    },
+    {
+      "id": "pendragon-chambers",
+      "name": "Pendragon Chambers",
+      "website": "https://www.pendragonchambers.com",
+      "phone": "01792 411188",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Swansea",
+          "city": "Swansea",
+          "lat": 51.6197,
+          "lon": -3.9311,
+          "phone": "01792 411188",
+          "address": "Suite 7, J Shed, Kings Road, SA1 Waterfront, Swansea SA1 8PL"
+        }
+      ]
+    },
+    {
+      "id": "pump-court-chambers",
+      "name": "Pump Court Chambers",
+      "website": "https://www.pumpcourtchambers.com",
+      "phone": "020 7353 0711",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "London",
+          "city": "London",
+          "lat": 51.5128,
+          "lon": -0.1088,
+          "phone": "020 7353 0711",
+          "address": "3 Pump Court, Temple, London EC4Y 7AJ"
+        },
+        {
+          "name": "Winchester",
+          "city": "Winchester",
+          "lat": 51.062,
+          "lon": -1.3174,
+          "phone": "01962 868161",
+          "address": "31 Southgate Street, Winchester SO23 9EB"
+        },
+        {
+          "name": "Swindon",
+          "city": "Swindon",
+          "lat": 51.564,
+          "lon": -1.7837,
+          "phone": "01793 539899",
+          "address": "3 Newbridge Square, Aylesbury Street, Swindon SN1 1HN"
+        },
+        {
+          "name": "Canterbury",
+          "city": "Canterbury",
+          "lat": 51.2786,
+          "lon": 1.0819,
+          "phone": "01227 764899",
+          "address": "6-8 Longmarket, Canterbury CT1 2JS"
+        }
+      ]
+    },
+    {
+      "id": "queen-square-chambers",
+      "name": "Queen Square Chambers",
+      "website": "https://qsc.law",
+      "phone": "0117 921 1966",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Bristol",
+          "city": "Bristol",
+          "lat": 51.4507,
+          "lon": -2.5961,
+          "phone": "0117 921 1966",
+          "address": "56 Queen Square, Bristol BS1 4PR"
+        },
+        {
+          "name": "Cardiff",
+          "city": "Cardiff",
+          "lat": 51.483,
+          "lon": -3.1775,
+          "phone": "029 2236 2349",
+          "address": "3rd Floor, Capital Tower, Greyfriars Road, Cardiff CF10 3AG"
+        }
+      ]
+    },
+    {
+      "id": "regency-chambers",
+      "name": "Regency Chambers",
+      "website": "https://www.regencychambers.co.uk",
+      "phone": "01733 315215",
+      "aliases": [
+        "Regency Barristers"
+      ],
+      "branches": [
+        {
+          "name": "Peterborough",
+          "city": "Peterborough",
+          "lat": 52.5711,
+          "lon": -0.2392,
+          "phone": "01733 315215",
+          "address": "Almoners Hall, Gravel Walk, Minster Precincts, Peterborough PE1 1YU"
+        }
+      ]
+    },
+    {
+      "id": "regent-chambers",
+      "name": "Regent Chambers",
+      "website": "https://regentchambers.co.uk",
+      "phone": "01782 286666",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Stoke-on-Trent",
+          "city": "Stoke-on-Trent",
+          "lat": 53.0238,
+          "lon": -2.1763,
+          "phone": "01782 286666",
+          "address": "Regent House, 3 Pall Mall, Hanley, Stoke-on-Trent ST1 1HP"
+        }
+      ]
+    },
+    {
+      "id": "ropewalk-chambers",
+      "name": "Ropewalk Chambers",
+      "website": "https://ropewalk.co.uk",
+      "phone": "0115 947 2581",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Nottingham",
+          "city": "Nottingham",
+          "lat": 52.9543,
+          "lon": -1.1556,
+          "phone": "0115 947 2581",
+          "address": "24 The Ropewalk, Nottingham NG1 5EF"
+        }
+      ]
+    },
+    {
+      "id": "rowchester-chambers",
+      "name": "Rowchester Chambers",
+      "website": "https://rowchesterchambers.co.uk",
+      "phone": "0121 233 2327",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4816,
+          "lon": -1.8997,
+          "phone": "0121 233 2327",
+          "address": "Cubo, 55 Colmore Row, Birmingham B3 2AA"
+        }
+      ]
+    },
+    {
+      "id": "spire-barristers",
+      "name": "Spire Barristers",
+      "website": "https://www.spirebarristers.co.uk",
+      "phone": "0113 200 2400",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7953,
+          "lon": -1.5438,
+          "phone": "0113 200 2400",
+          "address": "Ambler House, 2 Trevelyan Square, Leeds LS1 6AE"
+        }
+      ]
+    },
+    {
+      "id": "st-ives-chambers",
+      "name": "St Ives Chambers",
+      "website": "https://stiveschambers.co.uk",
+      "phone": "0121 236 0863",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4843,
+          "lon": -1.8957,
+          "phone": "0121 236 0863",
+          "address": "1-3 Whittall Street, Birmingham B4 6DH"
+        },
+        {
+          "name": "Nottingham",
+          "city": "Nottingham",
+          "lat": 52.9519,
+          "lon": -1.1558,
+          "phone": "0115 958 0885",
+          "address": "Cubo, Standard Court, Park Row, Nottingham NG1 6GN"
+        }
+      ]
+    },
+    {
+      "id": "st-john-s-buildings",
+      "name": "St John's Buildings",
+      "website": "https://stjohnsbuildings.com",
+      "phone": "0161 214 1500",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Manchester",
+          "city": "Manchester",
+          "lat": 53.478,
+          "lon": -2.2518,
+          "phone": "0161 214 1500",
+          "address": "24a-26 St John Street, Manchester M3 4DJ"
+        },
+        {
+          "name": "Sheffield",
+          "city": "Sheffield",
+          "lat": 53.382,
+          "lon": -1.4712,
+          "phone": "0114 273 8951",
+          "address": "7 Leopold Street, Sheffield S1 2GY"
+        },
+        {
+          "name": "Chester",
+          "city": "Chester",
+          "lat": 53.1886,
+          "lon": -2.8926,
+          "phone": "01244 323 070",
+          "address": "21 White Friars, Chester CH1 1NZ"
+        },
+        {
+          "name": "Liverpool",
+          "city": "Liverpool",
+          "lat": 53.409,
+          "lon": -2.988,
+          "phone": "0151 243 6000",
+          "address": "38 Vernon Street, Liverpool L2 2AY"
+        },
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7985,
+          "lon": -1.5525,
+          "phone": "0113 484 8899",
+          "address": "Floor 3, St Paul's House, 23 Park Square, Leeds LS1 2ND"
+        }
+      ]
+    },
+    {
+      "id": "st-mary-s-chambers",
+      "name": "St Mary's Chambers",
+      "website": "https://stmarysfamily.co.uk",
+      "phone": "0115 950 3503",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Nottingham",
+          "city": "Nottingham",
+          "lat": 52.952,
+          "lon": -1.1431,
+          "phone": "0115 950 3503",
+          "address": "32a Stoney Street, Nottingham NG1 1LL"
+        }
+      ]
+    },
+    {
+      "id": "st-pauls-chambers",
+      "name": "St Pauls Chambers",
+      "website": "https://stpaulschambers.com",
+      "phone": "0113 245 5866",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7989,
+          "lon": -1.548,
+          "phone": "0113 245 5866",
+          "address": "Park Row House, 19-20 Park Row, Leeds LS1 5JF"
+        }
+      ]
+    },
+    {
+      "id": "st-philips-chambers",
+      "name": "St Philips Chambers",
+      "website": "https://st-philips.com",
+      "phone": "0121 246 7000",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Birmingham",
+          "city": "Birmingham",
+          "lat": 52.4814,
+          "lon": -1.8998,
+          "phone": "0121 246 7000",
+          "address": "55 Temple Row, Birmingham B2 5LS"
+        },
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7991,
+          "lon": -1.553,
+          "phone": "0113 244 6691",
+          "address": "29 Park Square, Leeds LS1 2PQ"
+        }
+      ]
+    },
+    {
+      "id": "trinity-chambers",
+      "name": "Trinity Chambers",
+      "website": "https://trinitychambers.co.uk",
+      "phone": "0191 232 1927",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Newcastle upon Tyne",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9693,
+          "lon": -1.6046,
+          "phone": "0191 232 1927",
+          "address": "The Custom House, Quayside, Newcastle upon Tyne NE1 3DE",
+          "label": "Newcastle, Quayside"
+        },
+        {
+          "name": "Middlesbrough",
+          "city": "Middlesbrough",
+          "lat": 54.5752,
+          "lon": -1.2297,
+          "phone": "01642 247569",
+          "address": "Cleveland Business Centre, Watson Street, Middlesbrough TS1 2RQ"
+        },
+        {
+          "name": "Leeds",
+          "city": "Leeds",
+          "lat": 53.7977,
+          "lon": -1.5515,
+          "phone": "0113 323 5955",
+          "address": "Eyton House, 12 Park Place, Leeds LS1 2RU"
+        },
+        {
+          "name": "Newcastle, Ridley Place",
+          "city": "Newcastle upon Tyne",
+          "lat": 54.9771,
+          "lon": -1.6121,
+          "key": "Newcastle, Ridley Place",
+          "label": "Newcastle, Ridley Place",
+          "phone": "0191 232 1927",
+          "address": "24 Ridley Place, Newcastle upon Tyne NE1 8JW"
+        }
+      ]
+    },
+    {
+      "id": "trinity-chambers-chelmsford",
+      "name": "Trinity Chambers (Chelmsford)",
+      "website": "https://www.trinitychambers.com",
+      "phone": "01245 605040",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Chelmsford",
+          "city": "Chelmsford",
+          "lat": 51.7226,
+          "lon": 0.4597,
+          "phone": "01245 605040",
+          "address": "Highfield House, Moulsham Street, Chelmsford CM2 9AH"
+        }
+      ]
+    },
+    {
+      "id": "wilberforce-chambers-hullbar",
+      "name": "Wilberforce Chambers (Hullbar)",
+      "website": "https://www.wilberforcebarristers.co.uk",
+      "phone": "01482 323 264",
+      "aliases": [],
+      "branches": [
+        {
+          "name": "Hull",
+          "city": "Hull",
+          "lat": 53.744,
+          "lon": -0.331,
+          "phone": "01482 323 264",
+          "address": "7-9 Bishop Lane, Hull HU1 1PA"
+        }
+      ]
+    }
+  ],
+  "rule_notes": {},
+  "note": "Family courts and barristers' chambers, from public sources. Check an address before relying on it."
+}

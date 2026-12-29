@@ -1,0 +1,20 @@
+[Unit]
+Description=Send one signed check-in to the canary Function, so its silence raises the alarm if this box dies
+After=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=/etc/caseforge-canary.env
+ExecStart=/usr/bin/python3 /opt/caseforge-canary/canary_beat.py
+TimeoutStartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+InaccessiblePaths=/root /home

@@ -1,0 +1,46 @@
+[Unit]
+Description=export.example.net status board for referrer (serves one snapshot file; no database, hub or client-folder access)
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+Type=simple
+User=export-board
+Group=export-board
+EnvironmentFile=/etc/export-board.env
+Environment=EXPORT_BOARD_SNAPSHOT=/var/lib/export-board/snapshot.json
+StateDirectory=export-board-reports
+StateDirectoryMode=0700
+Environment=EXPORT_BOARD_REPORTS=/var/lib/export-board-reports
+Environment=EXPORT_BOARD_HOST=127.0.0.1
+Environment=EXPORT_BOARD_PORT=8741
+ExecStart=/usr/bin/python3 /opt/export-board/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+ReadOnlyPaths=/var/lib/export-board /opt/export-board
+InaccessiblePaths=/root /home /mnt /srv
+MemoryMax=192M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

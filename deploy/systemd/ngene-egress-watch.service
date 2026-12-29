@@ -1,0 +1,20 @@
+[Unit]
+Description=Amadioha egress watch: learn the box's outbound destinations and flag a new one that takes data
+After=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=caseforge-egress
+AmbientCapabilities=CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_ADMIN
+ExecStart=/usr/bin/python3 /opt/caseforge-egress/egress_watch.py --state-dir /var/lib/caseforge-egress
+TimeoutStartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+InaccessiblePaths=/root /home

@@ -1,0 +1,11 @@
+[Unit]
+Description=Send the alert digest at 08:00 UK time on working days
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08:00:23 Europe/London
+AccuracySec=1s
+Persistent=true
+Unit=ikoro-alert-digest.service
+
+[Install]
+WantedBy=timers.target

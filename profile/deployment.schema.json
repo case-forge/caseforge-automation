@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caseforge.uk/schemas/deployment/v1.json",
+  "title": "CaseForge deployment",
+  "description": "One deployment's infrastructure: which box is which, the Azure, Cloudflare and Telegram names, the tailnet and where unit names are registered. Never secrets and never addresses: addresses, SSH users and keys stay in the Ansible inventory, secrets in the vault.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["deployment_version", "fleet", "tailnet", "azure", "cloudflare", "telegram", "units"],
+  "$defs": {
+    "name": {"type": "string", "minLength": 1, "pattern": "^[^\\s]+$"},
+    "names": {"type": "array", "items": {"$ref": "#/$defs/name"}, "uniqueItems": true},
+    "relpath": {"type": "string", "minLength": 1, "pattern": "^[^/~][^\\s]*$"},
+    "env_name": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}
+  },
+  "properties": {
+    "deployment_version": {"const": 1},
+    "fleet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inventory", "production", "production_group", "owner_desktop", "ci_runners", "watchers", "jump_box"],
+      "properties": {
+        "inventory": {"$ref": "#/$defs/relpath", "description": "The Ansible inventory, relative to the repo root: the fleet registry for addresses, users and keys."},
+        "production": {"$ref": "#/$defs/name"},
+        "production_group": {"$ref": "#/$defs/name"},
+        "owner_desktop": {"$ref": "#/$defs/name"},
+        "ci_runners": {"$ref": "#/$defs/names"},
+        "watchers": {"$ref": "#/$defs/names"},
+        "jump_box": {"type": "string", "description": "Empty when the deployment has none."}
+      }
+    },
+    "tailnet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain"],
+      "properties": {
+        "domain": {"type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"}
+      }
+    },
+    "azure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tenant_id_env", "app_registry", "function_app_manifests", "key_vaults", "storage_accounts"],
+      "properties": {
+        "tenant_id_env": {"$ref": "#/$defs/env_name"},
+        "app_registry": {"$ref": "#/$defs/relpath"},
+        "function_app_manifests": {"$ref": "#/$defs/relpath"},
+        "key_vaults": {"type": "object", "additionalProperties": {"$ref": "#/$defs/name"}},
+        "storage_accounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "resource_group"],
+            "properties": {
+              "name": {"$ref": "#/$defs/name"},
+              "resource_group": {"$ref": "#/$defs/name"}
+            }
+          }
+        }
+      }
+    },
+    "cloudflare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zones", "workers", "tunnel_service"],
+      "properties": {
+        "zones": {"$ref": "#/$defs/names"},
+        "workers": {"type": "object", "additionalProperties": {"$ref": "#/$defs/name"}},
+        "tunnel_service": {"$ref": "#/$defs/name"}
+      }
+    },
+    "telegram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bots", "chat_id_env"],
+      "properties": {
+        "bots": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["username"],
+            "properties": {
+              "username": {"$ref": "#/$defs/name"},
+              "purpose": {"type": "string"},
+              "token_env": {"$ref": "#/$defs/env_name"},
+              "token_file": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "chat_id_env": {"$ref": "#/$defs/env_name"}
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry", "manifest", "prefixes"],
+      "properties": {
+        "registry": {"$ref": "#/$defs/relpath"},
+        "manifest": {"$ref": "#/$defs/relpath"},
+        "prefixes": {"$ref": "#/$defs/names"}
+      }
+    }
+  }
+}

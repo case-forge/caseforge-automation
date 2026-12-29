@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect backup freshness and expiry dates every hour
+
+[Timer]
+OnCalendar=*:07:10
+AccuracySec=1s
+Persistent=true
+Unit=ikoro-system-status-slow.service
+
+[Install]
+WantedBy=timers.target

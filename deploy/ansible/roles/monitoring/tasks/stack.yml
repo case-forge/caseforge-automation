@@ -1,0 +1,103 @@
+---
+- name: "{{ stack.name }}: compose directory"
+  ansible.builtin.file:
+    path: "{{ monitoring_compose_root }}/{{ stack.name }}"
+    state: directory
+    mode: "0750"
+
+- name: "{{ stack.name }}: look for the .env in the old checkout location and here"
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop:
+    - "{{ monitoring_legacy_root }}/{{ stack.legacy_dir }}/.env"
+    - "{{ monitoring_compose_root }}/{{ stack.name }}/.env"
+  register: monitoring_env_stat
+
+- name: "{{ stack.name }}: carry the .env across once (never overwritten)"
+  ansible.builtin.copy:
+    src: "{{ monitoring_legacy_root }}/{{ stack.legacy_dir }}/.env"
+    dest: "{{ monitoring_compose_root }}/{{ stack.name }}/.env"
+    remote_src: true
+    mode: "0600"
+  when:
+    - monitoring_env_stat.results[0].stat.exists
+    - not monitoring_env_stat.results[1].stat.exists
+    - not ansible_check_mode
+
+- name: "{{ stack.name }}: is there an .env now"
+  ansible.builtin.set_fact:
+    monitoring_have_env: "{{ monitoring_env_stat.results[0].stat.exists or monitoring_env_stat.results[1].stat.exists }}"
+
+- name: "[caseforge][WARN] {{ stack.name }} has no .env"
+  ansible.builtin.debug:
+    msg: >-
+      [caseforge][WARN] {{ monitoring_compose_root }}/{{ stack.name }}/.env does not
+      exist. {{ 'The stack will not start without it.' if stack.needs_env else 'Secrets and integrations will be empty.' }}
+      This role does not generate credentials.
+  when: stack.uses_env and not (monitoring_have_env | bool)
+
+- name: "{{ stack.name }}: render the compose file"
+  ansible.builtin.template:
+    src: "{{ stack.template }}"
+    dest: "{{ monitoring_compose_root }}/{{ stack.name }}/compose.yml"
+    mode: "0640"
+  when: monitoring_have_env | bool or not stack.needs_env
+
+- name: "{{ stack.name }}: read CASEFORGE_HEALTHCHECKS_PING_BASE from the generated env file"
+  ansible.builtin.shell:
+    cmd: >
+      set -a; . {{ repo_checkout_dir }}/.secrets/caseforge-env 2>/dev/null; set +a;
+      printf '%s' "${CASEFORGE_HEALTHCHECKS_PING_BASE:-}"
+    executable: /bin/bash
+  register: monitoring_ping_base
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  become: false
+  no_log: true
+  when: stack.needs_ping_base
+
+- name: "[caseforge][WARN] {{ stack.name }}: no CASEFORGE_HEALTHCHECKS_PING_BASE available"
+  ansible.builtin.debug:
+    msg: >-
+      [caseforge][WARN] CASEFORGE_HEALTHCHECKS_PING_BASE is not set in .secrets/caseforge-env, so
+      {{ stack.name }}'s own heartbeat will fail silently (empty URL).
+  when:
+    - stack.needs_ping_base
+    - monitoring_ping_base.stdout | default('') | length == 0
+
+- name: "{{ stack.name }}: bring it up"
+  ansible.builtin.command:
+    cmd: docker compose up -d
+    chdir: "{{ monitoring_compose_root }}/{{ stack.name }}"
+  environment:
+    CASEFORGE_HEALTHCHECKS_PING_BASE: "{{ monitoring_ping_base.stdout | default('') if stack.needs_ping_base else '' }}"
+  register: monitoring_compose_up
+  changed_when: >-
+    'Started' in monitoring_compose_up.stderr
+    or 'Created' in monitoring_compose_up.stderr
+    or 'Recreate' in monitoring_compose_up.stderr
+  no_log: "{{ stack.needs_ping_base }}"
+  when: (monitoring_have_env | bool or not stack.needs_env) and not ansible_check_mode
+
+- name: "{{ stack.name }}: wait for it to answer"
+  ansible.builtin.uri:
+    url: "{{ item.url }}"
+    status_code: "{{ item.ok }}"
+    timeout: 5
+  register: monitoring_ready
+  retries: 12
+  delay: 5
+  until: monitoring_ready.status is defined
+  check_mode: false
+  loop: "{{ stack.ready }}"
+  loop_control:
+    label: "{{ item.url }}"
+  when: monitoring_have_env | bool or not stack.needs_env
+
+- name: "[caseforge] {{ stack.name }} up"
+  ansible.builtin.debug:
+    msg: >-
+      [caseforge] {{ stack.name }} running, bound to 127.0.0.1{{ (' + ' + monitoring_tailnet_ip) if monitoring_tailnet_ip else ' only (no tailnet IP found)' }}.
+      Account and integration setup is a one-time human step.
+  when: monitoring_have_env | bool or not stack.needs_env

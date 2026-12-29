@@ -1,0 +1,19 @@
+[Unit]
+Description=Sign-in watch (read the audit log for new devices or networks signing in to the firm mailbox account)
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+EnvironmentFile=-/etc/caseforge-automation/luks-paths.env
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+TimeoutStartSec=2100
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/signin_watch.py run'

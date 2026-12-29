@@ -1,0 +1,27 @@
+To: {{COURT_EMAIL}}
+Subject: {{CASE_REF}} | {{CASE_NAME}} | Hearing date
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Court Office,
+
+Our application was sent on {{FILED_DATE}}. Has a hearing been listed? If so, please send us the notice.
+
+Yours faithfully,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear Court Office,</p>
+<p>Our application was sent on {{FILED_DATE}}. Has a hearing been listed? If so, please send us the notice.</p>
+<p>Yours faithfully,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

@@ -1,0 +1,16 @@
+[Unit]
+Description=CaseForge weekly mail-classifier quality report (accuracy against people's answers, proposed changes)
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Nice=10
+Environment=HOME=/root
+EnvironmentFile=-/etc/caseforge-automation/luks-paths.env
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=classifier-qc-report
+ExecStart=/usr/bin/python3 tools/monitoring/classifier_qc_report.py

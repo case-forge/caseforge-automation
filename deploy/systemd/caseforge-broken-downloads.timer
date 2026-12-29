@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge broken-downloads check nightly
+
+[Timer]
+OnCalendar=*-*-* 03:40:15 Europe/London
+AccuracySec=1s
+RandomizedDelaySec=5m
+Persistent=true
+Unit=caseforge-broken-downloads.service
+
+[Install]
+WantedBy=timers.target

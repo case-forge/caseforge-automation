@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge Caseflow sync scan daily
+
+[Timer]
+OnCalendar=*-*-* 04:30:17 Europe/London
+AccuracySec=1s
+RandomizedDelaySec=10m
+Persistent=true
+Unit=ikenga-caseflow-sync-scan.service
+
+[Install]
+WantedBy=timers.target

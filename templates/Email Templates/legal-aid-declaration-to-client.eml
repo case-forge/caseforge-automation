@@ -1,0 +1,14 @@
+To: {{CLIENT_EMAIL}}
+Subject: Legal aid declaration
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_SALUTATION}},</p>
+<p>The Legal Aid Agency needs your signature before it can decide your application.</p>
+{{SIGNING_LINK_PARAGRAPH}}
+<p>Check the details first and tell us if any are wrong.</p>
+<p>Kind regards,</p>
+</body></html>

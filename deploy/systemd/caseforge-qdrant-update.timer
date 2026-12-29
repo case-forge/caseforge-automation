@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily check for caseforge-qdrant Docker image updates
+
+[Timer]
+OnCalendar=*-*-* 03:45:47
+AccuracySec=1s
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

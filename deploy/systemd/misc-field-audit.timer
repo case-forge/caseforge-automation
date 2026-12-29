@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge nightly field audit
+
+[Timer]
+OnCalendar=*-*-* 02:20:11
+AccuracySec=1s
+RandomizedDelaySec=10m
+Persistent=true
+Unit=misc-field-audit.service
+
+[Install]
+WantedBy=timers.target

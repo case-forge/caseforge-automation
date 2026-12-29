@@ -1,0 +1,33 @@
+To: {{PROCESS_SERVER_EMAIL}}
+Subject: {{CASE_REF}} | {{CASE_NAME}} | Papers to serve
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+Please serve the attached in person: {{ORDERS}}.
+
+{{RESPONDENT_DETAILS}}
+
+The next hearing is on {{HEARING_DATE}} at {{HEARING_TIME}}, so please serve well before then and send us your statement of service.
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Hello,</p>
+<p>Please serve the attached in person: {{ORDERS}}.</p>
+{{RESPONDENT_DETAILS_HTML}}
+<p>The next hearing is on {{HEARING_DATE}} at {{HEARING_TIME}}, so please serve well before then and send us your statement of service.</p>
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

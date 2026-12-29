@@ -1,0 +1,20 @@
+[Unit]
+Description=CaseForge Caseflow sync scan (read only; saves each open assigned matter's sync level to the ops DB)
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Nice=10
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=oneshot
+TimeoutStartSec=3h
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=caseflow-sync-scan
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /bin/bash tools/run-caseflow-sync-scan.sh'

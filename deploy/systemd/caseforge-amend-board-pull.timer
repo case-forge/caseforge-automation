@@ -1,0 +1,11 @@
+[Unit]
+Description=Pull the amendment board's submissions into Case flow every 2 minutes
+
+[Timer]
+OnCalendar=*:1/2:23
+AccuracySec=1s
+Persistent=true
+Unit=caseforge-amend-board-pull.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,19 @@
+[
+  ".an-form-time-box | height: var(--an-row-height, 1.8rem)",
+  ".app-shell > .app-footer | margin-bottom: calc(var(--chrome-pull) - var(--chrome-footer-h, 2.6rem))",
+  ".cf-btn.header-demo | padding: 0.1rem var(--sp-2) 0.1rem calc(var(--sp-2) + 0.1em)",
+  ".detail-order-tag | padding: 0.1rem var(--sp-2)",
+  ".detail-pane | margin: -0.3rem calc(var(--scrollbar-w, 0px) * -1) -0.3rem -0.3rem",
+  ".edit-matter-chip | padding: 0.1rem var(--sp-1) 0.1rem var(--sp-2)",
+  ".edit-matter-chip-remove | padding: 0.15rem var(--sp-1)",
+  ".markdown code | padding: 0.1rem var(--sp-1)",
+  ".matter-intro-tag | padding: 0.1rem var(--sp-2)",
+  ".matter-number-current | padding: 0.15rem var(--sp-1)",
+  ".matter-task-pill | padding: 0.05rem var(--sp-2)",
+  ".matter-tasks-count | padding: 0.05rem var(--sp-2)",
+  ".result-card-new, .result-card-c8, .result-card-concluded, .result-card-to-delete, .detail-title-to-delete, .result-card-status-flag, .detail-title-new, .detail-title-c8, .detail-title-concluded, .detail-title-order, .detail-title-status-flag | padding: 0.05rem var(--sp-2)",
+  ".result-card-order-tag | margin: 0 var(--sp-1) 0.15rem 0",
+  ".result-card-order-tag | padding: 0.05rem var(--sp-2)",
+  ".search-input | padding: var(--sp-1) var(--sp-6) var(--sp-1) 2.6rem",
+  "[data-gap-room]::after | height: var(--chrome-footer-h, 2.6rem)"
+]

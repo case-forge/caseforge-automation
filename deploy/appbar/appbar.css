@@ -1,0 +1,165 @@
+
+#cf-appbar,
+#cf-appbar *,
+#cf-appbar *::before,
+#cf-appbar *::after {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  line-height: inherit;
+  letter-spacing: normal;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  text-indent: 0;
+  list-style: none;
+  float: none;
+  position: static;
+  vertical-align: baseline;
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  height: auto;
+}
+
+#cf-appbar {
+  all: initial;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1;
+  background: #14161a;
+  color: #e6e6e6;
+  border-bottom: 1px solid #262a31;
+}
+
+@media (prefers-color-scheme: light) {
+  #cf-appbar {
+    background: #1b1e24;
+    border-bottom-color: #2f343d;
+  }
+}
+
+#cf-appbar * { box-sizing: border-box; }
+
+#cf-appbar .cf-appbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+#cf-appbar .cf-appbar-brand:hover { background: #21252c; color: #ffffff; }
+
+#cf-appbar .cf-appbar-logo {
+  width: 24px;
+  height: 24px;
+  flex: none;
+
+  color: #4c8dd6;
+}
+
+#cf-appbar .cf-appbar-name {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+#cf-appbar .cf-appbar-spacer { display: block; flex: 1 1 auto; }
+
+#cf-appbar .cf-appbar-details { position: relative; display: inline-flex; }
+
+#cf-appbar .cf-appbar-summary::-webkit-details-marker { display: none; }
+#cf-appbar .cf-appbar-summary::marker { content: ""; }
+
+#cf-appbar .cf-appbar-summary {
+  display: inline-flex;
+  list-style: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b9bfc9;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+#cf-appbar .cf-appbar-summary:hover { background: #21252c; color: #ffffff; }
+#cf-appbar .cf-appbar-summary:focus-visible { outline: 2px solid #4c8dd6; outline-offset: 1px; }
+#cf-appbar .cf-appbar-summary svg { width: 18px; height: 18px; }
+
+#cf-appbar .cf-appbar-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  padding: 4px;
+  background: #1b1e24;
+  border: 1px solid #2f343d;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  z-index: 2147483000;
+}
+
+#cf-appbar .cf-appbar-menu a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  color: #d6dae1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+#cf-appbar .cf-appbar-menu a:hover { background: #262a31; color: #ffffff; }
+
+@media (max-width: 480px) {
+  #cf-appbar { height: 48px; padding: 0 10px; font-size: 12px; }
+  #cf-appbar .cf-appbar-name { display: none; }
+}
+
+#cf-appbar.cf-at-chat   .cf-appbar-menu a[data-app="chat"],
+#cf-appbar.cf-at-vergil .cf-appbar-menu a[data-app="vergil"],
+#cf-appbar.cf-at-sign   .cf-appbar-menu a[data-app="sign"],
+#cf-appbar.cf-at-bundle .cf-appbar-menu a[data-app="bundle"],
+#cf-appbar.cf-at-notes  .cf-appbar-menu a[data-app="notes"] {
+  background: #262a31;
+  color: #ffffff;
+  font-weight: 600;
+
+  box-shadow: inset 2px 0 0 #4c8dd6;
+}
+
+#cf-appbar .cf-appbar-home {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid #2f343d;
+  border-radius: 0 0 5px 5px;
+}
+
+#cf-appbar .cf-appbar-home svg { width: 15px; height: 15px; flex: none; }

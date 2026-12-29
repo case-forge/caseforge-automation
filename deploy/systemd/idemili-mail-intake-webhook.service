@@ -1,0 +1,23 @@
+[Unit]
+StartLimitIntervalSec=0
+StartLimitBurst=10
+Description=CaseForge mail intake Graph webhook receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=simple
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=mail-intake-webhook
+ExecStart=/bin/bash -lc 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 -m tools.mail_intake webhook-server --host 127.0.0.1 --port 8789'
+Restart=always
+MemoryHigh=1500M
+MemoryMax=2500M
+RestartSec=5
+RestartSteps=6
+RestartMaxDelaySec=300
+
+[Install]
+WantedBy=multi-user.target

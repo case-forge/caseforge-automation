@@ -1,0 +1,7 @@
+---
+- name: CI runner host packages
+  hosts: linux_ssh_targets
+  become: true
+  roles:
+    - role: ci_runner_host
+      when: ci_runner_host | default(false) | bool

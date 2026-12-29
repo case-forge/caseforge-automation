@@ -1,0 +1,227 @@
+{
+  "_version": "1",
+  "chambers_domains": [
+    "chambers.example"
+  ],
+  "court_domains": [
+    "justice.gov.uk",
+    "ejudiciary.net",
+    "hmcts.net"
+  ],
+  "referralpartner_addresses": [
+    "support@referrer.example"
+  ],
+  "process_server_domains": [
+    "process-server.example"
+  ],
+  "process_server_keywords": [
+    "statement of service",
+    "personal service",
+    "process server",
+    "service of documents"
+  ],
+  "process_server_source_keywords": [
+    "process server",
+    "process serving",
+    "service agent",
+    "enquiry agent"
+  ],
+  "drug_test_domains": [
+    "lab-one.example"
+  ],
+  "drug_test_keywords": [
+    "drug test",
+    "hair strand",
+    "toxicology",
+    "urinalysis",
+    "urine test",
+    "drug and alcohol",
+    "alcohol test",
+    "drug screening",
+    "substance test"
+  ],
+  "drug_test_source_keywords": [
+    "drug test",
+    "drug testing",
+    "toxicology"
+  ],
+  "gp_domains": [
+    "nhs.net"
+  ],
+  "gp_keywords": [
+    "gp report",
+    "medical report",
+    "medical records",
+    "general practitioner",
+    "gp letter",
+    "medical letter"
+  ],
+  "gp_source_keywords": [
+    "gp",
+    "general practitioner",
+    "surgery",
+    "medical practice",
+    "practice manager",
+    "health centre",
+    "doctor surgery",
+    "doctors surgery"
+  ],
+  "school_domains": [
+    "sch.uk"
+  ],
+  "school_keywords": [
+    "school report",
+    "educational report",
+    "headteacher",
+    "head teacher"
+  ],
+  "school_source_keywords": [
+    "school",
+    "academy",
+    "nursery",
+    "college",
+    "headteacher",
+    "head teacher",
+    "education"
+  ],
+  "hospital_domains": [],
+  "hospital_source_keywords": [
+    "hospital",
+    "nhs trust",
+    "foundation trust",
+    "health board",
+    "integrated care board",
+    "icb",
+    "nhs resolution"
+  ],
+  "contact_centre_domains": [],
+  "contact_centre_keywords": [
+    "contact centre",
+    "contact center",
+    "child contact centre",
+    "child contact center",
+    "family contact centre",
+    "family contact center",
+    "supervised contact",
+    "supported contact",
+    "contact session",
+    "contact sessions",
+    "contact report",
+    "contact reports",
+    "contact note",
+    "contact notes",
+    "contact supervisor",
+    "contact worker",
+    "contact coordinator",
+    "contact co-ordinator",
+    "contact handover"
+  ],
+  "other_correspondence_routes": [
+    {
+      "route": "Drug Test Labs",
+      "folder": "Drug-Test-Labs",
+      "aliases": [
+        "drug test",
+        "drug testing",
+        "drug test labs",
+        "toxicology"
+      ],
+      "domains": [],
+      "keywords": [
+        "drug test",
+        "drug testing",
+        "toxicology",
+        "hair strand",
+        "urinalysis",
+        "urine test",
+        "drug and alcohol",
+        "alcohol test",
+        "drug screening",
+        "substance test",
+        "lab three"
+      ]
+    },
+    {
+      "route": "Contact Centre",
+      "folder": "Contact-Centre",
+      "aliases": [
+        "contact centre",
+        "contact center",
+        "child contact centre",
+        "child contact center",
+        "family contact centre",
+        "family contact center",
+        "supervised contact",
+        "supported contact",
+        "contact report",
+        "contact reports",
+        "contact note",
+        "contact notes"
+      ],
+      "domains": [],
+      "keywords": [
+        "contact centre",
+        "contact center",
+        "child contact centre",
+        "child contact center",
+        "family contact centre",
+        "family contact center",
+        "supervised contact",
+        "supported contact",
+        "contact session",
+        "contact sessions",
+        "contact report",
+        "contact reports",
+        "contact note",
+        "contact notes",
+        "contact supervisor",
+        "contact worker",
+        "contact coordinator",
+        "contact co-ordinator",
+        "contact handover"
+      ]
+    }
+  ],
+  "police_domains": [
+    "police.uk",
+    "pnn.police.uk"
+  ],
+  "police_source_keywords": [
+    "police",
+    "constabulary"
+  ],
+  "newsletter_patterns": [
+    "newsletter",
+    "webinar",
+    "marketing"
+  ],
+  "junk_subject_patterns": [
+    "auto reply",
+    "auto response",
+    "automatic reply",
+    "undeliverable:",
+    "delivery status notification",
+    "verification code",
+    "one-time passcode",
+    "one time passcode",
+    "one-time password",
+    "your security code",
+    "your login code",
+    "your sign-in code",
+    "single-use code",
+    "your authentication code"
+  ],
+  "bulk_sender_patterns": [],
+  "work_experience_patterns": [
+    "work experience",
+    "job application",
+    "internship",
+    "paralegal application",
+    "cv attached",
+    "cover letter",
+    "training contract",
+    "vacancy",
+    "graduate role",
+    "pupillage"
+  ]
+}

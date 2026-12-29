@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the CaseForge Docker container health alert every ten minutes
+
+[Timer]
+OnCalendar=*:0/10:27
+AccuracySec=1s
+Persistent=true
+Unit=ikoro-container-health-alert.service
+
+[Install]
+WantedBy=timers.target

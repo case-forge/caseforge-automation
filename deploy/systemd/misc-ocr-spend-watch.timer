@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the OCR vision escalation spend watch every hour
+
+[Timer]
+OnCalendar=*:26:31
+AccuracySec=1s
+Persistent=true
+Unit=misc-ocr-spend-watch.service
+
+[Install]
+WantedBy=timers.target

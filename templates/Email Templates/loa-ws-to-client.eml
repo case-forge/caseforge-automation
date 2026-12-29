@@ -1,0 +1,30 @@
+To: {{CLIENT_EMAIL}}
+Subject: Your draft statement
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear {{CLIENT_SALUTATION}},
+
+Attached are a letter of authority and a draft statement for your application for {{ORDER_ARTICLE}} {{ORDER_TEXT}} against {{RESPONDENT_SALUTATION}}.
+
+Please sign the letter, check the statement carefully and reply with any corrections.
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_SALUTATION}},</p>
+<p>Attached are a letter of authority and a draft statement for your application for {{ORDER_ARTICLE}} {{ORDER_TEXT}} against {{RESPONDENT_SALUTATION}}.</p>
+<p>Please sign the letter, check the statement carefully and reply with any corrections.</p>
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

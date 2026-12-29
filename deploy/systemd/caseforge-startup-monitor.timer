@@ -1,0 +1,11 @@
+[Unit]
+Description=Run CaseForge startup monitor daily at 09:00 London time
+
+[Timer]
+OnCalendar=*-*-* 09:00:49 Europe/London
+AccuracySec=1s
+Persistent=true
+Unit=caseforge-startup-monitor.service
+
+[Install]
+WantedBy=timers.target

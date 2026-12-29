@@ -1,0 +1,6 @@
+{
+  "resource_group": "example-group",
+  "app": "caseforge-graph-relay",
+  "files": ["function_app.py", "host.json", "requirements.txt"],
+  "probe": {"path": "/api/graph/not-the-secret/mail", "method": "POST", "expect": 404}
+}

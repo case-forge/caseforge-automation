@@ -1,0 +1,10 @@
+[Unit]
+Description=Check every minute whether a green commit is waiting to be deployed
+
+[Timer]
+OnCalendar=*:0/1:05
+AccuracySec=1s
+Unit=caseforge-auto-deploy.service
+
+[Install]
+WantedBy=timers.target

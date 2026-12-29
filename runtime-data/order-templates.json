@@ -1,0 +1,51 @@
+{
+  "schema": "caseforge.order-templates.v1",
+  "note": "Which template makes which order or form, and how it is filled. Paths are relative to the repository root, so a folder rename is a one-line change here. 'placeholders' templates carry {{Name}} tags and are filled by docx_template_fill; 'brackets' templates are the court's stock orders with [bracketed] slots, filled by bracket_slots (a slot with no known fact stays bracketed and red); 'acroform' forms are the court's own blank PDFs, filled by name from form_standing_answers and the form's filler. A new template is a new record, not new code.",
+  "house_orders": [
+    {
+      "id": "NMO",
+      "title": "Draft Non-Molestation Order",
+      "file": "templates/Doc Templates/Draft Non-Molestation Order -.docx",
+      "style": "placeholders",
+      "order_codes": ["NMO"],
+      "slots": ["ApplicantFirstName", "ApplicantLastName", "ApplicantPossessive", "CaseReference", "ChildrenText", "CourtName", "RespondentAddress", "RespondentDOB", "RespondentFirstName", "RespondentLastName"],
+      "conditionals": ["IF:ChildrenText"]
+    },
+    {
+      "id": "OO",
+      "title": "Draft Occupation Order",
+      "file": "templates/Doc Templates/Draft Occupation Order -.docx",
+      "style": "placeholders",
+      "order_codes": ["OO"],
+      "slots": ["ApplicantAddress", "ApplicantFirstName", "ApplicantLastName", "ApplicantTitle", "CaseReference", "CourtName", "RespondentAddress", "RespondentDOB", "RespondentFirstName", "RespondentLastName", "RespondentTitle", "StatementDate"],
+      "conditionals": []
+    },
+    {
+      "id": "PSO",
+      "title": "Draft Prohibited Steps Order",
+      "file": "templates/Doc Templates/Draft Prohibited Steps Order -.docx",
+      "style": "placeholders",
+      "order_codes": ["PSO"],
+      "slots": ["ApplicantFirstName", "ApplicantLastName", "ApplicantTitle", "ChildrenText", "CourtName", "FamilyMatters", "RespondentAddress", "RespondentDOB", "RespondentFirstName", "RespondentLastName", "RespondentTitle", "StatementDate"],
+      "conditionals": []
+    }
+  ],
+  "standard_orders": {
+    "title": "Standard Family Orders, July 2026 (Volumes 1 and 2)",
+    "root": "templates-general/Standard Family Orders - July 2026",
+    "pattern": "Order <number> - <title>.docx",
+    "style": "brackets",
+    "lists": ["SFO-Volume-1-07.26/SFO Volume 1 list of orders (05.26).xlsx", "SFO-Volume-2-07.26/SFO Volume 2 list of orders (07.26).xlsx"],
+    "not_filled": {
+      "SFO-Volume-2-07.26/Order 22.1 - Stay Pursuant to Arbitration Act 1996 s 9 & or Court's Case Management Powers.doc": "an old binary .doc: python-docx cannot read it; open it in Word and save it as .docx to add it"
+    }
+  },
+  "forms": [
+    {"id": "fl401", "title": "FL401 Apply for a non-molestation or occupation order", "file": "templates/PDF Templates/FL401_0223 blank.pdf", "style": "acroform", "filler": "documents.fill_fl401_pdf", "standing_answers": "documents.form_standing_answers"},
+    {"id": "c100", "title": "C100 Child arrangements and other section 8 orders", "file": "templates/PDF Templates/C100_0626_save.pdf", "style": "acroform", "filler": "documents.fill_c100_pdf", "field_map": "documents.c100_field_map", "standing_answers": "documents.form_standing_answers"},
+    {"id": "c1a", "title": "C1A Allegations of harm and domestic violence", "file": "templates/PDF Templates/C1A_0626_save.pdf", "style": "acroform", "filler": "documents.fill_c1a_pdf", "standing_answers": "documents.form_standing_answers"},
+    {"id": "c2", "title": "C2 Application in existing proceedings relating to children", "file": "templates/PDF Templates/C2_0626_save.pdf", "style": "acroform", "filler": "documents.form_standing_answers", "standing_answers": "documents.form_standing_answers"},
+    {"id": "c8", "title": "C8 Confidential contact details", "file": "templates/PDF Templates/C8_0626_save.pdf", "style": "acroform", "filler": "documents.form_standing_answers", "standing_answers": "documents.form_standing_answers"},
+    {"id": "fp2", "title": "FP2 Application notice, Part 18", "file": "templates/PDF Templates/FP2_web_1114_save.pdf", "style": "acroform", "filler": "documents.form_standing_answers", "standing_answers": "documents.form_standing_answers"}
+  ]
+}

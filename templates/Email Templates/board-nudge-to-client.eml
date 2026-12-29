@@ -1,0 +1,16 @@
+To: {{CLIENT_EMAIL}}
+Subject: A reminder about your case
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{FIRST_NAME}},</p>
+{{PROGRESS}}
+{{NUDGE_BODY}}
+{{NUDGE_BUTTONS}}
+{{FAQ_BUTTON}}
+<p>Questions? Call {{PHONE}}.</p>
+<p>Kind regards,</p>
+</body></html>

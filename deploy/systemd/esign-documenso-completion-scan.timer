@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Documenso completion scan every 10 minutes
+
+[Timer]
+OnCalendar=*:07/10:52
+AccuracySec=1s
+Persistent=true
+Unit=esign-documenso-completion-scan.service
+
+[Install]
+WantedBy=timers.target

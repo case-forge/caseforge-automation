@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Statement</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+  <div id="update" class="banner banner-yellow" role="status" hidden><span>A new version of this page is available. Finish and send your changes first, then refresh.</span><button type="button" class="btn" id="update-go">Refresh</button></div>
+  <p class="banner" id="demo-banner">Prototype on an invented statement. Nothing here is sent, signed or saved. Signing would open Documenso.</p>
+
+  <p class="round" id="round" hidden>Round <b id="round-n"></b></p>
+
+  <details class="sheet" id="lastround" hidden><summary id="lastround-title"></summary><div id="lastlist" class="changelist"></div></details>
+
+  <div class="clock" id="clock" role="timer" aria-label="Time left on this link" hidden><span id="clock-ends"></span><span class="left">Time left <b id="clock-left"></b></span></div>
+
+  <section class="sheet" id="details-sec">
+    <div class="bar"><h2>Your details</h2><button type="button" class="btn b-edit" id="dmode">Edit</button></div>
+    <table class="details people"><thead><tr><th></th><th>Name</th><th>Date of birth</th></tr></thead><tbody id="people"></tbody></table>
+    <table class="details people"><thead><tr><th></th><th>Start date</th><th>End date</th></tr></thead><tbody id="dates"></tbody></table>
+    <table class="details"><tbody id="details"></tbody></table>
+  </section>
+
+  <div class="boxes" id="boxes-top">
+    <div class="loawrap">
+      <button class="box blue b-loa" type="button"><span class="bh t-loa">Sign letter of authority</span><span class="bs s-loa">Opens in a new tab.</span></button>
+    </div>
+    <button class="box green locked b-sign" type="button" aria-disabled="true"><span class="bh t-sign">Sign statement</span><span class="bs s-sign">Opens in a new tab.</span></button>
+    <button class="box red locked b-amend" type="button" aria-disabled="true" aria-pressed="false"><span class="bh t-amend">Amend statement</span><span class="bs s-amend">Change what is wrong.</span></button>
+    <p class="infobox" hidden></p>
+  </div>
+
+  <main id="edit" class="stack">
+    <section class="sheet">
+      <div class="bar"><h2 id="title"></h2><span class="muted" id="count" aria-live="polite">Read only</span></div>
+      <p class="muted" id="howto" hidden>Tap a highlighted detail to change just that. Press "Edit paragraph" to change a whole paragraph. To take a paragraph out, empty it or write "delete". You can also correct the details at the top. When you are done, press "Finish editing".</p>
+      <p class="note" id="addrnote" hidden>Your address is withheld because you asked for it. It stays out of this statement and out of anything the Respondent sees.</p>
+      <div id="paras" class="paras"></div>
+    </section>
+  </main>
+
+  <section class="sheet" id="faq"><div class="bar"><h2>Frequently Asked Questions</h2></div><div id="faq-list"></div></section>
+
+  <section class="sheet" id="done" hidden>
+    <h2>Amendments sent</h2>
+    <p id="donetext"></p>
+    <div id="changelist" class="changelist"></div>
+    <div id="waiting" hidden>
+      <button type="button" class="btn" id="alert-btn" hidden>Alert me on this device</button>
+      <p class="muted" id="alert-text"></p>
+    </div>
+    <div id="ready" hidden><button type="button" class="btn" id="ready-btn">Read your amended statement</button></div>
+    <details id="payload-box"><summary>The same, as data (prototype)</summary><pre id="payload"></pre></details>
+  </section>
+</div>
+<script src="/bugs.js"></script>
+<script src="/faq.js"></script>
+<script src="/statement.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+
+ALTER TABLE matter_milestones ADD COLUMN IF NOT EXISTS link TEXT NOT NULL DEFAULT '';

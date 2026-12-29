@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the CaseForge court-email signature check every ten minutes
+
+[Timer]
+OnCalendar=*:0/10:29
+AccuracySec=1s
+Persistent=true
+Unit=ikenga-court-ws-check.service
+
+[Install]
+WantedBy=timers.target

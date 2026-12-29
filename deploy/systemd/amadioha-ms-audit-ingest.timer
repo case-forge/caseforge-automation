@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the copy of Microsoft's audit log nightly
+
+[Timer]
+OnCalendar=03:23:47 Europe/London
+AccuracySec=1s
+RandomizedDelaySec=5m
+Persistent=true
+Unit=amadioha-ms-audit-ingest.service
+
+[Install]
+WantedBy=timers.target

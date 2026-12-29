@@ -1,0 +1,12 @@
+[Unit]
+Description=Copy the Cloudflare audit log nightly
+
+[Timer]
+OnCalendar=03:41:12 Europe/London
+AccuracySec=1s
+RandomizedDelaySec=2m
+Persistent=true
+Unit=amadioha-cloudflare-audit-copy.service
+
+[Install]
+WantedBy=timers.target

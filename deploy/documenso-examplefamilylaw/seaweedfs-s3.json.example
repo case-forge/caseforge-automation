@@ -1,0 +1,15 @@
+{
+  "_comment": "SeaweedFS S3 identity config for documenso-examplefamilylaw. Real file is seaweedfs-s3.json (gitignored), fetched from Key Vault secret documenso-examplefamilylaw-s3-json by fetch-secrets.sh. Credentials must match DOCUMENSO_S3_ACCESS_KEY_ID / DOCUMENSO_S3_SECRET_ACCESS_KEY in .env.",
+  "identities": [
+    {
+      "name": "documenso",
+      "credentials": [
+        {
+          "accessKey": "<DOCUMENSO_S3_ACCESS_KEY_ID>",
+          "secretKey": "<DOCUMENSO_S3_SECRET_ACCESS_KEY>"
+        }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

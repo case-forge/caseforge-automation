@@ -1,0 +1,21 @@
+
+[Unit]
+Description=caseforge-client-viewer-demo (hosted CRM demo, stub data, no hub configured)
+After=network-online.target tailscaled.service caseforge-training-engine.service
+Wants=network-online.target caseforge-training-engine.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Type=simple
+WorkingDirectory=/root/caseforge-automation/products/caseforge-crm
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=CASEFORGE_DEMO_GAME_ORIGIN=http://127.0.0.1:8791
+ExecStart=/usr/bin/env npm run start:demo -- -H 192.0.2.30 -p 3011
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

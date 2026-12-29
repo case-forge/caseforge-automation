@@ -1,0 +1,155 @@
+{
+  "forbidden_body_patterns": [
+    "\\[[^\\]]*(type|insert|add|enter|answer|tbc|todo|placeholder)[^\\]]*\\]",
+    "\\bTBC\\b",
+    "lorem ipsum"
+  ],
+  "classes": {
+    "amended-statement-for-signature": {
+      "subject": "Your statement is ready to sign",
+      "max_recipients": 1,
+      "link_hosts_env": "SEND_GATE_SIGN_HOSTS",
+      "required_attachment_extensions": [
+        ".docx",
+        ".pdf"
+      ]
+    },
+    "statement-to-client": {
+      "subjects": [
+        "Papers to read and sign",
+        "Please sign your statement",
+        "Your statement is ready to sign"
+      ],
+      "max_recipients": 1,
+      "link_hosts_env": "SEND_GATE_SIGN_HOSTS",
+      "mailto_domains_env": "SEND_GATE_MAILTO_DOMAINS",
+      "exact_attachment_extensions": [
+        ".docx",
+        ".pdf"
+      ]
+    },
+    "unsigned-signature-reminder": {
+      "subjects": [
+        "Documents waiting for you to sign",
+        "Reminder: documents to sign",
+        "Your statement is ready to sign",
+        "Reminder: your statement"
+      ],
+      "max_recipients": 1,
+      "link_hosts_env": "SEND_GATE_SIGN_HOSTS",
+      "mailto_domains_env": "SEND_GATE_MAILTO_DOMAINS",
+      "no_attachments": true
+    },
+    "statement-reply-chase": {
+      "subjects": [
+        "Your draft statement"
+      ],
+      "max_recipients": 1,
+      "link_hosts_env": "SEND_GATE_SIGN_HOSTS",
+      "mailto_domains_env": "SEND_GATE_MAILTO_DOMAINS",
+      "no_attachments": true
+    },
+    "new-client-pack": {
+      "subjects": [
+        "New Client Form & Letter of Authority for Signature & Approval",
+        "New Client Form, Letter of Authority & Opponent Info Form for Signature & Approval",
+        "New Client Form, Letter of Authority & Legal Aid Info Form for Signature & Approval",
+        "New Client Form, Letter of Authority, Opponent Info Form & Legal Aid Info Form for Signature & Approval"
+      ],
+      "max_recipients": 1,
+      "link_hosts_env": "SEND_GATE_SIGN_HOSTS",
+      "mailto_domains_env": "SEND_GATE_MAILTO_DOMAINS",
+      "no_attachments": true
+    },
+    "court-application-chaser": {
+      "subject_pattern": "(?:[^|]+ \\|\\| )?[^|]+ \\|\\| Application of \\d{1,2} [A-Z][a-z]+ \\d{4} - Update Requested",
+      "max_recipients": 1,
+      "recipient_domains": [
+        "justice.gov.uk",
+        "ejudiciary.net",
+        "hmcts.net"
+      ],
+      "no_attachments": true,
+      "send_at_local": {
+        "hour": 8,
+        "tz": "Europe/London"
+      }
+    },
+    "send-gate-self-test": {
+      "subject_prefix": "Send gate test",
+      "max_recipients": 1,
+      "min_delay_minutes": 1,
+      "allowed_recipients_env": "SEND_GATE_TEST_ADDRESSES"
+    }
+  },
+  "kinds": {
+    "new_client_pack": {
+      "classes": [
+        "new-client-pack"
+      ],
+      "enabled": false,
+      "subjects": [
+        "New Client Form & Letter of Authority for Signature & Approval",
+        "New Client Form, Letter of Authority & Opponent Info Form for Signature & Approval",
+        "New Client Form, Letter of Authority & Legal Aid Info Form for Signature & Approval",
+        "New Client Form, Letter of Authority, Opponent Info Form & Legal Aid Info Form for Signature & Approval"
+      ]
+    },
+    "statement_first": {
+      "classes": [
+        "statement-to-client"
+      ],
+      "enabled": false,
+      "subjects": [
+        "Papers to read and sign"
+      ]
+    },
+    "statement_signing": {
+      "classes": [
+        "statement-to-client"
+      ],
+      "enabled": false,
+      "subjects": [
+        "Please sign your statement"
+      ]
+    },
+    "statement_amended": {
+      "classes": [
+        "statement-to-client",
+        "amended-statement-for-signature"
+      ],
+      "enabled": false,
+      "subjects": [
+        "Your statement is ready to sign"
+      ]
+    },
+    "signing_reminder": {
+      "classes": [
+        "unsigned-signature-reminder"
+      ],
+      "enabled": false,
+      "subjects": [
+        "Documents waiting for you to sign",
+        "Reminder: documents to sign",
+        "Your statement is ready to sign",
+        "Reminder: your statement"
+      ]
+    },
+    "statement_chase": {
+      "classes": [
+        "statement-reply-chase"
+      ],
+      "enabled": false,
+      "subjects": [
+        "Your draft statement"
+      ]
+    },
+    "court_chaser": {
+      "classes": [
+        "court-application-chaser"
+      ],
+      "enabled": false,
+      "subject_pattern": "(?:[^|]+ \\|\\| )?[^|]+ \\|\\| Application of \\d{1,2} [A-Z][a-z]+ \\d{4} - Update Requested"
+    }
+  }
+}

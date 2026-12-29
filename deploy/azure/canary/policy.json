@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "production": {
+      "secret_env": "CANARY_KEY_PRODUCTION",
+      "max_silence_minutes": 5,
+      "grace_after_deploy": 10,
+      "first_beat_deadline": 30
+    }
+  }
+}

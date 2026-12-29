@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Status Board</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="banners">
+    <div id="signin" class="banner banner-red" role="alert" hidden><span>Your sign-in has expired. Sign in again to keep seeing updates.</span><button type="button" id="signin-go">Sign in again</button></div>
+    <div id="update" class="banner banner-yellow" role="status" hidden><span>A new version of this page is available.</span><button type="button" id="update-go">Refresh</button></div>
+    <div id="reconnecting" class="banner banner-amber" role="status" hidden><span>Reconnecting...</span></div>
+  </div>
+  <main>
+    <header class="top">
+      <h1>Status Board</h1>
+    </header>
+    <div class="toolbar">
+      <p class="months"><label for="month">Show</label> <select id="month"></select></p>
+      <button type="button" id="bugs" aria-label="Report a bug or ask for a feature" title="Report a bug or ask for a feature"></button>
+      <div class="refresh">
+        <span id="updated" role="status" aria-live="polite"></span>
+        <button type="button" id="refresh">Refresh</button>
+      </div>
+    </div>
+    <p class="note">Clients are listed by the month they were referred. A month leaves the board at the start of the second month after it, so last month stays until the end of this one. Press a heading to sort: once for latest first (names A to Z), again to reverse, a third time for the usual order. Results can be delayed by an hour or more.</p>
+    <p id="stale" class="stale" role="alert" hidden></p>
+    <p id="error" class="stale" role="alert" hidden>The board could not be loaded. It will try again shortly.</p>
+    <div class="scroll" id="scroll" hidden>
+      <table>
+        <colgroup><col class="c-client"><col class="c-date"><col class="c-date"><col class="c-date"><col class="c-date"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col" data-key="client" aria-sort="none"><button type="button" class="sort">Client<span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="referred" aria-sort="none"><button type="button" class="sort">Referred<span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="contacted" aria-sort="none"><button type="button" class="sort">Contacted<span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="ws" aria-sort="none"><button type="button" class="sort">WS Signed<span class="arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-key="filed" aria-sort="none"><button type="button" class="sort">Filed to Court<span class="arrow" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>No clients were referred in this month.</p>
+    </div>
+    <p id="loading" role="status">Loading…</p>
+  </main>
+  <script src="/bugs.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

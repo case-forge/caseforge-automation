@@ -1,0 +1,41 @@
+{
+  "about": "Example passages. Copy to statement-wording.json and put your firm's own in.",
+  "orders_asked": "application for (?P<orders>.{5,200}?)(?:\\.|$)",
+  "respondent_named": "[Tt]he [Rr]espondent, (?P<name>[A-Z][\\w'\u2019-]+(?: [A-Z][\\w'\u2019-]+)+),",
+  "passages": [
+    {
+      "id": "purpose",
+      "match": "I make this statement to support my application for .{5,200}\\.",
+      "text": "I make this statement to support my application for {orders}."
+    },
+    {
+      "id": "request",
+      "match": "I ask the court to make .{5,200}\\.",
+      "text": "I ask the court to make {orders}."
+    },
+    {
+      "id": "heading_background",
+      "kind": "heading",
+      "match": "background",
+      "text": "BACKGROUND"
+    },
+    {
+      "id": "heading_events",
+      "kind": "heading",
+      "match": "recent events",
+      "text": "RECENT EVENTS"
+    },
+    {
+      "id": "signed_line",
+      "kind": "end",
+      "match": "signed\\b.*",
+      "text": "Signed:"
+    },
+    {
+      "id": "dated_line",
+      "kind": "end",
+      "match": "dated\\b.*",
+      "text": "Dated:"
+    }
+  ]
+}

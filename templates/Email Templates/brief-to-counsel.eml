@@ -1,0 +1,30 @@
+To: {{CHAMBERS_EMAIL}}
+Subject: {{CASE_REF}} | {{CASE_NAME}} | Brief, {{HEARING_DATE}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear {{COUNSEL_NAME}},
+
+Your brief and the papers are attached for the hearing on {{HEARING_DAY}} {{HEARING_DATE}} at {{HEARING_TIME}}.
+
+Please tell us if anything is missing.
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{COUNSEL_NAME}},</p>
+<p>Your brief and the papers are attached for the hearing on {{HEARING_DAY}} {{HEARING_DATE}} at {{HEARING_TIME}}.</p>
+<p>Please tell us if anything is missing.</p>
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

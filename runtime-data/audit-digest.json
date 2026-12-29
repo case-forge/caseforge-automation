@@ -1,0 +1,15 @@
+{
+  "account_url": "https://audit-logs.invalid",
+  "container": "audit-digests",
+  "heartbeat_minutes": 60,
+  "sources": [
+    {"name": "ops-ms-audit-events", "kind": "table", "db": "ops", "table": "ms_audit_events"},
+    {"name": "ops-graph-api-calls", "kind": "table", "db": "ops", "table": "graph_api_calls"},
+    {"name": "ops-client-edit-history", "kind": "table", "db": "ops", "table": "client_edit_history"},
+    {"name": "ops-session-events", "kind": "table", "db": "ops", "table": "session_events"},
+    {"name": "hub-api-requests", "kind": "file", "path": "telemetry/caseforge-hub-api-requests.jsonl"},
+    {"name": "vergil-risk-events", "kind": "file", "path": "telemetry/caseforge-chat-risk-events.jsonl"},
+    {"name": "mcp-ops-usage", "kind": "file", "path": "telemetry/mcp-caseforge-ops-usage.jsonl"},
+    {"name": "mcp-documents-usage", "kind": "file", "path": "telemetry/mcp-caseforge-documents-usage.jsonl"}
+  ]
+}

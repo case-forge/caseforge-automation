@@ -1,0 +1,4 @@
+---
+documenso_production_enabled: false
+
+documenso_production_luks_mount: /mnt/encrypted-data

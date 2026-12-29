@@ -1,0 +1,11 @@
+[Unit]
+Description=Ping the external dead-man's switch every minute
+
+[Timer]
+OnCalendar=*:*:39
+AccuracySec=1s
+Persistent=false
+Unit=ikoro-host-heartbeat.service
+
+[Install]
+WantedBy=timers.target

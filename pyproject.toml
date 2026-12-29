@@ -1,0 +1,101 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caseforge-automation"
+license = "FSL-1.1-MIT"
+version = "0.1.0"
+description = "Casework administration and procedural support tooling for family-law firms"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: shells out to a real subprocess, or does an in-process model cold build, and takes 10s+.",
+]
+
+[tool.setuptools]
+package-dir = { "" = "tools", "products" = "products" }
+py-modules = [
+    "actor_kind",
+    "app_settings",
+    "atomic_json",
+    "backup_crypto",
+    "child_age",
+    "clientdb_sql",
+    "csv_safe",
+    "deployment_config",
+    "document_identity",
+    "document_ocr",
+    "email_pdf_label",
+    "email_sorter_common",
+    "env_bootstrap",
+    "env_config",
+    "env_names",
+    "field_shapes",
+    "firm_pack",
+    "firm_profile",
+    "flags_env",
+    "folder_locks",
+    "folder_map",
+    "folder_surname",
+    "graph_cooldown",
+    "graph_files",
+    "graph_index",
+    "graph_mail_safe_ops",
+    "graph_write_audit",
+    "house_rules",
+    "load_kv_secrets",
+    "london_time",
+    "mail_attachments",
+    "mail_blocked_reasons",
+    "malware_scan",
+    "matter_fact_extraction",
+    "matter_folder_closure",
+    "matter_incidents_extraction",
+    "matter_orders",
+    "model_backend",
+    "model_crosscheck",
+    "model_registry",
+    "name_extractor",
+    "ops_db",
+    "order_codes",
+    "order_type_tags",
+    "own_work_window",
+    "recipient_identity",
+    "retry_policy",
+    "robot_notices",
+    "run_agent",
+    "small_model_text",
+    "telemetry_sqlite",
+    "webhook_redaction",
+    "word_lists",
+    "zip_safe",
+]
+
+[tool.setuptools.packages.find]
+where = ["tools", "."]
+include = [
+    "billing*",
+    "calendar_finder*",
+    "caseforge_cli*",
+    "counsel*",
+    "documents*",
+    "agwu*",
+    "hearing_calendar*",
+    "model*",
+    "monitoring*",
+    "rag*",
+    "retrieval_engine*",
+    "scanned_docs*",
+    "sql*",
+    "todos*",
+    "startup*",
+    "usage*",
+    "vergil_chat*",
+    "vergil*",
+    "products",
+    "products.ikoro*",
+]
+exclude = ["*__pycache__*", "*.tests", "*.tests.*"]

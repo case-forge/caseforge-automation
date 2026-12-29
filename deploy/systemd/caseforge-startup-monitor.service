@@ -1,0 +1,18 @@
+[Unit]
+Description=CaseForge startup monitor (graph scan, referrer intake, hearing calendar, counsel followup, bundle sync, todo lint)
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=startup-monitor
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/startup/startup_monitor.py --auto'
+ExecStartPost=/usr/bin/python3 tools/monitoring/job_stamp.py startup-monitor ok

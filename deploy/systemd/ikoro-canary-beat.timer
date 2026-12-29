@@ -1,0 +1,11 @@
+[Unit]
+Description=Send the canary check-in every minute
+
+[Timer]
+OnCalendar=*:*:58
+AccuracySec=1s
+Persistent=false
+Unit=ikoro-canary-beat.service
+
+[Install]
+WantedBy=timers.target

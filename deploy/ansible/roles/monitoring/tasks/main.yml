@@ -1,0 +1,54 @@
+---
+- name: "[caseforge] monitoring not provisioned on this box"
+  ansible.builtin.debug:
+    msg: "[caseforge] monitoring_components is empty -- skipping Healthchecks."
+  when: monitoring_components | length == 0
+
+- name: Refuse a retire list that names something unknown
+  ansible.builtin.assert:
+    that: monitoring_retire_here | difference(monitoring_retired_stacks | map(attribute='name') | list) | length == 0
+    fail_msg: "monitoring_retire_here names something outside {{ monitoring_retired_stacks | map(attribute='name') | list }}"
+
+- name: Retire the stacks this host has retired
+  when: monitoring_retire_here | length > 0
+  block:
+    - name: One timestamp for every archive this run writes
+      ansible.builtin.set_fact:
+        monitoring_retire_stamp: "{{ lookup('pipe', 'date +%Y%m%d-%H%M%S') }}"
+
+    - name: Take each retired stack out of service
+      ansible.builtin.include_tasks: retire.yml
+      loop: "{{ monitoring_retired_stacks | selectattr('name', 'in', monitoring_retire_here) | list }}"
+      loop_control:
+        loop_var: retired
+        label: "{{ retired.name }}"
+
+- name: Provision fleet monitoring
+  when: monitoring_components | length > 0
+  block:
+    - name: Refuse a component this role does not know
+      ansible.builtin.assert:
+        that: monitoring_components | difference(monitoring_stacks | map(attribute='name') | list) | length == 0
+        fail_msg: "monitoring_components names something outside {{ monitoring_stacks | map(attribute='name') | list }}"
+
+    - name: Discover this box's tailnet IPv4 (if enrolled)
+      ansible.builtin.command: tailscale ip -4
+      register: monitoring_tailscale_ip
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Record the tailnet bind address, if there is one
+      ansible.builtin.set_fact:
+        monitoring_tailnet_ip: >-
+          {{ (monitoring_tailscale_ip.stdout | trim | split('\n') | first)
+             if (monitoring_tailscale_ip.rc == 0
+                 and monitoring_tailscale_ip.stdout | trim | length > 0)
+             else '' }}
+
+    - name: Provision each selected stack
+      ansible.builtin.include_tasks: stack.yml
+      loop: "{{ monitoring_stacks | selectattr('name', 'in', monitoring_components) | list }}"
+      loop_control:
+        loop_var: stack
+        label: "{{ stack.name }}"

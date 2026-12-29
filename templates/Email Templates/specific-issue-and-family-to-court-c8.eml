@@ -1,0 +1,42 @@
+To: {{COURT_EMAIL}}
+Subject: New application | {{CASE_NAME}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Court Office,
+
+Please issue applications for a specific issue order and a non-molestation order. The papers are attached.
+
+Parties: {{PARTIES}}
+
+Our reference: {{OUR_REFERENCE}}
+
+Court fee: {{FEE}}. Please take it from account {{PBA_NUMBER}}.
+
+A form C8 is included. The contact details on it are confidential and must not be given to any other party.
+
+Please confirm receipt and send us the case number and any hearing date.
+
+Yours faithfully, {{SOLICITOR_NAME}}
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear Court Office,</p>
+<p>Please issue applications for a specific issue order and a non-molestation order. The papers are attached.</p>
+<p>Parties: {{PARTIES}}</p>
+<p>Our reference: {{OUR_REFERENCE}}</p>
+<p>Court fee: {{FEE}}. Please take it from account {{PBA_NUMBER}}.</p>
+<p>A form C8 is included. The contact details on it are confidential and must not be given to any other party.</p>
+<p>Please confirm receipt and send us the case number and any hearing date.</p>
+<p>Yours faithfully, {{SOLICITOR_NAME}}</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

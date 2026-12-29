@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge mail-classifier quality report weekly
+
+[Timer]
+OnCalendar=Mon *-*-* 06:30:21 Europe/London
+AccuracySec=1s
+RandomizedDelaySec=10m
+Persistent=true
+Unit=misc-classifier-qc-report.service
+
+[Install]
+WantedBy=timers.target

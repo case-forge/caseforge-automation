@@ -1,0 +1,118 @@
+{
+ "title": "First witness statement of Jane Example",
+ "truth": "I believe that the facts stated in this witness statement are true.",
+ "names": [
+  "Jane Example",
+  "John Sample",
+  "Kit Sample"
+ ],
+ "occupations": [],
+ "questions": [
+  {
+   "para": 2,
+   "text": "What month in 2019 did you start living together?"
+  },
+  {
+   "para": 6,
+   "text": "About what time did he arrive?"
+  },
+  {
+   "para": 9,
+   "text": "Do you still have the messages?"
+  }
+ ],
+ "paras": [
+  {
+   "n": 1,
+   "lead": true,
+   "text": "I am the Applicant. I make this statement to support my application for a non-molestation order."
+  },
+  {
+   "n": 2,
+   "lead": false,
+   "text": "The Respondent and I met in 2018 and lived together from 2019."
+  },
+  {
+   "n": 3,
+   "lead": false,
+   "text": "We have one child, Kit Sample, born on 3 August 2020."
+  },
+  {
+   "n": 4,
+   "lead": false,
+   "text": "We separated in March 2026 and the Respondent moved out."
+  },
+  {
+   "n": 5,
+   "lead": true,
+   "text": "RECENT EVENTS"
+  },
+  {
+   "n": 6,
+   "lead": false,
+   "text": "On 1 December 2026 the Respondent came to my home without being asked."
+  },
+  {
+   "n": 7,
+   "lead": false,
+   "text": "He stood at the door and shouted for about ten minutes. My neighbour, Alex Sample, heard him."
+  },
+  {
+   "n": 8,
+   "lead": false,
+   "text": "Kit was at school at the time."
+  },
+  {
+   "n": 9,
+   "lead": false,
+   "text": "On 5 December 2026 he sent me fourteen messages in one evening."
+  },
+  {
+   "n": 10,
+   "lead": false,
+   "text": "I ask the court to make the order so that he stays away from my home."
+  }
+ ],
+ "about": "An invented statement for the demo.",
+ "addressWithheld": false,
+ "people": [
+  {
+   "key": "applicant",
+   "role": "Applicant",
+   "name": "Jane Example",
+   "dob": "1990-02-14",
+   "who": "You"
+  },
+  {
+   "key": "respondent",
+   "role": "Respondent",
+   "name": "John Sample",
+   "dob": "1988-05-01",
+   "who": "The other person"
+  },
+  {
+   "key": "child1",
+   "role": "Child",
+   "name": "Kit Sample",
+   "dob": "2020-08-03",
+   "who": "Your child"
+  }
+ ],
+ "facts": [
+  {
+   "key": "address",
+   "label": "Your address",
+   "value": "2 Sample Road, Exampletown ZZ99 9ZZ"
+  },
+  {
+   "key": "met",
+   "label": "When you met",
+   "value": "2018"
+  },
+  {
+   "key": "separated",
+   "label": "When you separated",
+   "value": "March 2026"
+  }
+ ]
+}

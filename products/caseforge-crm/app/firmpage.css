@@ -1,0 +1,6 @@
+
+.firm-page a:not(.cf-btn) { color: var(--accent); }
+
+.client-lists-tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+.client-lists .results-pane { width: 100%; max-width: 46rem; }
+.settings-page .settings-box { max-width: 36rem; }

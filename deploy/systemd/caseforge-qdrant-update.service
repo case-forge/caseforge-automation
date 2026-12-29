@@ -1,0 +1,15 @@
+[Unit]
+Description=Keep the caseforge-qdrant Docker container's image updated (qdrant/qdrant:latest has no update mechanism of its own)
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+ExecStart=/bin/bash /root/caseforge-automation/tools/update-qdrant-docker.sh

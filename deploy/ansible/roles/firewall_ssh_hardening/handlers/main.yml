@@ -1,0 +1,12 @@
+---
+- name: restart ssh
+  listen: restart ssh
+  ansible.builtin.systemd_service:
+    name: ssh
+    state: restarted
+
+- name: restart fail2ban
+  listen: restart fail2ban
+  ansible.builtin.systemd_service:
+    name: fail2ban
+    state: restarted

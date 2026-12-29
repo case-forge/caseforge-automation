@@ -1,0 +1,19 @@
+[Unit]
+Description=Deploy the commit CI marked green, when production is behind it
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+ReadWritePaths=/etc/systemd/system -/opt/export-board
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=oneshot
+TimeoutStartSec=900
+WorkingDirectory=/root/caseforge-automation
+ExecStart=/bin/bash tools/run-production-deploy.sh --auto

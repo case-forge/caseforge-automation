@@ -1,0 +1,129 @@
+---
+
+- name: Detect WSL
+  ansible.builtin.set_fact:
+    fw_is_wsl: "{{ ansible_kernel is search('microsoft', ignorecase=true) }}"
+
+- name: SSH + firewall hardening (skipped under WSL)
+  when: not fw_is_wsl
+  block:
+    - name: Insert authoritative SSH hardening directives ahead of the sshd_config.d Include
+      ansible.builtin.blockinfile:
+        path: /etc/ssh/sshd_config
+        insertbefore: '^Include\s'
+        marker: "# {mark} ANSIBLE MANAGED SSH HARDENING (authoritative -- must stay before Include)"
+        block: |
+          PasswordAuthentication no
+          X11Forwarding no
+      notify: restart ssh
+
+    - name: Install ufw
+      ansible.builtin.apt:
+        name: ufw
+        state: present
+        install_recommends: false
+
+    - name: Fail2ban (SSH brute-force mitigation)
+      block:
+        - name: Install fail2ban
+          ansible.builtin.apt:
+            name: fail2ban
+            state: present
+            install_recommends: false
+
+        - name: Configure sshd jail (own file under jail.d, not jail.local -- later file wins, vendor jail.conf stays pristine)
+          ansible.builtin.copy:
+            dest: /etc/fail2ban/jail.d/caseforge-sshd.conf
+            mode: "0644"
+            content: |
+              [DEFAULT]
+              ignoreip = 127.0.0.1/8 ::1 100.64.0.0/10
+
+              [sshd]
+              enabled = true
+              maxretry = 5
+              bantime = 1h
+          notify: restart fail2ban
+
+        - name: Enable and start fail2ban
+          ansible.builtin.systemd_service:
+            name: fail2ban
+            enabled: true
+            state: started
+
+    - name: UFW default deny incoming
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: UFW default allow outgoing
+      community.general.ufw:
+        direction: outgoing
+        policy: allow
+
+    - name: Allow SSH
+      community.general.ufw:
+        rule: allow
+        port: "22"
+        proto: tcp
+        comment: "CaseForge SSH"
+
+    - name: Allow Mosh UDP range
+      community.general.ufw:
+        rule: allow
+        port: "60000:61000"
+        proto: udp
+        comment: "CaseForge Mosh"
+
+    - name: Rate-limit GNOME Remote Desktop (RDP) from the tailnet
+      community.general.ufw:
+        rule: limit
+        interface_in: tailscale0
+        port: "3389"
+        proto: tcp
+        comment: "CaseForge Remote Desktop (tailnet only, rate-limited)"
+      when: inventory_hostname in groups['physical_or_personal']
+
+    - name: Enable UFW
+      community.general.ufw:
+        state: enabled
+
+    - name: Disable CUPS printer services if present
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        enabled: false
+        state: stopped
+      loop:
+        - cups.service
+        - cups.socket
+        - cups.path
+        - cups-browsed.service
+      failed_when: false
+
+    - name: Mask desktop-cruft timers (motd-news, apport, update-notifier)
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        masked: true
+      loop:
+        - motd-news.timer
+        - apport-autoreport.timer
+        - apport-autoreport.path
+        - update-notifier-download.timer
+        - update-notifier-motd.timer
+      failed_when: false
+
+    - name: Check for non-core snaps
+      ansible.builtin.command: snap list
+      register: fw_snap_list
+      changed_when: false
+      check_mode: false
+      failed_when: false
+
+    - name: Remove snapd if only bare/core/cups meta-snaps are present
+      ansible.builtin.apt:
+        name: snapd
+        state: absent
+        purge: true
+      when:
+        - fw_snap_list.rc == 0
+        - fw_snap_list.stdout_lines | reject('search', '^(Name|bare|core[0-9]*|snapd|cups)') | list | length == 0

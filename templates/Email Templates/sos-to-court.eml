@@ -1,0 +1,27 @@
+To: {{COURT_EMAIL}}
+Subject: {{CASE_REF}} | {{CASE_NAME}} | Statement of service
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Court Office,
+
+A statement of service is attached for filing. The next hearing is on {{HEARING_DATE}} at {{HEARING_TIME}}.
+
+Yours faithfully,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear Court Office,</p>
+<p>A statement of service is attached for filing. The next hearing is on {{HEARING_DATE}} at {{HEARING_TIME}}.</p>
+<p>Yours faithfully,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

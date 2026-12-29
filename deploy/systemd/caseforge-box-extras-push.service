@@ -1,0 +1,11 @@
+[Unit]
+Description=Push the dev box's timers and Healthchecks list to the hub for the CRM System health page
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/caseforge-automation
+EnvironmentFile=%h/.config/caseforge/box-stats-push.env
+ExecStart=/usr/bin/python3 tools/monitoring/dev_extras.py
+TimeoutStartSec=120
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,42 @@
+To: {{CHAMBERS_EMAIL}}
+Subject: Counsel needed {{HEARING_DATE}} | {{CASE_REF}} | {{CASE_NAME}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Clerks,
+
+Do you have someone available for {{HEARING_TYPE_ARTICLE}} {{HEARING_TYPE_NAME}}?
+
+Client: {{CLIENT_NAME}}
+
+{{HEARING_LABEL}}: {{HEARING_DATE}} at {{HEARING_TIME}}
+
+Length: {{DURATION}}
+
+Court: {{COURT_NAME}}, {{COURT_ADDRESS}}
+
+Please send a name and a fee.
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear Clerks,</p>
+<p>Do you have someone available for {{HEARING_TYPE_ARTICLE}} {{HEARING_TYPE_NAME}}?</p>
+<p>Client: {{CLIENT_NAME}}</p>
+<p>{{HEARING_LABEL}}: {{HEARING_DATE}} at {{HEARING_TIME}}</p>
+<p>Length: {{DURATION_HTML}}</p>
+<p>Court: {{COURT_NAME}}, {{COURT_ADDRESS}}</p>
+<p>Please send a name and a fee.</p>
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

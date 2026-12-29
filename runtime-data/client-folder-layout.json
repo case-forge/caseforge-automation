@@ -1,0 +1,19 @@
+{
+  "preliminary_docs_folder": "Preliminary-Docs-{SURNAME}",
+  "folders": [
+    "Attendance-Notes-{SURNAME}",
+    "Client's-Docs-{SURNAME}",
+    "Correspondence-with-Client-{SURNAME}",
+    "Correspondence-with-Other-Side-{SURNAME}",
+    "Correspondence-with-Counsel-{SURNAME}",
+    "Correspondence-with-Court-{SURNAME}",
+    "Correspondence-with-LAA-{SURNAME}",
+    "Correspondence-with-Process-Server-{SURNAME}",
+    "Correspondence-with-Others-{SURNAME}",
+    "Court-Orders-{SURNAME}",
+    "Invoices-and-Fee-Notes-{SURNAME}",
+    "LAA-Evidence-{SURNAME}",
+    "Lexcel-Docs-{SURNAME}",
+    "Preliminary-Docs-{SURNAME}"
+  ]
+}

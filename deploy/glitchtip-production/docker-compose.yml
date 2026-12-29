@@ -1,0 +1,78 @@
+name: glitchtip
+services:
+  postgres:
+    image: postgres:16.15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-glitchtip}
+      POSTGRES_USER: ${POSTGRES_USER:-glitchtip}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - /mnt/encrypted-data/glitchtip-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-glitchtip} -d ${POSTGRES_DB:-glitchtip}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7.4.7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    image: glitchtip/glitchtip:6.2.6
+    restart: "no"
+    command: ./manage.py migrate
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment: &glitchtip-env
+      DATABASE_URL: postgres://${POSTGRES_USER:-glitchtip}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-glitchtip}
+      SECRET_KEY: ${SECRET_KEY}
+      VALKEY_URL: redis://redis:6379/0
+      GLITCHTIP_DOMAIN: http://192.0.2.30:${GLITCHTIP_HOST_PORT:-8140}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-no-reply@example.net}
+      EMAIL_HOST: smtp.resend.com
+      EMAIL_PORT: "587"
+      EMAIL_HOST_USER: resend
+      EMAIL_HOST_PASSWORD: ${RESEND_API_KEY:-}
+      EMAIL_USE_TLS: "true"
+      ENABLE_USER_REGISTRATION: "false"
+      ENABLE_OPEN_USER_REGISTRATION: "false"
+      GLITCHTIP_ENABLE_UPTIME: "false"
+
+  web:
+    image: glitchtip/glitchtip:6.2.6
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    environment: *glitchtip-env
+    volumes:
+      - glitchtip_uploads:/code/uploads
+    ports:
+      - "127.0.0.1:${GLITCHTIP_HOST_PORT:-8140}:8000"
+      - "${GLITCHTIP_TAILNET_BIND_IP}:${GLITCHTIP_HOST_PORT:-8140}:8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/_health/', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    image: glitchtip/glitchtip:6.2.6
+    restart: unless-stopped
+    command: ./bin/run-celery-with-beat.sh
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    environment: *glitchtip-env
+
+volumes:
+  glitchtip_uploads:

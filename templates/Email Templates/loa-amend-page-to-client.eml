@@ -1,0 +1,21 @@
+To: {{CLIENT_EMAIL}}
+Subject: Your statement and letter of authority
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_FULL_NAME}},</p>
+{{PROGRESS}}
+<p>We are helping you to apply for {{ORDER_ARTICLE}} {{ORDER_TEXT}}. There are two things to do.</p>
+<p>First, sign the letter that lets us act for you.</p>
+{{LOA_BLOCK}}
+<p>Second, read your draft statement, then approve it or ask for changes.</p>
+{{APPROVE_BUTTON}}
+{{AMEND_LINK_BUTTON}}
+{{TOB_PP_LINE}}
+<p>The link works for {{LINK_LIFE}} and ends on {{LINK_ENDS}}.</p>
+{{FAQ_BUTTON}}
+<p>Kind regards,</p>
+</body></html>

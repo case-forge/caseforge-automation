@@ -1,0 +1,110 @@
+{
+  "components": {
+    "export-board": {
+      "paths": ["products/export-board/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "production",
+        "auto": true,
+        "units": ["caseforge-export-board"],
+        "sync": "export-board"
+      }
+    },
+    "amend-board": {
+      "paths": ["products/statement-editor/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "production",
+        "auto": true,
+        "units": ["caseforge-amend-board"]
+      }
+    },
+    "caseforge-client-viewer": {
+      "paths": ["products/caseforge-crm/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "production",
+        "auto": true,
+        "units": ["caseforge-client-viewer", "caseforge-client-viewer-demo"]
+      }
+    },
+    "training-engine": {
+      "paths": ["products/training-engine/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "production",
+        "auto": true,
+        "units": ["caseforge-training-engine"]
+      }
+    },
+    "module-pins": {
+      "paths": ["deploy/modules.json"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "production",
+        "auto": true,
+        "units": []
+      }
+    },
+    "ikoro": {
+      "paths": ["products/ikoro/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "production",
+        "auto": true,
+        "units": []
+      }
+    },
+    "automation-core": {
+      "paths": ["tools/", "runtime-data/", "templates/", "profile/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "production",
+        "auto": false,
+        "units": [
+          "ikenga-calendar-finder-worker",
+          "esign-documenso-webhook-worker",
+          "idemili-email-print-archive-worker",
+          "ndichie-hub-api",
+          "idemili-mail-intake-azure-queue",
+          "idemili-mail-intake-classifier",
+          "idemili-mail-intake-webhook",
+          "ikenga-sos-to-court-draft-worker"
+        ]
+      }
+    },
+    "azure-mail-send-gate": {
+      "paths": ["deploy/azure/mail-send-gate/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "azure-function",
+        "auto": false,
+        "directory": "deploy/azure/mail-send-gate",
+        "script": "deploy/azure/deploy_function.py",
+        "manifest": "deploy/azure/mail-send-gate/deploy.json"
+      }
+    },
+    "azure-mail-intake-webhook": {
+      "paths": ["deploy/azure/mail-intake-webhook/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "azure-function",
+        "auto": true,
+        "directory": "deploy/azure/mail-intake-webhook",
+        "script": "deploy/azure/deploy_function.py",
+        "manifest": "deploy/azure/mail-intake-webhook/deploy.json"
+      }
+    },
+    "azure-canary": {
+      "paths": ["deploy/azure/canary/"],
+      "pytest_coupled": true,
+      "deploy": {
+        "kind": "azure-function",
+        "auto": true,
+        "directory": "deploy/azure/canary",
+        "script": "deploy/azure/deploy_function.py",
+        "manifest": "deploy/azure/canary/deploy.json"
+      }
+    }
+  }
+}

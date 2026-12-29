@@ -1,0 +1,10 @@
+[Unit]
+Description=Push the dev box's timers and Healthchecks list every five minutes
+
+[Timer]
+OnCalendar=*:0/5:40
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

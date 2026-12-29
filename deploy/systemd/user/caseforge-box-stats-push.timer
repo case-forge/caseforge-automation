@@ -1,0 +1,10 @@
+[Unit]
+Description=Push the dev box's stats to the hub every minute
+
+[Timer]
+OnCalendar=*:*:25
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

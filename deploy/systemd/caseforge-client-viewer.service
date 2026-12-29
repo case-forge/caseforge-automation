@@ -1,0 +1,20 @@
+
+[Unit]
+Description=caseforge-client-viewer (Next.js frontend, public-gated client/matter lookup)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Type=simple
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+WorkingDirectory=/root/caseforge-automation/products/caseforge-crm
+ExecStart=/usr/bin/python3 /root/caseforge-automation/tools/load_kv_secrets.py exec --only CASEFORGE_CHAT_API_TOKEN,GLITCHTIP_DSN_CLIENT_VIEWER -- /bin/bash -c 'export CASEFORGE_HUB_API_URL="http://127.0.0.1:8771" CASEFORGE_CF_ACCESS_TEAM_DOMAIN="example.cloudflareaccess.com" CASEFORGE_CF_ACCESS_AUD="0000000000000000000000000000000000000000000000000000000000000000" NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GLITCHTIP_DSN="$GLITCHTIP_DSN_CLIENT_VIEWER" GLITCHTIP_DSN="$GLITCHTIP_DSN_CLIENT_VIEWER"; exec node server.mjs -H 192.0.2.30 -p 3010'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

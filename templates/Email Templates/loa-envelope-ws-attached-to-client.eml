@@ -1,0 +1,15 @@
+To: {{CLIENT_EMAIL}}
+Subject: Papers to read and sign
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_FULL_NAME}},</p>
+<p>Your draft statement is attached. It supports your application for {{ORDER_ARTICLE}} {{ORDER_TEXT}}.</p>
+{{SIGNING_LINK_PARAGRAPH}}
+<p>When the statement is right, sign it here: {{WS_SIGNING_LINK}}</p>
+{{TIMELINE}}
+<p>Kind regards,</p>
+</body></html>

@@ -1,0 +1,30 @@
+To: {{REFERRAL_PARTNER_EMAIL}}
+Subject: Your referral | {{CASE_NAME}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+Thank you for this referral.
+
+{{STATUS_MESSAGE}}
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Hello,</p>
+<p>Thank you for this referral.</p>
+{{STATUS_MESSAGE}}
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

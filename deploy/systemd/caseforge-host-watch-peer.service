@@ -1,0 +1,10 @@
+[Unit]
+Description=Text the owner (CaseForge bot) when a watched box stops answering SSH or a site stops answering HTTPS
+
+[Service]
+Type=oneshot
+Environment=HOST_WATCH_PEERS=
+Environment=HOST_WATCH_URLS=
+ExecStart=/bin/sh -c 'exec /usr/bin/python3 %h/caseforge-watch/host_watch.py peer $(for p in $HOST_WATCH_PEERS; do printf -- "--host %%s " "$p"; done) $(for u in $HOST_WATCH_URLS; do printf -- "--url %%s " "$u"; done)'
+TimeoutStartSec=90
+Nice=10

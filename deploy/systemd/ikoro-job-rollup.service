@@ -1,0 +1,15 @@
+[Unit]
+Description=Ping one external dead-man's-switch check per group of jobs, from the jobs' own stamps
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+ExecStart=/usr/bin/python3 tools/monitoring/job_rollup.py run
+TimeoutStartSec=120

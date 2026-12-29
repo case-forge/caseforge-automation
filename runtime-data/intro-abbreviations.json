@@ -1,0 +1,394 @@
+{
+  "entries": [
+    {
+      "abbr": "DETAILS OF APPLICANT",
+      "meaning": "heading of the applicant's block",
+      "context": "heading",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "ORDER REQUIRED",
+      "meaning": "the order or orders the applicant wants",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "FURTHER INFO",
+      "meaning": "further information; where withheld-address markers are written",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "NAME",
+      "meaning": "full name of the party",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "DOB",
+      "meaning": "date of birth, day first",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "ADDRESS",
+      "meaning": "home address, comma separated, postcode last",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "NINO",
+      "meaning": "National Insurance number",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "PHONE",
+      "meaning": "telephone number",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "PHONE NO",
+      "meaning": "telephone number (the respondent's block)",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "EMAIL",
+      "meaning": "email address",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "BENEFITS",
+      "meaning": "benefits the applicant receives",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "CHILDREN",
+      "meaning": "the children: names, dates of birth and a parental responsibility marker, or a count",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "WAGES",
+      "meaning": "earnings from work",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "MAINTENANCE",
+      "meaning": "maintenance received or paid",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "CHILDCARE",
+      "meaning": "childcare costs or arrangements",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "VEHICLE",
+      "meaning": "a vehicle the applicant has",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "CAR",
+      "meaning": "a car the applicant has",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "BANK DETAILS",
+      "meaning": "bank accounts: name, sort code, account number, balance",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "PROPERTY",
+      "meaning": "the home's tenure and who owns it (owned, joint names, rented, council)",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "VALUE /MORTG O/S",
+      "meaning": "the property's value, then the mortgage outstanding (or no mortgage)",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "RENT/MORTG PCM",
+      "meaning": "rent or mortgage payment per calendar month",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "WORK ADDRESS",
+      "meaning": "the party's workplace address",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "BAIL CONDITIONS",
+      "meaning": "any bail conditions or DVPO restrictions",
+      "context": "label",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "CHILDS ACC",
+      "meaning": "the child's accommodation or where the child lives",
+      "context": "label",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "N/A",
+      "meaning": "not applicable: nothing to record (unknown, never 'no')",
+      "context": "marker",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "NA",
+      "meaning": "not applicable",
+      "context": "marker",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "NIL",
+      "meaning": "none",
+      "context": "marker",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "NONE",
+      "meaning": "none",
+      "context": "marker",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "NO",
+      "meaning": "no",
+      "context": "marker",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "UNKNOWN",
+      "meaning": "not known to the referrer",
+      "context": "marker",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "TBC",
+      "meaning": "to be confirmed: not yet known",
+      "context": "marker",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "MAIDEN",
+      "meaning": "maiden name follows",
+      "context": "name-note",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "NEE",
+      "meaning": "born as: maiden name follows",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "AKA",
+      "meaning": "also known as: another name follows",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "FKA",
+      "meaning": "formerly known as: a previous name follows",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "OTHER NAMES",
+      "meaning": "other names the person uses follow",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "ANY OTHER NAMES",
+      "meaning": "other names the person uses follow",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "R",
+      "meaning": "respondent",
+      "context": "term",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "A",
+      "meaning": "applicant",
+      "context": "term",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "APP",
+      "meaning": "applicant",
+      "context": "term",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "PR",
+      "meaning": "parental responsibility (a marker after a child, never a child's name)",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "NMO",
+      "meaning": "non-molestation order",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "OO",
+      "meaning": "occupation order",
+      "context": "term",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "DVPO",
+      "meaning": "domestic violence protection order",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "C8",
+      "meaning": "confidential contact details: the address, phone or email is withheld from the other side",
+      "context": "term",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "WH",
+      "meaning": "withheld. Written WH, W/H or W/H- before an address, phone number or email. It is a tag, never part of the value: leave it out of the stored address, phone or email and mark that detail withheld (C8)",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "W/H",
+      "meaning": "the same as WH: withheld. A tag before an address, phone number or email, never part of it",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "WH ADDRESS",
+      "meaning": "the applicant's address is withheld (C8). Often written under FURTHER INFO with no address after it: set c8.address to true",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "WH EM",
+      "meaning": "the applicant's email is withheld (C8): set c8.email to true",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "WH MOB",
+      "meaning": "the applicant's mobile number is withheld (C8): set c8.phone to true",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "WH ALL DETAILS",
+      "meaning": "the applicant's address, phone and email are all withheld (C8): set c8.address, c8.phone and c8.email to true",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "MORTG",
+      "meaning": "mortgage",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "NO MORTG",
+      "meaning": "no mortgage on the property",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "O/S",
+      "meaning": "outstanding (as in the mortgage outstanding)",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "PCM",
+      "meaning": "per calendar month",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "UC",
+      "meaning": "universal credit",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "LAA",
+      "meaning": "Legal Aid Agency",
+      "context": "term",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "CB",
+      "meaning": "child benefit",
+      "context": "term",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "HB",
+      "meaning": "housing benefit",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "PIP",
+      "meaning": "personal independence payment",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "JOINT NAMES",
+      "meaning": "the property is in both partners' names",
+      "context": "term",
+      "confidence": "seen"
+    },
+    {
+      "abbr": "NÉE",
+      "meaning": "born as: maiden name follows",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "A.K.A",
+      "meaning": "also known as: another name follows",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "OTHER NAME",
+      "meaning": "another name the person uses follows",
+      "context": "name-note",
+      "confidence": "to confirm"
+    },
+    {
+      "abbr": "ANY OTHER NAME",
+      "meaning": "any other name the person uses follows",
+      "context": "name-note",
+      "confidence": "to confirm"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=CaseForge bank holidays (refresh the England and Wales list from gov.uk)
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Nice=10
+Environment=HOME=/root
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_STATE_DIR=/root/.local/state/val
+ExecStart=/usr/bin/python3 tools/hearing_calendar/bank_holidays.py --refresh

@@ -1,0 +1,3 @@
+
+ALTER TABLE matter_hearings ADD COLUMN IF NOT EXISTS notice          TEXT NOT NULL DEFAULT '';
+ALTER TABLE matter_hearings ADD COLUMN IF NOT EXISTS not_before_date TEXT NOT NULL DEFAULT '';

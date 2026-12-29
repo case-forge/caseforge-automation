@@ -1,0 +1,154 @@
+{
+  "note": "Which documents do not belong in which client subfolder, read by tools/vergil/audit_sweep.py (the automation flag in the audit page's Folders view). From context/client-folder-creation-guide.md: client-authored documents such as witness statements live in Client's-Docs; sealed orders, notices of proceedings, applications and draft orders are court papers; Preliminary-Docs holds onboarding and admin papers. A file is judged on its own name only, by word groups: a group matches when every word in it is in the name (document_identity.document_type_signatures() supplies the order, notice of acting, service, witness statement, FL401, C100 and legal aid types; extra_types adds the rest). An 'except' type that also matches clears the file. This is for information gathering: it raises a flag and moves nothing. Tuned 2026-11-17 after a first dry run on the live index: a witness statement in Preliminary-Docs is normal (drafts live there), an attendance note is often named after an order, and a court order can be legal aid evidence, so those were producing hundreds of false flags and are no longer judged.",
+  "extra_types": {
+    "ORDER": {
+      "label": "an order",
+      "groups": [
+        [
+          "order"
+        ]
+      ]
+    },
+    "EMAIL": {
+      "label": "an email",
+      "groups": [
+        [
+          "email"
+        ]
+      ]
+    },
+    "INVOICE": {
+      "label": "an invoice",
+      "groups": [
+        [
+          "invoice"
+        ],
+        [
+          "fee",
+          "note"
+        ]
+      ]
+    },
+    "ATTENDANCE_NOTE": {
+      "label": "an attendance note",
+      "groups": [
+        [
+          "attendance",
+          "note"
+        ]
+      ]
+    },
+    "NOTICE_OF_PROCEEDINGS": {
+      "label": "a notice of proceedings",
+      "groups": [
+        [
+          "notice",
+          "proceedings"
+        ]
+      ]
+    },
+    "APPLICATION": {
+      "label": "an application",
+      "groups": [
+        [
+          "application"
+        ]
+      ]
+    },
+    "DRAFT_ORDER": {
+      "label": "a draft order",
+      "groups": [
+        [
+          "draft",
+          "order"
+        ]
+      ]
+    }
+  },
+  "folders": [
+    {
+      "prefix": "Client's-Docs-",
+      "not_here": [
+        "NMO",
+        "PSO",
+        "CAO",
+        "OO",
+        "SIO",
+        "ORDER",
+        "DRAFT_ORDER",
+        "FL401",
+        "C100",
+        "APPLICATION",
+        "NOTICE_OF_PROCEEDINGS",
+        "NOTICE_OF_ACTING",
+        "SOS",
+        "LEGAL_AID_CERTIFICATE",
+        "EMAIL",
+        "INVOICE",
+        "ATTENDANCE_NOTE"
+      ],
+      "except": [
+        "WITNESS_STATEMENT"
+      ],
+      "belongs": "Court papers go in Court-Orders, emails in Correspondence, legal aid papers in LAA-Evidence; only the client's own documents, such as a witness statement, belong here"
+    },
+    {
+      "prefix": "Court-Orders-",
+      "not_here": [
+        "INVOICE",
+        "ATTENDANCE_NOTE",
+        "LEGAL_AID_CERTIFICATE"
+      ],
+      "except": [],
+      "belongs": "Court-served papers only; invoices go in Invoices-and-Fee-Notes, attendance notes in Attendance-Notes, legal aid papers in LAA-Evidence"
+    },
+    {
+      "prefix": "Attendance-Notes-",
+      "not_here": [
+        "INVOICE",
+        "LEGAL_AID_CERTIFICATE"
+      ],
+      "except": [],
+      "belongs": "Attendance notes only; an attendance note is often named after the order or statement it discusses, so only an invoice or a legal aid certificate is judged misfiled here"
+    },
+    {
+      "prefix": "Invoices-and-Fee-Notes-",
+      "not_here": [
+        "NMO",
+        "PSO",
+        "CAO",
+        "OO",
+        "SIO",
+        "ORDER",
+        "WITNESS_STATEMENT",
+        "ATTENDANCE_NOTE"
+      ],
+      "except": [
+        "INVOICE"
+      ],
+      "belongs": "Invoices and fee notes only"
+    },
+    {
+      "prefix": "LAA-Evidence-",
+      "not_here": [
+        "WITNESS_STATEMENT",
+        "ATTENDANCE_NOTE",
+        "INVOICE"
+      ],
+      "except": [
+        "LEGAL_AID_CERTIFICATE"
+      ],
+      "belongs": "Legal aid evidence; a court order can be evidence, so orders are not judged misfiled here"
+    },
+    {
+      "prefix": "Preliminary-Docs-",
+      "not_here": [
+        "EMAIL",
+        "INVOICE",
+        "ATTENDANCE_NOTE"
+      ],
+      "except": [],
+      "belongs": "Onboarding and application papers and the drafts Case flow makes; emails, invoices and attendance notes go elsewhere"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+
+[Unit]
+Description=caseforge-training-engine (training game engine for the CRM demo windows, loopback only)
+After=network.target
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.0/8
+MemoryMax=256M
+TasksMax=64
+Type=simple
+WorkingDirectory=/root/caseforge-automation/products/training-engine
+Environment=GAME_HOST=127.0.0.1
+Environment=GAME_PORT=8791
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

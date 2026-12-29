@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge audit digest every 15 minutes
+
+[Timer]
+OnCalendar=*:05/15:47
+AccuracySec=1s
+RandomizedDelaySec=20s
+Persistent=true
+Unit=amadioha-audit-digest.service
+
+[Install]
+WantedBy=timers.target

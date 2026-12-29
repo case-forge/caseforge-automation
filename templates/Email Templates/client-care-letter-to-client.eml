@@ -1,0 +1,30 @@
+To: {{CLIENT_EMAIL}}
+Subject: Your client care letter | {{CASE_NAME}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear {{CLIENT_NAME}},
+
+Our client care letter is attached. It says what we will do, what it costs and how to complain.
+
+{{SIGNING_LINKS_HTML}}
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_NAME}},</p>
+<p>Our client care letter is attached. It says what we will do, what it costs and how to complain.</p>
+{{SIGNING_LINKS_HTML}}
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

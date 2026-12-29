@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge operational supervisor every 15 minutes
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*:0/15:09
+AccuracySec=1s
+Persistent=true
+Unit=ops-supervisor.service
+
+[Install]
+WantedBy=timers.target

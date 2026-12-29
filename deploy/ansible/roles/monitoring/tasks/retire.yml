@@ -1,0 +1,64 @@
+---
+- name: "{{ retired.name }}: where it is deployed"
+  ansible.builtin.set_fact:
+    monitoring_retired_path: "{{ retired.compose_dir | default(monitoring_compose_root ~ '/' ~ retired.name) }}"
+    monitoring_retired_file: "{{ retired.compose_file | default('compose.yml') }}"
+
+- name: "{{ retired.name }}: is it still deployed"
+  ansible.builtin.stat:
+    path: "{{ monitoring_retired_path }}"
+  register: monitoring_retired_dir
+
+- name: "[caseforge] {{ retired.name }}: already retired, nothing to do"
+  ansible.builtin.debug:
+    msg: "[caseforge] {{ monitoring_retired_path }} is not present."
+  when: not monitoring_retired_dir.stat.exists
+
+- name: "Retire {{ retired.name }}"
+  when: monitoring_retired_dir.stat.exists
+  block:
+    - name: "{{ retired.name }}: archive directory"
+      ansible.builtin.file:
+        path: "{{ monitoring_archive_root }}"
+        state: directory
+        mode: "0700"
+
+    - name: "{{ retired.name }}: stop it (containers removed, volumes kept)"
+      ansible.builtin.command:
+        cmd: docker compose -f {{ monitoring_retired_file }} down
+        chdir: "{{ monitoring_retired_path }}"
+      register: monitoring_retired_down
+      changed_when: >-
+        'Removed' in monitoring_retired_down.stderr
+        or 'Stopped' in monitoring_retired_down.stderr
+
+    - name: "{{ retired.name }}: which volumes exist on disk"
+      ansible.builtin.stat:
+        path: "/var/lib/docker/volumes/{{ item }}/_data"
+      loop: "{{ retired.volumes }}"
+      register: monitoring_retired_volumes
+
+    - name: "{{ retired.name }}: archive each volume's contents"
+      ansible.builtin.command:
+        cmd: >-
+          tar -czf {{ monitoring_archive_root }}/{{ retired.name }}-{{ item.item }}-{{ monitoring_retire_stamp }}.tar.gz
+          -C /var/lib/docker/volumes/{{ item.item }}/_data .
+        creates: "{{ monitoring_archive_root }}/{{ retired.name }}-{{ item.item }}-{{ monitoring_retire_stamp }}.tar.gz"
+      loop: "{{ monitoring_retired_volumes.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+      when: item.stat.exists
+
+    - name: "{{ retired.name }}: move the compose directory into the archive"
+      ansible.builtin.command:
+        cmd: >-
+          mv {{ monitoring_retired_path }}
+          {{ monitoring_archive_root }}/{{ retired.name }}-compose-{{ monitoring_retire_stamp }}
+        removes: "{{ monitoring_retired_path }}"
+
+    - name: "[caseforge] {{ retired.name }} retired"
+      ansible.builtin.debug:
+        msg: >-
+          [caseforge] {{ retired.name }} stopped. Archived under {{ monitoring_archive_root }}
+          (stamp {{ monitoring_retire_stamp }}). Docker volume(s) {{ retired.volumes | join(', ') }}
+          are left in place; remove them by hand once the archive has been checked.

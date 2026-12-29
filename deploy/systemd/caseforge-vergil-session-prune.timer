@@ -1,0 +1,12 @@
+[Unit]
+Description=Run CaseForge Vergil chat-session retention prune daily
+
+[Timer]
+OnCalendar=04:20:53 Europe/London
+AccuracySec=1s
+RandomizedDelaySec=5m
+Persistent=true
+Unit=caseforge-vergil-session-prune.service
+
+[Install]
+WantedBy=timers.target

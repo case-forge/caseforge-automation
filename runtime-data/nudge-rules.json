@@ -1,0 +1,155 @@
+{
+  "schema": "caseforge.nudge-rules.v1",
+  "lookback_days": 45,
+  "max_new_per_run": 10,
+  "exclude_matters": [],
+  "court_chaser_auto": {
+    "enabled": false,
+    "go_live": "",
+    "working_days": 7,
+    "max_late_working_days": 3,
+    "chaser": "application_not_answered",
+    "mail_class": "court-application-chaser"
+  },
+  "unsigned_reminders": {
+    "enabled": false,
+    "go_live": "",
+    "stage_days": [
+      2,
+      4
+    ],
+    "alert_after_days": 1,
+    "max_late_days": 2,
+    "mail_class": "unsigned-signature-reminder",
+    "texts": {
+      "client_docs": [
+        {
+          "subject": "Documents waiting for you to sign",
+          "body": "Dear [first name],\n\nThe documents we emailed on [date] still need your signature. Open that email and use the link in it. Reply here if you need a new one."
+        },
+        {
+          "subject": "Reminder: documents to sign",
+          "body": "Dear [first name],\n\nWe cannot take the next step until you sign the documents from [date]. If something is unclear, reply and we will explain it."
+        }
+      ],
+      "witness_statement": [
+        {
+          "subject": "Your statement is ready to sign",
+          "body": "Dear [first name],\n\nYour statement was emailed on [date] and is not signed yet. Check it is right, then use the link in that email."
+        },
+        {
+          "subject": "Reminder: your statement",
+          "body": "Dear [first name],\n\nYour statement from [date] is still unsigned. If anything in it is wrong, tell us before you sign."
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "signing_ccl",
+      "kind": "envelope",
+      "working_days": 5,
+      "title_keywords": [
+        "care letter",
+        "ccl",
+        "terms of business"
+      ],
+      "label": "client care letter pack sent for signing, not signed yet",
+      "detail": "The pack is a Documenso envelope that has been sent and is still waiting for the client's signature.",
+      "closes_when": "the envelope is signed, cancelled or deleted in Documenso",
+      "chase_subject": "Something to sign",
+      "chase_body": "Dear [first name],\n\nWe emailed a document on [date] that still needs your signature. Reply if you need the link again.\n\nKind regards,\n[your name]",
+      "enabled": false
+    },
+    {
+      "id": "signing_loa_ws",
+      "kind": "envelope",
+      "working_days": 3,
+      "title_keywords": [
+        "authority",
+        "loa",
+        "witness",
+        "statement"
+      ],
+      "label": "Letter of Authority or witness statement sent for signing, not signed yet",
+      "detail": "The document is a Documenso envelope that has been sent and is still waiting for the client's signature.",
+      "closes_when": "the envelope is signed, cancelled or deleted in Documenso",
+      "chase_subject": "Something to sign",
+      "chase_body": "Dear [first name],\n\nWe emailed a document on [date] that still needs your signature. Reply if you need the link again.\n\nKind regards,\n[your name]",
+      "chase_subject_client_docs": "Something to sign",
+      "chase_body_client_docs": "Dear [first name],\n\nWe emailed a document on [date] that still needs your signature. Reply if you need the link again.",
+      "chase_subject_witness_statement": "Something to sign",
+      "chase_body_witness_statement": "Dear [first name],\n\nWe emailed a document on [date] that still needs your signature. Reply if you need the link again.",
+      "enabled": false
+    },
+    {
+      "id": "statement_first_overdue",
+      "kind": "statement_first",
+      "working_days": 3,
+      "label": "client's first witness statement not drafted yet",
+      "detail": "The client is waiting on us. Case flow opened the matter and no statement email has been drafted or recorded. Check Case flow {step:statement} (the client's own statement) and {step:email} (the statement email).",
+      "closes_when": "the statement email is drafted in Case flow or recorded as done outside it, or the client replies"
+    },
+    {
+      "id": "statement_unanswered",
+      "kind": "statement_reply",
+      "working_days": 5,
+      "label": "witness statement sent to the client, no approval or amendment yet",
+      "detail": "The date is when Case flow drafted the statement email, because Case flow never sends it. Check the email was actually sent.",
+      "closes_when": "the client's approval or amendment is recorded on the matter",
+      "chase_subject": "Your draft statement",
+      "chase_body": "Dear [first name],\n\nWe sent your draft statement on [date]. Is it right, or does anything need changing?\n\nKind regards,\n[your name]",
+      "enabled": false
+    },
+    {
+      "id": "court_reply_overdue",
+      "kind": "court_reply",
+      "working_days": 5,
+      "calendar_days": 7,
+      "draft_chaser": "application_not_answered",
+      "label": "without-notice application with the court, no reply from the court within 7 days",
+      "detail": "The date is when Case flow {step:court_email} saw the application reach the court: the court email in Sent Items, or the day it was marked filed through the portal.",
+      "closes_when": "the court's reply is recorded on the matter (Case flow {step:court_reply})",
+      "chase_subject": "Application sent [date]: [applicant] and [respondent]",
+      "chase_body": "Dear Court Office,\n\nWe act for [applicant] and sent an urgent application on [date] (reference [reference, if issued]). Has it been put before a judge?\n\nYours faithfully,\n[your name]\n[firm name]"
+    },
+    {
+      "id": "final_hearing_bundle",
+      "kind": "final_hearing_bundle",
+      "working_days": 5,
+      "label": "final hearing within five working days: bundle to print and post",
+      "detail": "Printed copies go to the court by post. The to-do is due the last day they can be posted.",
+      "closes_when": "the hearing passes, is vacated or cancelled, or is moved more than five working days away"
+    },
+    {
+      "id": "draft_unsent",
+      "kind": "draft_unsent",
+      "working_days": 1,
+      "calendar_days": 1,
+      "label": "a Case flow draft is waiting to be sent",
+      "detail": "The ball is with the firm: the draft is made and only sending it clears this.",
+      "closes_when": "the email is sent"
+    },
+    {
+      "id": "order_after_hearing",
+      "kind": "after_hearing",
+      "working_days": 5,
+      "calendar_days": 7,
+      "draft_chaser": "order_not_received",
+      "label": "hearing held, no order from the court after 7 days",
+      "detail": "The date is the last hearing. Any email from the court since closes this.",
+      "closes_when": "the court emails the matter after the hearing"
+    },
+    {
+      "id": "hearing_date_after_hearing",
+      "kind": "after_hearing",
+      "working_days": 5,
+      "calendar_days": 10,
+      "no_new_hearing": true,
+      "draft_chaser": "hearing_date",
+      "label": "hearing held, no new hearing booked after 10 days",
+      "detail": "The date is the last hearing. Not made after a final hearing.",
+      "closes_when": "another hearing is booked"
+    }
+  ]
+}

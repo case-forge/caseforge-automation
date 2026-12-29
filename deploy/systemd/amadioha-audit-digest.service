@@ -1,0 +1,18 @@
+[Unit]
+Description=CaseForge audit digest: hash the new audit-log entries and store one chained record in the locked container
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Nice=10
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+ExecStart=/usr/bin/python3 tools/monitoring/audit_digest.py run

@@ -1,0 +1,4 @@
+^tools/sql/tables/
+^tools/billing/
+^templates/
+^deploy/systemd/[^/]+\.timer$

@@ -1,0 +1,34 @@
+{
+  "_about": "Where each Telegram message goes. Read by tools/monitoring/telegram_log.py for every send. Rules are tried in order; the first whose `source` (a part of the sender's module.function) and `match` (a regular expression on the text) both fit wins. Routes: `page` reaches the phone at once, at any hour; `digest` is held for the one morning message; `board` is logged for the system health page and never sent. The test for `page`: only the owner can act, acting now beats acting at 08:00, and the message says what to do.",
+  "default": "digest",
+  "routes": [
+    {"match": "^CRITICAL:", "route": "page", "label": "critical"},
+    {"match": "^Production deploy is HELD", "route": "page", "label": "deploy held"},
+    {"source": "unit_failure_alert", "match": "ngene-egress-watch", "route": "page", "label": "new destination taking data"},
+
+    {"source": "host_watch", "match": "root disk: (9[0-9]|100)", "route": "page", "label": "disk nearly full"},
+    {"source": "host_watch", "match": "root disk", "route": "board", "label": "disk band crossings"},
+    {"source": "host_watch", "match": "OOM killer|memory stall|swap|/tmp|memory", "route": "board", "label": "memory pressure"},
+    {"source": "host_watch", "route": "page", "label": "machine"},
+
+    {"source": "email_task_triage", "route": "page", "label": "urgent casework"},
+    {"source": "model_backend", "route": "page", "label": "model spend cap"},
+    {"source": "openrouter_spend", "route": "page", "label": "OCR spend watch"},
+    {"source": "signin_watch", "route": "page", "label": "new sign-in"},
+    {"source": "new_client_unsent_watch", "route": "page", "label": "new client pack not sent"},
+    {"source": "malware_scan", "route": "page", "label": "malware found in a download"},
+    {"source": "alert_digest", "route": "page", "label": "morning digest"},
+
+    {"source": "_court_reply_alert", "route": "digest", "label": "court replies waiting"},
+    {"source": "_court_papers_unplaced_alert", "route": "digest", "label": "court papers on no matter"},
+    {"source": "court_mail_unsurfaced_check", "route": "digest", "label": "court emails nobody has seen"},
+    {"source": "documenso_webhook_worker", "route": "digest", "label": "signed documents filed"},
+    {"source": "unit_failure_alert", "route": "digest", "label": "units failed"},
+    {"source": "ops_supervisor_notify", "match": "Ongoing for [0-9]+ h", "route": "page", "label": "red for two hours or more"},
+    {"source": "ops_supervisor_notify", "route": "digest", "label": "supervisor notices"},
+    {"source": "field_audit", "route": "digest", "label": "field audit proposals"},
+    {"source": "jordan_folder_watch", "route": "digest", "label": "folders with no client record"},
+    {"source": "court_common", "route": "digest", "label": "auto mode stuck on a step"},
+    {"source": "court_ws_signature_check", "route": "digest", "label": "statement signature checks"}
+  ]
+}

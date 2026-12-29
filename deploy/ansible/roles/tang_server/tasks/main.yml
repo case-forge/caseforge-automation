@@ -1,0 +1,66 @@
+---
+
+- name: Install tang
+  ansible.builtin.apt:
+    name: tang
+    state: present
+
+- name: Ensure the Tang data directory exists
+  ansible.builtin.file:
+    path: "{{ tang_data_dir }}"
+    state: directory
+    mode: "0700"
+    owner: tang
+    group: tang
+
+- name: Ensure the systemd override directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/system/tangd.socket.d
+    state: directory
+    mode: "0755"
+
+- name: Override tangd.socket to listen on the configured port, not the package default
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/tangd.socket.d/override.conf
+    mode: "0644"
+    content: |
+      [Socket]
+      ListenStream=
+      ListenStream={{ tang_port }}
+  register: tang_socket_override
+
+- name: Reload systemd and restart the socket if the override changed
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+  when: tang_socket_override.changed
+
+- name: Enable and (re)start tangd.socket, restarting if the port override just changed
+  ansible.builtin.systemd_service:
+    name: tangd.socket
+    enabled: true
+    state: "{{ 'restarted' if tang_socket_override.changed else 'started' }}"
+
+- name: Check Tang actually answers (its own advertisement endpoint)
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ tang_port }}/adv"
+    timeout: 5
+  register: tang_health
+  retries: 6
+  delay: 3
+  until: tang_health.status is defined and tang_health.status == 200
+
+- name: "[caseforge] tang server up"
+  ansible.builtin.debug:
+    msg: >-
+      [caseforge] tang listening on :{{ tang_port }}, advertisement endpoint
+      answering. Keys in {{ tang_data_dir }} -- back these up; losing them
+      strands every box bound to this server. This box's own availability is
+      now load-bearing for any client's unattended boot.
+
+- name: Ensure firewall allows the tang port from the tailnet only
+  community.general.ufw:
+    rule: allow
+    port: "{{ tang_port | string }}"
+    proto: tcp
+    from_ip: 100.64.0.0/10
+  failed_when: false

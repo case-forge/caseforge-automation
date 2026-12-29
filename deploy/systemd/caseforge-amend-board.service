@@ -1,0 +1,47 @@
+[Unit]
+Description=amend.example.net: the page a client reaches by link to check or amend their witness statement (its own store; no CRM, ops database, hub, Graph or client-folder access)
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/encrypted-data
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+Type=simple
+User=amend-board
+Group=amend-board
+Environment=AMEND_BOARD_STORE=/mnt/encrypted-data/amend-board/amend-board.sqlite3
+Environment=AMEND_BOARD_HOST=127.0.0.1
+Environment=AMEND_BOARD_PORT=8742
+ExecStartPre=+/bin/bash -c 'cd /root/caseforge-automation/products/statement-editor && install -D -m 0644 -t /opt/amend-board server.py amend_store.py statement_rules.py index.html app.js bugs.js page-picture.js app.css statement.js faq.js faq.json faq.html faq-page.js tob.html pp.html ascend.js favicon.svg'
+ExecStart=/usr/bin/python3 /opt/amend-board/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+ReadOnlyPaths=/opt/amend-board
+ReadWritePaths=/mnt/encrypted-data/amend-board
+InaccessiblePaths=/root /home /srv
+MemoryMax=192M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

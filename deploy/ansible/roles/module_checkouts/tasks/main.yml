@@ -1,0 +1,41 @@
+---
+- name: Mint the module's own deploy key
+  ansible.builtin.command:
+    cmd: "ssh-keygen -q -t ed25519 -N '' -C 'module-{{ item }}@{{ inventory_hostname }}' -f {{ checkout_owner_home }}/.ssh/id_ed25519_module_{{ item }}"
+    creates: "{{ checkout_owner_home }}/.ssh/id_ed25519_module_{{ item }}"
+  loop: "{{ module_checkouts + module_checkouts_key_only }}"
+
+- name: Point the module's ssh host alias at its key
+  ansible.builtin.blockinfile:
+    path: "{{ checkout_owner_home }}/.ssh/config"
+    create: true
+    mode: "0600"
+    marker: "# {mark} caseforge module {{ item }}"
+    block: |
+      Host github-caseforge-{{ item }}
+        HostName github.com
+        User git
+        IdentityFile {{ checkout_owner_home }}/.ssh/id_ed25519_module_{{ item }}
+        IdentitiesOnly yes
+  loop: "{{ module_checkouts + module_checkouts_key_only }}"
+
+- name: Read the module's public key
+  ansible.builtin.command:
+    cmd: "cat {{ checkout_owner_home }}/.ssh/id_ed25519_module_{{ item }}.pub"
+  loop: "{{ module_checkouts + module_checkouts_key_only }}"
+  register: module_checkouts_pubkeys
+  changed_when: false
+
+- name: Show the public key to add to the module's repository (read-only deploy key)
+  ansible.builtin.debug:
+    msg: "{{ item.item }}: {{ item.stdout }}"
+  loop: "{{ module_checkouts_pubkeys.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: Check the module out at its pinned commit
+  ansible.builtin.command:
+    cmd: "python3 {{ checkout_owner_home }}/caseforge-automation/tools/maintenance/module_sync.py --setup {{ item }}"
+  loop: "{{ module_checkouts }}"
+  register: module_checkouts_setup
+  changed_when: "'set up at' in module_checkouts_setup.stdout"

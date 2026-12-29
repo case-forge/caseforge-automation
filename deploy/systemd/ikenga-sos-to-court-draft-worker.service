@@ -1,0 +1,28 @@
+[Unit]
+StartLimitIntervalSec=0
+StartLimitBurst=10
+Description=CaseForge Statement of Service to court draft worker
+After=network-online.target idemili-mail-intake-classifier.service
+Wants=network-online.target
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=simple
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=sos-to-court-draft-worker
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/run_agent.py run-loop --type sos-to-court-draft --poll-seconds 10'
+Restart=always
+MemoryHigh=1500M
+MemoryMax=2500M
+RestartSec=5
+RestartSteps=6
+RestartMaxDelaySec=300
+
+[Install]
+WantedBy=multi-user.target

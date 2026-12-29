@@ -1,0 +1,30 @@
+To: {{COURT_EMAIL}}
+Subject: New application | {{CASE_NAME}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Court Office,
+
+Please issue an application for a non-molestation order and an occupation order. The papers are attached.
+
+Please confirm receipt and send us the case number and any hearing date.
+
+Yours faithfully,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear Court Office,</p>
+<p>Please issue an application for a non-molestation order and an occupation order. The papers are attached.</p>
+<p>Please confirm receipt and send us the case number and any hearing date.</p>
+<p>Yours faithfully,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

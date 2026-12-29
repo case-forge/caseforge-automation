@@ -1,0 +1,16 @@
+[Unit]
+Description=CaseForge mail intake Graph subscription renewal
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=HOME=/root
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=mail-intake-renewal
+ExecStart=/usr/bin/python3 -m tools.mail_intake renew-subscriptions

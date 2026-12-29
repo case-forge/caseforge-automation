@@ -1,0 +1,46 @@
+{
+  "worker": "caseforge-logo",
+  "compatibility_date": "2026-10-01",
+  "assets": [
+    {
+      "file": "context/brand/CaseForge-access-logo.png",
+      "type": "image/png",
+      "url_file": "context/brand/CaseForge-access-logo-url.txt"
+    },
+    {
+      "file": "context/brand/CaseForge-signature.jpg",
+      "type": "image/jpeg",
+      "url_file": "context/brand/CaseForge-signature-url.txt"
+    },
+    {
+      "file": "products/statement-editor/progress-1.png",
+      "type": "image/png",
+      "url_file": "context/brand/amend-progress-1-url.txt"
+    },
+    {
+      "file": "products/statement-editor/progress-2.png",
+      "type": "image/png",
+      "url_file": "context/brand/amend-progress-2-url.txt"
+    },
+    {
+      "file": "products/statement-editor/progress-3.png",
+      "type": "image/png",
+      "url_file": "context/brand/amend-progress-3-url.txt"
+    },
+    {
+      "file": "products/statement-editor/progress-4.png",
+      "type": "image/png",
+      "url_file": "context/brand/amend-progress-4-url.txt"
+    },
+    {
+      "file": "products/statement-editor/progress-5.png",
+      "type": "image/png",
+      "url_file": "context/brand/amend-progress-5-url.txt"
+    },
+    {
+      "file": "products/statement-editor/progress-6.png",
+      "type": "image/png",
+      "url_file": "context/brand/amend-progress-6-url.txt"
+    }
+  ]
+}

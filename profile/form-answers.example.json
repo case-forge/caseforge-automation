@@ -1,0 +1,15 @@
+{
+ "about": "This firm's usual answers on court forms. Each entry is [box, value, [boxes it clears]]. C100 boxes use the names in tools/documents/c100_field_map.py. Every answer here goes on every form the software fills, so add one only if it is true of every case you take. This example adds none: a person answers those boxes.",
+ "c100": [],
+ "c1a": [],
+ "fl401_text": {},
+ "standing": {
+  "c100": {},
+  "c1a": {},
+  "c2": {}
+ },
+ "fl401_ticks": [],
+ "fl401_silence_means_no_bail": false,
+ "fl401_all_special_measures": false,
+ "fl401_ask_for_home_costs": false
+}

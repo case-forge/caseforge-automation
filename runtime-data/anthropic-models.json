@@ -1,0 +1,31 @@
+{
+  "models": {
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.2,
+      "effort": true,
+      "thinking_off": false
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_read": 0.2,
+      "effort": true,
+      "thinking_off": false
+    },
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_read": 0.01,
+      "effort": true,
+      "thinking_off": true,
+      "long_prompt": {
+        "over_tokens": 100000,
+        "input": 0.5,
+        "output": 2.5,
+        "cache_read": 0.05
+      }
+    }
+  }
+}

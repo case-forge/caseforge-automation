@@ -1,0 +1,16 @@
+To: {{CLIENT_EMAIL}}
+Subject: Please sign your statement
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_SALUTATION}},</p>
+{{LOA_THANKS}}
+{{SIGN_INTRO}}
+{{SIGNING_LINK_PARAGRAPH}}
+{{LOA_NOTE}}
+<p>Only sign if everything in it is true.</p>
+<p>Kind regards,</p>
+</body></html>

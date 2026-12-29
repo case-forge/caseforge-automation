@@ -1,0 +1,30 @@
+To: {{COURT_EMAIL}}
+Subject: {{CASE_REF}} | {{CASE_NAME}} | Application sent {{FILED_DATE}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Court Office,
+
+We sent an application on {{FILED_DATE}} and have no record of a reply.
+
+Could you tell us whether it has been issued?
+
+Yours faithfully,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear Court Office,</p>
+<p>We sent an application on {{FILED_DATE}} and have no record of a reply.</p>
+<p>Could you tell us whether it has been issued?</p>
+<p>Yours faithfully,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

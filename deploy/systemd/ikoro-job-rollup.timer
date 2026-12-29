@@ -1,0 +1,11 @@
+[Unit]
+Description=Ping the job-group checks every fifteen minutes
+
+[Timer]
+OnCalendar=*:11/15:20
+AccuracySec=1s
+Persistent=false
+Unit=ikoro-job-rollup.service
+
+[Install]
+WantedBy=timers.target

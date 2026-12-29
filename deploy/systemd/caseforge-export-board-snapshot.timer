@@ -1,0 +1,11 @@
+[Unit]
+Description=Write the export.example.net status board snapshot every 5 minutes
+
+[Timer]
+OnCalendar=*:03/5:41
+AccuracySec=1s
+Persistent=true
+Unit=caseforge-export-board-snapshot.service
+
+[Install]
+WantedBy=timers.target

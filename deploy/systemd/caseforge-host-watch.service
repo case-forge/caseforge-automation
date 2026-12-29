@@ -1,0 +1,10 @@
+[Unit]
+Description=Text the owner (CaseForge bot) when this box shows swap, OOM, thermal, disk, wifi or update trouble
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/caseforge-automation
+ExecStart=/usr/bin/python3 tools/monitoring/host_watch.py local
+TimeoutStartSec=90
+Nice=10
+IOSchedulingClass=idle

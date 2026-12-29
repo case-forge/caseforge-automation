@@ -1,0 +1,20 @@
+[Unit]
+Description=Court mail check (court emails of the last seven days that nobody has been shown)
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Nice=10
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+EnvironmentFile=-/etc/caseforge-automation/luks-paths.env
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+TimeoutStartSec=2min
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/court_mail_unsurfaced_check.py'

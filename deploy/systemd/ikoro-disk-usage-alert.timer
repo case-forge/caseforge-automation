@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the CaseForge tiered disk-usage alert every fifteen minutes
+
+[Timer]
+OnCalendar=*:0/15:31
+AccuracySec=1s
+Persistent=true
+Unit=ikoro-disk-usage-alert.service
+
+[Install]
+WantedBy=timers.target

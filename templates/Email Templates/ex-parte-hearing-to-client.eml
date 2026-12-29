@@ -1,0 +1,36 @@
+To: {{CLIENT_EMAIL}}
+Subject: Your first hearing, {{HEARING_DATE}} | {{CASE_REF}} | {{CASE_NAME}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear {{CLIENT_FIRST_NAME}},
+
+The court will hear your application on {{HEARING_DATE_LONG}} at {{HEARING_TIME}}.
+
+{{HEARING_DATE_BLOCK}}
+
+{{COURT_NAME}}, {{COURT_ADDRESS}}
+
+The other person has not been told about this hearing. Please do not mention it to them.
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_FIRST_NAME}},</p>
+<p>The court will hear your application on {{HEARING_DATE_LONG}} at {{HEARING_TIME}}.</p>
+{{HEARING_DATE_BLOCK}}
+<p>{{COURT_NAME}}, {{COURT_ADDRESS}}</p>
+<p>The other person has not been told about this hearing. Please do not mention it to them.</p>
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

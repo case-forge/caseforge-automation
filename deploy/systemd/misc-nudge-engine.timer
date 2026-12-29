@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the CaseForge nudge engine on weekday mornings
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 07:30:45 Europe/London
+AccuracySec=1s
+Persistent=true
+Unit=misc-nudge-engine.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,54 @@
+To: {{CLIENT_EMAIL}}
+Subject: Your court order | {{COURT_NUMBER}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear {{CLIENT_NAME}},
+
+{{ORDER_OPENING}}
+
+Case: {{APPLICANT_FULL_NAME}} and {{RESPONDENT_FULL_NAME}}
+
+Order: {{ORDER_NAME}}
+
+{{ORDER_EXPIRY}}
+
+{{RESPONDENT_SERVED}}
+
+Next hearing: {{NEXT_DATE}} at {{NEXT_TIME}}, {{NEXT_COURT}}, {{NEXT_ADDRESS}}
+
+{{HEARING_ATTENDANCE_TEXT}}
+
+{{ARRIVAL_LINE}}
+
+{{CVP_LINK_PROMISE}}
+
+If you are in danger, call 999.
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_NAME}},</p>
+{{ORDER_OPENING}}
+<p>Case: {{APPLICANT_FULL_NAME}} and {{RESPONDENT_FULL_NAME}}</p>
+<p>Order: {{ORDER_NAME}}</p>
+{{ORDER_EXPIRY}}
+{{RESPONDENT_SERVED}}
+<p>Next hearing: {{NEXT_DATE}} at {{NEXT_TIME}}, {{NEXT_COURT}}, {{NEXT_ADDRESS}}</p>
+{{HEARING_ATTENDANCE_HTML}}
+{{ARRIVAL_LINE}}
+{{CVP_LINK_PROMISE}}
+<p>If you are in danger, call 999.</p>
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

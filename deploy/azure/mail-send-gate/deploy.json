@@ -1,0 +1,6 @@
+{
+  "resource_group": "example-group",
+  "app": "caseforge-send-gate",
+  "files": ["function_app.py", "gate.py", "policy.json", "host.json", "requirements.txt"],
+  "probe": {"path": "/api/arm", "method": "POST", "expect": 401}
+}

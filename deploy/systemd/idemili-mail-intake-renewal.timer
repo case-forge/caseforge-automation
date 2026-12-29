@@ -1,0 +1,13 @@
+[Unit]
+Description=Run CaseForge mail intake Graph subscription renewal daily
+
+[Timer]
+OnBootSec=10min
+OnCalendar=*-*-* 00:00:43
+AccuracySec=1s
+RandomizedDelaySec=10m
+Persistent=true
+Unit=idemili-mail-intake-renewal.service
+
+[Install]
+WantedBy=timers.target

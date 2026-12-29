@@ -1,0 +1,36 @@
+[Unit]
+Description=CaseForge Chat Core hub API (client search, retrieval, monitor endpoints, /intern/ask) -- REGISTRY-MANAGED
+StartLimitIntervalSec=0
+StartLimitBurst=10
+After=network.target
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Type=simple
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=hub-api
+Environment=CASEFORGE_CHAT_API_PORT=8771
+Environment=CASEFORGE_CHAT_API_HOST=127.0.0.1
+Environment=CASEFORGE_CF_ACCESS_TEAM_DOMAIN=example.cloudflareaccess.com
+Environment=CASEFORGE_CF_ACCESS_CLIENT_VIEWER_AUD=0000000000000000000000000000000000000000000000000000000000000000
+Environment=DOCUMENSO_API_ENABLED=1
+Environment=CASEFORGE_CHAT_ADMIN_USERS=alex@example.org
+Environment=CASEFORGE_DEV_USERS=alex@example.org
+Environment=CASEFORGE_TAILNET_DEV_LOGINS=
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/vergil/api.py'
+Restart=on-failure
+RestartSec=5
+RestartSteps=6
+RestartMaxDelaySec=300
+StandardOutput=append:/root/caseforge-automation/telemetry/caseforge-hub-api.log
+StandardError=append:/root/caseforge-automation/telemetry/caseforge-hub-api.log
+
+[Install]
+WantedBy=multi-user.target

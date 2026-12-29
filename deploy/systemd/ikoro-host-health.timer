@@ -1,0 +1,11 @@
+[Unit]
+Description=Report production load and stall pressure every five minutes
+
+[Timer]
+OnCalendar=*:0/5:37
+AccuracySec=1s
+Persistent=false
+Unit=ikoro-host-health.service
+
+[Install]
+WantedBy=timers.target

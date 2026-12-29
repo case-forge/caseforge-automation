@@ -1,0 +1,22 @@
+[Unit]
+Description=Pull what clients submitted on the amendment board into Case flow, end links that ran out, and set or clear No Response
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/encrypted-data
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Nice=10
+Environment=HOME=/root
+Environment=AMEND_BOARD_STORE=/mnt/encrypted-data/amend-board/amend-board.sqlite3
+Environment=DOCUMENSO_API_ENABLED=1
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=oneshot
+TimeoutStartSec=10min
+WorkingDirectory=/root/caseforge-automation
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/amend_board/pull.py'

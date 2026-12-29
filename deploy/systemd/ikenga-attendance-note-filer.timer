@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge attendance-note filer every 15 minutes
+
+[Timer]
+OnCalendar=*:04/15:11
+AccuracySec=1s
+RandomizedDelaySec=1m
+Persistent=true
+Unit=ikenga-attendance-note-filer.service
+
+[Install]
+WantedBy=timers.target

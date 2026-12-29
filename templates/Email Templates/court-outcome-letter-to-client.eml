@@ -1,0 +1,27 @@
+To: {{CLIENT_EMAIL}}
+Subject: What happened at court | {{CASE_REFERENCE}}
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_000_TEMPLATE_BOUNDARY_"
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear {{CLIENT_NAME}},
+
+A letter about the hearing on {{HEARING_DATE}} is attached. It explains the result and what comes next.
+
+Kind regards,
+
+--_000_TEMPLATE_BOUNDARY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_NAME}},</p>
+<p>A letter about the hearing on {{HEARING_DATE}} is attached. It explains the result and what comes next.</p>
+<p>Kind regards,</p>
+</body></html>
+
+--_000_TEMPLATE_BOUNDARY_--

@@ -1,0 +1,11 @@
+[Unit]
+Description=Push this box's stats to the hub for the CRM System health page (dev box)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/caseforge-automation
+Environment=CASEFORGE_BOX_STATS_URL=https://caseforge-production.example-tailnet.ts.net:8770
+ExecStart=/usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/box_stats.py push --box dev
+TimeoutStartSec=60
+Nice=10
+IOSchedulingClass=idle

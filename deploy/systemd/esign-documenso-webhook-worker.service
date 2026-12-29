@@ -1,0 +1,29 @@
+[Unit]
+StartLimitIntervalSec=0
+StartLimitBurst=10
+Description=CaseForge Documenso webhook worker (signed-PDF fetch and filing)
+After=network-online.target idemili-mail-intake-webhook.service
+Wants=network-online.target
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
+Type=simple
+WorkingDirectory=/root/caseforge-automation
+Environment=CASEFORGE_RUNTIME_LABEL=documenso-webhook-worker
+Environment=AMEND_BOARD_STORE=/mnt/encrypted-data/amend-board/amend-board.sqlite3
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/run_agent.py run-loop --type documenso-document-completed --poll-seconds ${CASEFORGE_DOCUMENSO_WEBHOOK_WORKER_POLL_SECONDS:-10}'
+Restart=always
+MemoryHigh=1500M
+MemoryMax=2500M
+RestartSec=5
+RestartSteps=6
+RestartMaxDelaySec=300
+
+[Install]
+WantedBy=multi-user.target

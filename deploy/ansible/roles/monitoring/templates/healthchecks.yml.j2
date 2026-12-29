@@ -1,0 +1,35 @@
+
+name: monitoring
+
+services:
+  healthchecks:
+    image: {{ monitoring_healthchecks_image }}
+    container_name: caseforge-healthchecks
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:{{ monitoring_healthchecks_port }}:8000"
+{% if monitoring_tailnet_ip %}
+      - "{{ monitoring_tailnet_ip }}:{{ monitoring_healthchecks_port }}:8000"
+{% endif %}
+    volumes:
+      - caseforge-healthchecks:/data
+    environment:
+      DB: sqlite
+      DB_NAME: /data/hc.sqlite
+      SITE_ROOT: "http://{{ inventory_hostname }}:{{ monitoring_healthchecks_port }}"
+      ALLOWED_HOSTS: "*"
+      DEBUG: "False"
+      SECRET_KEY: ${SECRET_KEY}
+      REGISTRATION_OPEN: "{{ 'True' if monitoring_healthchecks_registration_open | bool else 'False' }}"
+      TELEGRAM_BOT_NAME: ${TELEGRAM_BOT_NAME:-}
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-no-reply@example.net}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-False}
+      EMAIL_USE_SSL: ${EMAIL_USE_SSL:-False}
+
+volumes:
+  caseforge-healthchecks:

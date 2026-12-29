@@ -1,0 +1,12 @@
+[Unit]
+Description=Re-check open To check flags every hour and clear the ones now fixed
+
+[Timer]
+OnCalendar=*-*-* *:17:41
+AccuracySec=1s
+RandomizedDelaySec=5m
+Persistent=true
+Unit=ikenga-review-flag-sweep.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the CaseForge casework scans every 15 minutes
+
+[Timer]
+OnCalendar=*:07/15:19
+AccuracySec=1s
+RandomizedDelaySec=2m
+Persistent=true
+Unit=ikenga-casework-scans.service
+
+[Install]
+WantedBy=timers.target

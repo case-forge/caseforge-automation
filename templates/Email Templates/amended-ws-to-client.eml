@@ -1,0 +1,16 @@
+To: {{CLIENT_EMAIL}}
+Subject: Your statement, with changes
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Dear {{CLIENT_SALUTATION}},</p>
+<p>The updated statement is attached.</p>
+{{CHANGES_BOX}}
+{{ANSWERS_PARAGRAPH}}
+{{LOA_LINK_PARAGRAPH}}
+<p>Is everything in it now correct?</p>
+<p>Kind regards,</p>
+</body></html>

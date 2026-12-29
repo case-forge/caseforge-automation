@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the court mail check each morning, before the digest
+
+[Timer]
+OnCalendar=*-*-* 07:41:17 Europe/London
+AccuracySec=1s
+Persistent=true
+Unit=idemili-court-mail-check.service
+
+[Install]
+WantedBy=timers.target

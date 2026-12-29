@@ -1,0 +1,17 @@
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.1
+    container_name: caseforge-tunnel
+    restart: unless-stopped
+    network_mode: host
+    entrypoint: ["cloudflared", "--no-autoupdate"]
+    command: ["tunnel", "--metrics", "127.0.0.1:20242", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?TUNNEL_TOKEN must be set in deploy/cloudflared/.env}
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:20242", "ready"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

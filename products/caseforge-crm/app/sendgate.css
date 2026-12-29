@@ -1,0 +1,26 @@
+
+.sgs { display: grid; gap: var(--sp-3); max-width: 46rem; }
+.sgs-intro, .sgs-note { margin: 0; color: var(--muted); font-size: var(--fs-body); }
+.sgs-list, .sgs-audit { margin: 0; padding: var(--sp-2) var(--sp-4); list-style: none; border: none; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow-sm); }
+.sgs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-3); padding: 2px 0; }
+.sgs-label { display: inline-flex; align-items: center; gap: var(--sp-2); cursor: pointer; font-size: var(--fs-body); }
+.sgs-label:has(input:disabled) { cursor: default; }
+.sgs-label input:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
+.sgs-help { display: inline-flex; align-items: center; justify-content: center; width: 1.1rem; height: 1.1rem; border-radius: var(--radius-pill); background: var(--accent-bg); color: var(--muted); font-size: var(--fs-label); }
+
+.sgs-tip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sgs-state { grid-column: 1; grid-row: 2; font-size: var(--fs-label); color: var(--muted); }
+.sgs-state[data-state="no_rule"] { color: var(--error-fg); }
+.sgs-title { margin: 0 0 var(--sp-1); font-size: var(--fs-heading); }
+.sgs-audit li { padding: 0.15rem 0; font-size: var(--fs-label); overflow-wrap: anywhere; }
+.sgs-error { margin: 0; color: var(--error-fg); font-size: var(--fs-label); }
+
+.settings-group:has(> .sgs-split) { max-width: 76rem; }
+.sgs-split { display: grid; grid-template-columns: minmax(19rem, 2fr) minmax(0, 3fr); gap: var(--sp-4); align-items: start; }
+.sgs-preview-button { grid-column: 2; grid-row: 1; }
+.sgs-pane { position: sticky; top: var(--sp-4); display: grid; gap: var(--sp-2); }
+.sgs-pane iframe { width: 100%; height: min(75vh, 48rem); border: 0; border-radius: var(--radius-sm); background: #fff; box-shadow: var(--shadow-sm); }
+@media (max-width: 1000px) {
+  .sgs-split { grid-template-columns: minmax(0, 1fr); }
+  .sgs-pane { position: static; order: -1; }
+}

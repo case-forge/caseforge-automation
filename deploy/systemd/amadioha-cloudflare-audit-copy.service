@@ -1,0 +1,18 @@
+[Unit]
+Description=Amadioha: copy the Cloudflare audit log (who changed Access, DNS, Workers) into monthly files
+After=network-online.target
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Nice=10
+Environment=HOME=/root
+Type=oneshot
+WorkingDirectory=/root/caseforge-automation
+StateDirectory=caseforge-audit
+ExecStart=/usr/bin/python3 tools/monitoring/cloudflare_audit_copy.py --out-dir /var/lib/caseforge-audit --hours 72
+TimeoutStartSec=10min

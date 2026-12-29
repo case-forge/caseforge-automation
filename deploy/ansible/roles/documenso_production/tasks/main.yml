@@ -1,0 +1,72 @@
+---
+
+- name: "[caseforge] Documenso (production) deliberately disabled for this box"
+  ansible.builtin.debug:
+    msg: "[caseforge] documenso_production_enabled=false -- skipping."
+  when: not (documenso_production_enabled | bool)
+
+- name: Provision Documenso (production)
+  when: documenso_production_enabled | bool
+  block:
+    - name: Check for an active az session
+      ansible.builtin.command: az account show
+      register: documenso_production_az_check
+      changed_when: false
+      check_mode: false
+      failed_when: false
+
+    - name: "[caseforge][WARN] no active az session -- Documenso setup skipped"
+      ansible.builtin.debug:
+        msg: >-
+          [caseforge][WARN] documenso-production/setup.sh needs an authenticated
+          `az` CLI session (not just the AZURE_CLIENT_ID/SECRET/TENANT_ID env
+          vars secrets_bootstrap sets -- az doesn't read those). Run
+          `az login` (or `az login --service-principal ...`) on this box, then
+          re-run this role.
+      when: documenso_production_az_check.rc != 0
+
+    - name: Check the LUKS-encrypted data mount is present
+      ansible.builtin.command: "mountpoint -q {{ documenso_production_luks_mount }}"
+      register: documenso_production_luks_check
+      changed_when: false
+      check_mode: false
+      failed_when: false
+      when: documenso_production_az_check.rc == 0
+
+    - name: "[caseforge][WARN] encrypted data mount missing -- Documenso setup skipped"
+      ansible.builtin.debug:
+        msg: >-
+          [caseforge][WARN] {{ documenso_production_luks_mount }} is not a mountpoint --
+          run roles/luks_data_volume first, then re-run this role.
+      when:
+        - documenso_production_az_check.rc == 0
+        - documenso_production_luks_check.rc is defined
+        - documenso_production_luks_check.rc != 0
+
+    - name: Ensure the Documenso Postgres data directory has the right ownership
+      ansible.builtin.file:
+        path: "{{ documenso_production_luks_mount }}/documenso-pgdata"
+        state: directory
+        mode: "0700"
+        owner: "70"
+        group: "70"
+      when:
+        - documenso_production_az_check.rc == 0
+        - documenso_production_luks_check.rc is defined
+        - documenso_production_luks_check.rc == 0
+
+    - name: Run deploy/documenso-production/setup.sh
+      ansible.builtin.command: "bash {{ repo_checkout_dir }}/deploy/documenso-production/setup.sh"
+      environment:
+        LUKS_MOUNT: "{{ documenso_production_luks_mount }}"
+      register: documenso_production_setup
+      changed_when: "'Started' in documenso_production_setup.stdout or 'Created' in documenso_production_setup.stdout"
+      when:
+        - documenso_production_az_check.rc == 0
+        - documenso_production_luks_check.rc is defined
+        - documenso_production_luks_check.rc == 0
+
+    - name: "[caseforge] Documenso (production) provisioned"
+      ansible.builtin.debug:
+        msg: "{{ documenso_production_setup.stdout_lines[-6:] }}"
+      when: documenso_production_setup is not skipped
