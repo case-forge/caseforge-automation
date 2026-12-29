@@ -150,6 +150,8 @@ from vergil.schemas import (
     RobotNotice,
     RobotNoticesResponse,
     OpsHealthAlert,
+    OpsHealthDealtWithRequest,
+    OpsHealthDealtWithResponse,
     StorageStatusResponse,
     SystemStatusResponse,
     SystemSpend,
@@ -2874,7 +2876,10 @@ def create_app() -> FastAPI:
             item_id = auto_send_dismissals.clean_id(payload.id)
         except ValueError as exc:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
-        if auto_send_dismissals.state_of(item_id, auto_send_dismissals.load_items()) == auto_send_dismissals.LEAVING_SOON:
+        state = auto_send_dismissals.state_of(item_id, auto_send_dismissals.load_items())
+        if not state:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "No Auto Send item has that id")
+        if state != auto_send_dismissals.CANCELLED:
             raise HTTPException(status.HTTP_409_CONFLICT, "Only a cancelled item can be dismissed")
         try:
             return auto_send_dismissals.dismiss(item_id, signin_names.display_name(remote_user) or remote_user)
@@ -3901,6 +3906,30 @@ def create_app() -> FastAPI:
             **{k: v for k, v in view.items() if k != "alerts"},
             alerts=[OpsHealthAlert(**a) for a in alerts],
         )
+
+    @app.post(
+        "/client-viewer/ops-health/dealt-with",
+        response_model=OpsHealthDealtWithResponse,
+        dependencies=[Depends(require_token)],
+        summary="A person marks one unsigned-statement alert dealt with (the signed copy went by post or the portal); administrators only",
+    )
+    def ops_health_dealt_with(payload: OpsHealthDealtWithRequest, request: Request) -> dict[str, Any]:
+        from monitoring import court_ws_dealt_with
+        from vergil import ops_health
+
+        actor = dev_identity(request) or require_verified_admin(request)
+        try:
+            done = court_ws_dealt_with.record(payload.id)
+            if done:
+                return done
+            if not ops_health.open_finding(payload.id):
+                raise HTTPException(status.HTTP_404_NOT_FOUND, "No open court statement alert has that id")
+            return court_ws_dealt_with.mark(payload.id, signin_names.display_name(actor))
+        except HTTPException:
+            raise
+        except Exception as exc:
+            log.error("dealt-with write failed: %s", type(exc).__name__)
+            raise HTTPException(status.HTTP_502_BAD_GATEWAY, "It could not be saved") from exc
 
     @app.get(
         "/client-viewer/system-status",

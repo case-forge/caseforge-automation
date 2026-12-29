@@ -9,6 +9,8 @@ import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
 export const dynamic = "force-dynamic";
 
+const OPERATION_KEY = /^[a-z][a-z0-9_]{0,63}$/;
+
 export async function PUT(request: NextRequest, context: { params: Promise<{ key: string }> }): Promise<Response> {
   const notDev = await refuseUnlessDev(request);
   if (notDev) return notDev;
@@ -17,6 +19,7 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ key
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
   const { key } = await context.params;
+  if (!OPERATION_KEY.test(key)) return Response.json({ error: "unknown operation" }, { status: 404 });
   const body = await readJsonObject(request);
   if (!body || typeof body.held !== "boolean") {
     return Response.json({ error: 'send {"held": true or false}' }, { status: 400 });

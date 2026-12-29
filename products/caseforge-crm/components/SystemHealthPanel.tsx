@@ -74,7 +74,7 @@ export function SystemHealthPanel() {
           What is shown below may be out of date.
         </p>
       )}
-      <NeedsYou status={status} alerts={tiers ? tiers.needsYou : []} />
+      <NeedsYou status={status} alerts={tiers ? tiers.needsYou : []} onDealtWith={minute.refresh} />
       {status && <StatusBoxes status={status} />}
       <EgressSection egress={status?.egress} />
       {status && (

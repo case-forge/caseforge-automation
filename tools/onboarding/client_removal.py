@@ -7,7 +7,6 @@ import contextlib
 import datetime as dt
 import json
 import logging
-import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -22,7 +21,6 @@ import ops_db
 HOLDING = "000 Removed"
 UNDO_DAYS = 30
 NMO_CAO_BOOK = "Clients - NMO-CAO"
-_MOVE_GATE = "CASEFORGE_GRAPH_FILE_MOVE_APPROVED"
 HIDDEN_STATES = "('removed', 'purged', 'merged')"
 
 log = logging.getLogger(__name__)
@@ -92,16 +90,11 @@ def visible_rows(rows: list[Any], *, matter_id_of=None, db_path: str | Path | No
 
 @contextlib.contextmanager
 def _move_approved() -> Iterator[None]:
-    "The Graph move gate, on for one call and restored after (same as Case flow's ``unpack`` step's move)."
-    before = os.environ.get(_MOVE_GATE)
-    os.environ[_MOVE_GATE] = "1"
-    try:
+    "The Graph move gate, on for one call and for this thread only (``graph_files.move_approved``, as Case flow's"
+    import graph_files
+
+    with graph_files.move_approved():
         yield
-    finally:
-        if before is None:
-            os.environ.pop(_MOVE_GATE, None)
-        else:
-            os.environ[_MOVE_GATE] = before
 
 
 def holding_target(folder_path: str) -> tuple[str, str, str]:

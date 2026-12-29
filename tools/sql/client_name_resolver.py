@@ -181,9 +181,15 @@ def normalise_dob(value: str) -> str:
         return ""
     for fmt in ("%d/%m/%Y", "%d/%m/%y", "%d-%m-%Y", "%d-%m-%y", "%d.%m.%Y", "%d.%m.%y", "%Y-%m-%d"):
         try:
-            return datetime.strptime(text, fmt).strftime("%Y-%m-%d")
+            parsed = datetime.strptime(text, fmt)
         except ValueError:
             continue
+        if fmt.endswith("%y") and parsed.date() > datetime.now().date():
+            try:
+                parsed = parsed.replace(year=parsed.year - 100)
+            except ValueError:
+                return ""
+        return parsed.strftime("%Y-%m-%d")
     match = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
     if match:
         try:
@@ -763,7 +769,11 @@ def classify_confidence(query: str, query_kind: str, ranked: Sequence[RankedCand
             return "low", False, "single-token name query is ambiguous"
 
     if any(source.startswith("identity:") for source in top.match_sources):
-        return "high", True, top.confidence_hint
+        runner_up = ranked[1] if len(ranked) > 1 else None
+        tied = runner_up is not None and margin <= 0 and any(source.startswith("identity:") for source in runner_up.match_sources)
+        if not tied:
+            return "high", True, top.confidence_hint
+        return "mid", False, "two clients share the identifying detail"
     if "manual_alias_exact" in top.match_sources or "canonical_exact" in top.match_sources or "normalised_exact" in top.match_sources:
         return "high", True, top.confidence_hint
     if "generated_alias_exact" in top.match_sources and margin >= 15:

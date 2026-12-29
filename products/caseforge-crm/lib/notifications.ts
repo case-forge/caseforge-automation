@@ -51,6 +51,7 @@ export interface OpsAlert {
   next_action: string;
   kind: string;
   age_minutes: number | null;
+  dealt_with_id?: string;
 }
 
 export interface RobotBoardData {

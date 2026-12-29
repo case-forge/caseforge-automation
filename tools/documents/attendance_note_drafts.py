@@ -307,6 +307,7 @@ def mark_committed(
     filed_folder: str = "",
     bundle_pages: int | None = None,
     billing_note: str = "",
+    filed_name: str = "",
     db_path: str | Path | None = None,
 ) -> dict[str, Any]:
     existing = get(draft_id, db_path=db_path)
@@ -318,11 +319,11 @@ def mark_committed(
     with ops_db.connect(db_path) as conn:
         conn.execute(
             "UPDATE an_drafts SET status = 'committed', committed_utc = ?, an_output_path = ?, "
-            "billing_item_id = ?, filed_unsorted = ?, filed_folder = ?, bundle_pages = ?, billing_note = ? "
+            "billing_item_id = ?, filed_unsorted = ?, filed_folder = ?, bundle_pages = ?, billing_note = ?, filed_name = ? "
             "WHERE draft_id = ?",
             (
                 now, an_output_path, billing_item_id, 1 if filed_unsorted else 0, filed_folder,
-                bundle_pages, billing_note or None, draft_id,
+                bundle_pages, billing_note or None, str(filed_name or "") or None, draft_id,
             ),
         )
         conn.commit()
@@ -490,14 +491,15 @@ def folder_choice_for_file(matter_id: str, file_name: str, *, db_path: str | Pat
     try:
         with ops_db.connect(db_path) as conn:
             rows = conn.execute(
-                "SELECT d.draft_id, d.an_output_path FROM an_drafts d JOIN an_letter_meta m ON m.draft_id = d.draft_id "
+                "SELECT d.draft_id, d.an_output_path, d.filed_name FROM an_drafts d JOIN an_letter_meta m ON m.draft_id = d.draft_id "
                 "WHERE d.matter_id = ? AND d.status = 'committed' AND m.attendance_folder IS NOT NULL AND m.attendance_folder != ''",
                 (str(matter_id),),
             ).fetchall()
     except Exception:
         return ""
-    for draft_id, output in rows:
-        if unquote(str(output or "")).casefold().rsplit("/", 1)[-1] == name:
+    for draft_id, output, filed_name in rows:
+        saved = str(filed_name or "").strip().casefold() or unquote(str(output or "")).casefold().rsplit("/", 1)[-1]
+        if saved == name:
             return letter_notes.get_folder(str(draft_id), db_path=db_path)
     return ""
 
@@ -834,6 +836,7 @@ def commit_draft(
         billing_item_id=billing_item_id,
         filed_unsorted=fallback,
         filed_folder=folder_label(created[0].get("parentReference")),
+        filed_name=str(created[0].get("filename") or ""),
         db_path=db_path,
     )
     robot_notices.resolve(f"an:{draft_id}", db_path=db_path)

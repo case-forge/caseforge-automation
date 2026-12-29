@@ -25,7 +25,7 @@ const WARN_BEFORE_MS = 5 * 60_000;
 type BannerState = "none" | "new-version" | "session-expiring-soon" | "session-stale";
 
 function formatClock(ms: number): string {
-  return new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  return new Date(ms).toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 }
 
 export function sessionExpiringMessage(expiresAt: number | null): string {

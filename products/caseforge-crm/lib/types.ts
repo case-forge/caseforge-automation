@@ -856,7 +856,18 @@ export function matchedViaOf(match: ClientMatch): string | null {
 }
 
 export function matchKey(match: ClientMatch, index: number): string {
-  return match.matter_id != null ? String(match.matter_id) : `row-${index}`;
+  if (match.matter_id != null) return String(match.matter_id);
+  const details = [match.client_name, match.dob_iso, match.phone_primary, match.email_primary, match.address_summary, match.case_reference, match.matter_name];
+  return details.some((d) => (d ?? "").trim()) ? `client-${JSON.stringify(details.map((d) => (d ?? "").trim().toLowerCase()))}` : `row-${index}`;
+}
+
+export function applySavedField(match: ClientMatch, matterId: string, fieldName: string, newValue: string): ClientMatch {
+  return matterId && String(match.matter_id ?? "") === matterId ? applyFieldUpdate(match, fieldName, newValue) : match;
+}
+
+export function refreshedMatch(stored: ClientMatch, fresh: ClientMatch): ClientMatch {
+  if (String(stored.matter_id ?? "") !== String(fresh.matter_id ?? "")) return stored;
+  return { ...stored, ...fresh, matched_party_summary: stored.matched_party_summary, extra: { ...stored.extra, ...fresh.extra } };
 }
 
 export interface MatterTaskItem {

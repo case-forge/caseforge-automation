@@ -48,6 +48,10 @@ class Link:
     created_at: str
     events: dict[str, str] = field(default_factory=dict)
     last_edit: str = ""
+    page_hash: str = ""
+
+    def emailed_hashes(self) -> tuple[str, ...]:
+        return tuple(h for h in (self.page_hash, self.token_hash) if h)
 
 
 def _when(text: str) -> dt.datetime | None:
@@ -125,7 +129,8 @@ def render(first_name: str, wording_: dict[str, Any]) -> str:
     )
 
 
-def page_link(mail: Any, client_email: str, token_hash: str) -> str:
+def page_link(mail: Any, client_email: str, token_hash: str | tuple[str, ...]) -> str:
+    wanted = {token_hash} if isinstance(token_hash, str) else set(token_hash)
     rows = mail.graph(
         "GET", mail.mailbox_path("/mailFolders/sentitems/messages"),
         params={"$top": "100", "$orderby": "sentDateTime desc", "$select": "toRecipients,body"},
@@ -135,7 +140,7 @@ def page_link(mail: Any, client_email: str, token_hash: str) -> str:
         if client_email.lower() not in to:
             continue
         for token in re.findall(re.escape(store_base()) + r"([A-Za-z0-9_\-]{16,})", str((row.get("body") or {}).get("content") or "")):
-            if store.hash_token(token) == token_hash:
+            if store.hash_token(token) in wanted:
                 return store_base() + token
     return ""
 
@@ -196,7 +201,7 @@ def make(link: Link, slot: str, signing: Any, *, mail: Any = None, db_path: Any 
         ws_link = build._ws_sign_url(ctx)[0] if slot == "sign" else ""
     except Exception:
         ws_link = ""
-    page = page_link(mail, address, link.token_hash) if slot == "amend" else ""
+    page = page_link(mail, address, link.emailed_hashes()) if slot == "amend" else ""
     needed = {"loa": loa_link, "sign": ws_link, "amend": page}[slot]
     if not needed:
         raise Refused(f"no link to put in the {slot} nudge")
@@ -244,7 +249,8 @@ def candidates(conn: Any, now: dt.datetime) -> list[Link]:
         events = {name: first for name, first in conn.execute("SELECT name, MIN(at) FROM events WHERE token_hash = ? GROUP BY name", (token_hash,))}
         marks = ",".join("?" for _ in EDIT_EVENTS)
         (last_edit,) = conn.execute(f"SELECT MAX(at) FROM events WHERE token_hash = ? AND name IN ({marks})", (token_hash, *EDIT_EVENTS)).fetchone()
-        out.append(Link(token_hash, str(matter_id), state, created_at, events, str(last_edit or "")))
+        page = conn.execute("SELECT page_hash FROM pages WHERE current_link_hash = ? LIMIT 1", (token_hash,)).fetchone()
+        out.append(Link(token_hash, str(matter_id), state, created_at, events, str(last_edit or ""), str(page[0]) if page else ""))
     return out
 
 

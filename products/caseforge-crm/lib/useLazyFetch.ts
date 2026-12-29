@@ -63,6 +63,11 @@ export function forgetAnswers(): void {
   answers.clear();
 }
 
+export function withLocalChange<T>(stored: LazyStored<T>, url: string | null, shownUrl: string | null, change: (current: T | null) => T | null, kept: T | null = null): LazyStored<T> {
+  if (url !== shownUrl) return stored;
+  return { url, data: change(stored.url === url ? stored.data : kept), failed: false };
+}
+
 export interface LazyFetchOptions {
 
   refreshKey?: unknown;
@@ -94,7 +99,9 @@ export function useLazyFetch<T>(url: string | null, options: LazyFetchOptions = 
 
   const refreshWhen = useRef(options.refreshWhen);
   const fetcher = useRef(options.fetcher);
+  const shownUrl = useRef(url);
   useEffect(() => {
+    shownUrl.current = url;
     refreshWhen.current = options.refreshWhen;
     fetcher.current = options.fetcher;
   });
@@ -126,13 +133,20 @@ export function useLazyFetch<T>(url: string | null, options: LazyFetchOptions = 
   }, [url, refreshEvent]);
 
   const setData = useCallback(
-    (next: T | null | ((current: T | null) => T | null)) =>
+    (next: T | null | ((current: T | null) => T | null)) => {
+      const change = (current: T | null) => (typeof next === "function" ? (next as (current: T | null) => T | null)(current) : next);
+      const kept = url && cacheMs ? (cachedAnswer<T>(url, cacheMs) ?? null) : null;
+      if (shownUrl.current !== url) {
+
+        if (url && kept !== null) rememberAnswer(url, change(kept));
+        return;
+      }
       setStored((prev) => {
-        const current = prev.url === url ? prev.data : url && cacheMs ? (cachedAnswer<T>(url, cacheMs) ?? null) : null;
-        const data = typeof next === "function" ? (next as (current: T | null) => T | null)(current) : next;
-        if (url && cacheMs) rememberAnswer(url, data);
-        return { url, data, failed: false };
-      }),
+        const after = withLocalChange(prev, url, shownUrl.current, change, kept);
+        if (url && cacheMs && after !== prev) rememberAnswer(url, after.data);
+        return after;
+      });
+    },
     [url, cacheMs],
   );
 

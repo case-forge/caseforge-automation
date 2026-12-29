@@ -185,6 +185,11 @@ def _matter_folder_name_match(canonical_name: str, folder_name: str) -> bool:
 def plan_live_matter_folder_reconcile(matter_rows: list[dict], index_items: list[dict]) -> list[dict]:
     folders = _top_level_live_folders(index_items) + _archived_matter_folders(index_items)
     folders_by_path = {ops_db.normalise_graph_path(str(item.get("path") or "")).lower(): item for item in folders}
+    recorded_by: dict[str, set[str]] = {}
+    for other in matter_rows:
+        other_path = ops_db.normalise_graph_path(str(other.get("live_matter_folder") or "")).lower()
+        if other_path:
+            recorded_by.setdefault(other_path, set()).add(str(other.get("matter_id") or "").strip())
     plans: list[dict] = []
     for row in matter_rows:
         matter_id = str(row.get("matter_id") or "").strip()
@@ -199,6 +204,10 @@ def plan_live_matter_folder_reconcile(matter_rows: list[dict], index_items: list
             if current_path
             else [item for item in folders if int(item.get("archive_depth") or 0) <= STANDARD_ARCHIVE_DEPTH]
         )
+        candidates = [
+            item for item in candidates
+            if not (recorded_by.get(ops_db.normalise_graph_path(str(item.get("path") or "")).lower(), set()) - {matter_id})
+        ]
         matches = [item for item in candidates if _matter_folder_name_match(canonical_name, str(item.get("name") or ""))]
         unique_paths = {ops_db.normalise_graph_path(str(item.get("path") or "")).lower() for item in matches}
         if len(matches) != 1 or len(unique_paths) != 1:

@@ -811,6 +811,12 @@ def _ensure_schema_once(conn: sqlite3.Connection) -> None:
             note TEXT NOT NULL DEFAULT ''
         );
 
+        CREATE TABLE IF NOT EXISTS court_ws_dealt_with (
+            finding_id TEXT PRIMARY KEY,
+            dealt_by TEXT NOT NULL,
+            dealt_utc TEXT NOT NULL
+        );
+
         CREATE TABLE IF NOT EXISTS pipeline_chaser_drafts (
             source_ref TEXT PRIMARY KEY,
             made_utc TEXT NOT NULL
@@ -1046,6 +1052,7 @@ def _ensure_schema_once(conn: sqlite3.Connection) -> None:
         ("filed_folder", "TEXT"),
         ("bundle_pages", "INTEGER"),
         ("billing_note", "TEXT"),
+        ("filed_name", "TEXT"),
     ):
         try:
             conn.execute(f"ALTER TABLE an_drafts ADD COLUMN {col} {defn}")
@@ -1166,7 +1173,7 @@ CHANGE_LOG_TABLE = "ops_change_log"
 CHANGE_LOG_ACTOR_TABLE = "ops_change_log_actor"
 _CHANGE_LOG_PREFIX = "ops_change_log_"
 CHANGE_LOG_COVERED = (
-    "an_drafts", "client_edit_history", "field_review_flags",
+    "an_drafts", "client_edit_history", "court_ws_dealt_with", "field_review_flags",
     "matter_audits", "matter_billing_items",
     "matter_case_stage", "matter_case_stage_events", "matter_fact_sheets", "pipeline_auto_send_dismissals", "matter_casework", "matter_category", "matter_conflict_checks", "client_email_confirmations",
     "locked_folders", "pipeline_client_nudges", "pipeline_unsigned_reminders", "pipeline_court_chasers", "matter_flags", "matter_legal_aid", "matter_permissions", "matter_work_log", "pending_new_clients",

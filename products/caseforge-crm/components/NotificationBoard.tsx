@@ -21,6 +21,7 @@ import { ageLabel, tabForNotice, useRobotNotices } from "@/lib/robotNotices";
 import type { OpenClientTarget } from "@/lib/robotNotices";
 
 import { useAttentionDone } from "./AttentionDone";
+import { DealtWithButton } from "./DealtWithButton";
 import { NotificationRow } from "./NotificationRow";
 import { TodoBoard } from "./TodoBoard";
 import { ClearableSearch } from "./ClearableSearch";
@@ -132,13 +133,14 @@ function RobotSide({ onOpenClient, reloadToken, onLoading }: { onOpenClient?: Op
           {data.ops.admin && data.ops.alerts.length > 0 && (
             <ul className="attention-list notification-list">
               {data.ops.alerts.map((alert, i) => (
-                <li key={`${alert.title}:${i}`} className="attention-item" data-kind="ops" data-tone={alert.severity === "red" ? "red" : alert.severity === "amber" ? "amber" : "grey"}>
+                <li key={alert.dealt_with_id || `${alert.title}:${i}`} className="attention-item" data-kind="ops" data-tone={alert.severity === "red" ? "red" : alert.severity === "amber" ? "amber" : "grey"}>
                   <div className="attention-item-head">
                     <span className="attention-item-who">{alert.title}</span>
                     <span className="attention-item-pill">{alert.severity === "red" ? "Red" : alert.severity === "amber" ? "Amber" : "Info"}</span>
                     <span className="attention-item-pill">{alert.category === "housekeeping" ? "Housekeeping" : "Health"}</span>
                   </div>
                   {alert.next_action && <p className="attention-item-summary">{alert.next_action}</p>}
+                  {alert.dealt_with_id && <DealtWithButton id={alert.dealt_with_id} onDone={() => void load()} />}
                 </li>
               ))}
             </ul>

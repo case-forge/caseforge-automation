@@ -8,6 +8,8 @@ export interface OpsHealthAlert {
   next_action: string;
   kind: string;
   age_minutes: number | null;
+
+  dealt_with_id?: string;
 }
 
 export interface OpsHealthResponse {
@@ -34,6 +36,17 @@ export async function loadOpsHealth(fetcher: typeof fetch = fetch): Promise<OpsH
   } catch {
     return { state: "error" };
   }
+}
+
+export async function markDealtWith(id: string, fetcher: typeof fetch = fetch): Promise<void> {
+  const res = await fetcher("/api/ops-health/dealt-with", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id }),
+  });
+  if (res.ok) return;
+  const body = await res.json().catch(() => ({}));
+  throw new Error(typeof body?.error === "string" && body.error ? body.error : "It could not be saved.");
 }
 
 type Overall = { label: string; line: string; tone: "attention" | "look" | "clear" | "unknown" };

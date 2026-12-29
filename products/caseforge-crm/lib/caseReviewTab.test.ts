@@ -248,7 +248,8 @@ describe("saving, and reviewing a file again", () => {
     expect(stubSaveCaseReview(id, "2026-10-12", { r_opening_risk: answer({ value: "maybe" }) }, "Sam")).toEqual({ error: "Conducted?: that is not one of its answers" });
     expect(stubSaveCaseReview(id, "2026-10-12", { s_conflict: answer({ value: "na" }) }, "Sam")).toHaveProperty("error");
     expect(caseReview(id).versions).toEqual([]);
-    expect(tab).toContain("This review has changes that are not saved. Leave it without saving?");
+
+    expect(tab).toContain("if (dirty && !confirmLeaveUnsaved([UNSAVED_ID])) return;");
   });
 });
 

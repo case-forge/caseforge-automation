@@ -210,3 +210,7 @@ a.settings-box-link:hover { text-decoration: underline; }
 .egress-table { width: 100%; border-collapse: collapse; margin-top: var(--sp-2); font-size: var(--fs-label); }
 .egress-table th, .egress-table td { padding: var(--sp-1) var(--sp-3) var(--sp-1) 0; border-top: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .egress-table th { color: var(--muted); font-weight: 600; }
+
+.dealt-with { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.dealt-with-question, .dealt-with-error { flex-basis: 100%; margin: 0; font-size: var(--fs-body); color: var(--fg); overflow-wrap: anywhere; }
+.dealt-with-error { color: var(--error-fg); }

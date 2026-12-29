@@ -29,6 +29,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import firm_profile
+import name_match
 from sql.client_name_resolver import surname_matches_within_one_edit
 from graph_mail_safe_ops import GraphClient, GraphError, _must, set_message_hidden_state
 from billing import ledger as billing_ledger
@@ -288,6 +289,7 @@ class MatterTarget:
     folder_last_seen_utc: str = ""
     respondent_emails: set[str] = field(default_factory=set)
     client_id: str = ""
+    own_names: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -664,6 +666,8 @@ def _matter_target_from_rows(matter_id: str, rows: Sequence[dict[str, Any]]) -> 
             value = normalise_text(str(row.get(field_name) or ""))
             if value and is_matter_identity_alias(value):
                 target.aliases.add(value)
+                if field_name != "party_name":
+                    target.own_names.add(value)
         for field_name in ("email_primary", "party_email"):
             value = normalise_text(str(row.get(field_name) or "")).lower()
             if is_matter_specific_email(value):
@@ -674,6 +678,7 @@ def _matter_target_from_rows(matter_id: str, rows: Sequence[dict[str, Any]]) -> 
             for match in CASE_REF_RE.finditer(str(row.get(field_name) or "")):
                 target.case_refs.add(match.group(0).upper())
     target.aliases.add(target.canonical_name)
+    target.own_names.add(target.canonical_name)
     return target
 
 
@@ -776,6 +781,8 @@ def _copy_matter_with_folder(matter: MatterTarget, folder_path: str) -> MatterTa
         folder_modified_utc=matter.folder_modified_utc,
         folder_last_seen_utc=matter.folder_last_seen_utc or "onedrive-index",
         respondent_emails=set(matter.respondent_emails),
+        client_id=matter.client_id,
+        own_names=set(matter.own_names),
     )
 
 
@@ -1347,14 +1354,11 @@ def resolve_matter_folder(matter: MatterTarget, index_items: Sequence[dict[str, 
         for row in folders:
             if normalise_graph_path(str(row.get("path") or "")) == wanted:
                 return normalise_graph_path(str(row.get("path") or ""))
-    aliases = _meaningful_folder_aliases(matter)
+    own = [n for n in (matter.own_names or {matter.canonical_name}) if not is_unknown_placeholder(n)]
     matches: list[str] = []
     for row in folders:
-        name_key = normalise_key(str(row.get("name") or ""))
-        path_key = normalise_key(str(row.get("path") or ""))
-        if any(alias and (alias in name_key or alias in path_key) for alias in aliases[:8]):
-            path = normalise_graph_path(str(row.get("path") or ""))
-            matches.append(path)
+        if any(name_match.folder_carries_name(str(row.get("name") or ""), name) for name in own):
+            matches.append(normalise_graph_path(str(row.get("path") or "")))
     unique_matches = sorted(set(matches))
     if len(unique_matches) == 1:
         return unique_matches[0]
@@ -2364,6 +2368,36 @@ def identical_file_already_saved(destination: str, size: int, access_token: str)
     return isinstance(remote_size, int) and not isinstance(remote_size, bool) and remote_size == size
 
 
+PDF_FILED = "pdf_filed"
+_PDF_FILED_FIELDS = ("id", "name", "webUrl", "parentReference", "destination", "_destination")
+
+
+def _still_in_folder(filed: str, pdf_destination: str, files_token: str) -> bool:
+    folder = normalise_graph_path(pdf_destination).rpartition("/")[0]
+    if not filed or normalise_graph_path(filed).rpartition("/")[0].lower() != folder.lower():
+        return False
+    return graph_path_exists(filed, files_token)
+
+
+def file_email_pdf(
+    state: dict[str, Any], key: str, message_id: str, local_pdf: Path, pdf_destination: str, matter_id: str, files_token: str, no_write: bool
+) -> dict[str, Any]:
+    print_message_pdf(message_id, local_pdf, matter_id, no_write, skip_permission_check=True)
+    earlier = None if no_write else (state.get(PDF_FILED) or {}).get(key)
+    if isinstance(earlier, dict) and _still_in_folder(str(earlier.get("_destination") or ""), pdf_destination, files_token):
+        return {**earlier, "reused": True}
+    upload_result = upload_local_file(local_pdf, pdf_destination, files_token, no_write)
+    if not no_write:
+        state.setdefault(PDF_FILED, {})[key] = {k: upload_result[k] for k in _PDF_FILED_FIELDS if upload_result.get(k) is not None}
+        write_state(state, STATE_PATH)
+    return upload_result
+
+
+def mark_processed(state: dict[str, Any], key: str, row: dict[str, Any]) -> None:
+    state.setdefault("processed", {})[key] = row
+    (state.get(PDF_FILED) or {}).pop(key, None)
+
+
 def upload_local_file(
     local_path: Path, destination: str, access_token: str, dry_run: bool, *, skip_identical: bool = False
 ) -> dict[str, Any]:
@@ -2695,8 +2729,7 @@ def process_messages(
                 results["skipped"].append({"message_key_hash": key, "reason": "already_saved_onedrive_index", "destination": pdf_destination})
                 continue
             try:
-                print_message_pdf(message_id, local_pdf, matter.matter_id, dry_run, skip_permission_check=True)
-                upload_result = upload_local_file(local_pdf, pdf_destination, files_token, dry_run)
+                upload_result = file_email_pdf(state, key, message_id, local_pdf, pdf_destination, matter.matter_id, files_token, dry_run)
                 attachment_destinations: list[str] = []
                 attachments_already_saved: list[dict[str, str]] = []
                 ours = is_sent_message(message)
@@ -2788,7 +2821,7 @@ def process_messages(
                 if not dry_run:
                     append_jsonl(REGISTER_JSONL, row)
                     append_csv(REGISTER_CSV, row)
-                    processed[key] = row
+                    mark_processed(state, key, row)
                 results["processed"].append(row)
                 if attachments_not_saved:
                     results.setdefault("attachments_not_saved", []).append({"message_key_hash": key, "attachments": attachments_not_saved})
@@ -2796,7 +2829,10 @@ def process_messages(
                     results.setdefault("attachments_already_saved", []).append({"message_key_hash": key, "attachments": attachments_already_saved})
                 handled += 1
             except Exception as exc:
-                results["errors"].append({"message_key_hash": key, "client": matter.canonical_name, "subject": str(message.get("subject") or ""), "error": str(exc)})
+                results["errors"].append({
+                    "message_key_hash": key, "client": matter.canonical_name, "subject": str(message.get("subject") or ""), "error": str(exc),
+                    "transient": _is_transient_job_failure(exc), "error_type": type(exc).__name__,
+                })
         if not dry_run:
             state["updated_utc"] = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
             write_state(state, STATE_PATH)
@@ -2838,7 +2874,7 @@ def process_explicit_target_message(
     mode_label = "explicit-target-invoice_fee_note" if invoice_fee_note_mode else "explicit-target"
 
     state = read_state(STATE_PATH)
-    processed = state.setdefault("processed", {})
+    state.setdefault("processed", {})
     register_rows = load_register_rows(REGISTER_CSV)
     key = hash_value(message_identity(message))
     skip_reason = archive_skip_reason(message, state, register_rows)
@@ -2869,8 +2905,7 @@ def process_explicit_target_message(
         filename = build_email_filename(seq, message, matter, category, include_thread_context=True)
         local_pdf = tmp_dir / filename
         pdf_destination = f"{target_folder}/{filename}"
-        print_message_pdf(message_id, local_pdf, matter_id, no_write, skip_permission_check=True)
-        upload_result = upload_local_file(local_pdf, pdf_destination, files_token, no_write)
+        upload_result = file_email_pdf(state, key, message_id, local_pdf, pdf_destination, matter_id, files_token, no_write)
 
         attachment_destinations: list[str] = []
         attachments_already_saved: list[dict[str, str]] = []
@@ -2993,7 +3028,7 @@ def process_explicit_target_message(
         elif not dry_run:
             append_jsonl(REGISTER_JSONL, row)
             append_csv(REGISTER_CSV, row)
-            processed[key] = row
+            mark_processed(state, key, row)
             state["updated_utc"] = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
             write_state(state, STATE_PATH)
         if not dry_run and str(matter_id).isdigit():
@@ -3334,7 +3369,14 @@ def record_runtime(command: str, files_read: Sequence[str], files_written: Seque
         pass
 
 
+class TransientMessageErrors(RuntimeError):
+
+    transient = True
+
+
 def _is_transient_job_failure(exc: BaseException) -> bool:
+    if getattr(exc, "transient", False) is True:
+        return True
     if isinstance(exc, GraphError) and int(getattr(exc, "status", 0) or 0) in TRANSIENT_JOB_STATUSES:
         return True
     status = int(getattr(exc, "code", 0) or 0)
@@ -3488,12 +3530,26 @@ def run_email_print_archive_job(job: dict[str, Any], *, db_path: str | Path | No
         )
         raise
     job_queue.add_artifact(str(job["job_id"]), "email-print-result", "Email print/archive result", result, db_path=db_path)
+    errors = [e for e in result.get("errors") or [] if isinstance(e, dict)]
+    transient = [e for e in errors if e.get("transient")]
+    if transient:
+        exc = TransientMessageErrors(f"{len(transient)} message(s) not filed for a passing fault: {str(transient[0].get('error') or '')[:300]}")
+        retry_job = _schedule_transient_retry(job, exc, payload=payload, db_path=db_path)
+        if retry_job is not None:
+            return retry_job
+        return job_queue.update_job(
+            str(job["job_id"]), status="failed", state=result, error_text=str(exc), event_type="failed", event_message=str(exc), event_payload=result, db_path=db_path,
+        )
+    held = (result.get("email_filing") or {}).get("held")
+    message = "Email filing on hold: not filed, billed as usual" if held else "Email print/archive completed"
+    if errors and not held:
+        message += f", with {len(errors)} error(s): " + "; ".join(sorted({str(e.get("error") or "")[:80] for e in errors}))[:400]
     return job_queue.update_job(
         str(job["job_id"]),
         status="done",
         state=result,
         event_type="done",
-        event_message="Email filing on hold: not filed, billed as usual" if (result.get("email_filing") or {}).get("held") else "Email print/archive completed",
+        event_message=message,
         event_payload=result,
         db_path=db_path,
     )

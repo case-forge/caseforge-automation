@@ -4,9 +4,11 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import hmac
+import html
 import json
 import os
 import re
+import urllib.parse
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -36,6 +38,25 @@ def _addresses(recipients: Iterable[dict[str, Any]] | None) -> list[str]:
         if address:
             out.append(address)
     return sorted(out)
+
+
+_LINK = re.compile(r"""(?:https?:[/\\]*|(?<=["'=(\s])[/\\]{2}(?=[A-Za-z0-9]))[^\s"'<>()]*""", re.IGNORECASE)
+_SCHEME_AND_SLASHES = re.compile(r"^(?:(https?):)?[/]*", re.IGNORECASE)
+_REFUSED_HOST = "(refused)"
+
+
+def link_hosts_in(body: str) -> list[str]:
+    hosts = []
+    text = re.sub(r"[\t\n\r]", "", html.unescape(body))
+    for raw in _LINK.findall(text):
+        url = _SCHEME_AND_SLASHES.sub(lambda m: (m.group(1) or "https").lower() + "://", raw.replace("\\", "/"), count=1)
+        try:
+            parts = urllib.parse.urlsplit(url)
+            host = (parts.hostname or "").rstrip(".").lower()
+        except ValueError:
+            host = ""
+        hosts.append(_REFUSED_HOST if not host or "@" in parts.netloc else host)
+    return hosts
 
 
 def _body_text(draft: dict[str, Any]) -> str:
@@ -125,7 +146,7 @@ def check_policy(
             break
     hosts, hosts_required = _listed(rule, "link_hosts", env)
     if hosts_required:
-        found = [m.lower() for m in re.findall(r"https?://([A-Za-z0-9.-]+)", body)]
+        found = link_hosts_in(body)
         if not found or any(h not in hosts for h in found):
             reasons.append("body links are missing or point outside the allowed hosts")
     mail_domains, mail_required = _listed(rule, "mailto_domains", env)

@@ -9,7 +9,7 @@ import { IconAlert } from "./icons";
 
 function receivedLabel(value: string): string {
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "date unknown" : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return Number.isNaN(date.getTime()) ? "date unknown" : date.toLocaleDateString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", year: "numeric" });
 }
 
 export function LeadsSection({

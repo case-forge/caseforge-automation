@@ -1004,6 +1004,21 @@ class OpsHealthAlert(BaseModel):
     next_action: str = ""
     kind: str = "state"
     age_minutes: int | None = None
+    dealt_with_id: str = ""
+
+
+class OpsHealthDealtWithRequest(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=40)
+
+
+class OpsHealthDealtWithResponse(BaseModel):
+    ok: bool
+    id: str
+    dealt_by: str
+    dealt_utc: str
 
 
 class OpsHealthResponse(BaseModel):

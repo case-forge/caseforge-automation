@@ -7,6 +7,7 @@ import ops_db
 
 MAX_ID_LENGTH = 300
 LEAVING_SOON = "leaving_soon"
+CANCELLED = "cancelled"
 
 
 def load_items() -> list[dict[str, Any]]:

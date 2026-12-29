@@ -740,6 +740,22 @@ def _save_state(rows: Sequence[Mapping[str, Any]]) -> None:
     atomic_write_json(_state_path(), list(rows))
 
 
+def _update_recorded(changes: Mapping[str, Mapping[str, Any]]) -> None:
+    if not changes:
+        return
+    with file_lock(_state_path()):
+        rows = load_state_strict()
+        changed = False
+        for row in rows:
+            for key in (str(row.get("document_id")), str(row.get("envelope_id") or "")):
+                if key and key in changes:
+                    row.update(changes[key])
+                    changed = True
+                    break
+        if changed:
+            _save_state(rows)
+
+
 def record_open_envelopes(envelopes: Sequence[Envelope]) -> None:
     try:
         with file_lock(_state_path()):
@@ -846,14 +862,7 @@ def completed_envelopes(*, token: str | None = None) -> list[dict[str, Any]]:
 
 def void_envelope(envelope_id: str, *, token: str | None = None) -> None:
     _api("POST", "/api/v2/envelope/delete", token=token or api_token(), json_body={"envelopeId": str(envelope_id)})
-    try:
-        rows = _load_state()
-        for row in rows:
-            if str(envelope_id) in (str(row.get("document_id")), str(row.get("envelope_id") or "")):
-                row["status"] = "VOIDED"
-        _save_state(rows)
-    except Exception:
-        pass
+    _mark_recorded_voided(envelope_id)
 
 
 def void_unsent_matter_envelopes(external_id: str, *, token: str | None = None) -> list[dict[str, str]]:
@@ -877,11 +886,7 @@ def _envelope_is_gone(exc: DocumensoError) -> bool:
 
 def _mark_recorded_voided(envelope_id: str) -> None:
     try:
-        rows = _load_state()
-        for row in rows:
-            if str(envelope_id) in (str(row.get("document_id")), str(row.get("envelope_id") or "")):
-                row["status"] = "VOIDED"
-        _save_state(rows)
+        _update_recorded({str(envelope_id): {"status": "VOIDED"}})
     except Exception:
         pass
 
@@ -984,6 +989,7 @@ def poll_envelopes(document_ids: Sequence[Any] = (), *, token: str | None = None
     for document_id in document_ids:
         wanted.setdefault(str(document_id), {"document_id": document_id, "title": "", "status": ""})
     results: list[dict[str, Any]] = []
+    seen: dict[str, dict[str, Any]] = {}
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for key, row in wanted.items():
         path = f"/api/v2/envelope/{key}" if key.startswith("envelope_") else f"/api/v1/documents/{key}"
@@ -996,13 +1002,11 @@ def poll_envelopes(document_ids: Sequence[Any] = (), *, token: str | None = None
                 "status": status,
             }
         )
-        row["status"] = status
-        row["checked_utc"] = now
-    if rows:
-        try:
-            _save_state(rows)
-        except Exception:
-            pass
+        seen[key] = {"status": status, "checked_utc": now}
+    try:
+        _update_recorded(seen)
+    except Exception:
+        pass
     return results
 
 

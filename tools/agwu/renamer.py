@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import os
 import re
 from contextlib import contextmanager
 from typing import Any, Callable, Iterator
@@ -91,15 +90,10 @@ class Ports:
 
 @contextmanager
 def owner_approved_move() -> Iterator[None]:
-    before = os.environ.get(APPROVAL_VARIABLE)
-    os.environ[APPROVAL_VARIABLE] = "1"
-    try:
+    import graph_files
+
+    with graph_files.move_approved():
         yield
-    finally:
-        if before is None:
-            os.environ.pop(APPROVAL_VARIABLE, None)
-        else:
-            os.environ[APPROVAL_VARIABLE] = before
 
 
 ARCHIVE_FOLDERS = frozenset({"old"})

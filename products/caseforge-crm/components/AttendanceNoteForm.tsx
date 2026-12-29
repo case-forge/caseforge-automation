@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { londonTodayIso } from "@/lib/hearings";
+import { useLondonToday } from "@/lib/useLondonToday";
 import type { HearingFormValues } from "@/lib/hearings";
 import { detectHearing } from "@/lib/hearingDetection";
 import type { DetectedHearing } from "@/lib/hearingDetection";
@@ -89,8 +90,9 @@ export function AttendanceNoteForm({
   const [folder, setFolder] = useState("");
   const [folderOther, setFolderOther] = useState("");
 
-  const today = londonTodayIso();
-  const [noteDate, setNoteDate] = useState(today);
+  const today = useLondonToday();
+  const [pickedDate, setPickedDate] = useState<string | null>(null);
+  const noteDate = pickedDate ?? today;
   const [foundFolders, setFoundFolders] = useState<{ name: string; code: string }[]>([]);
   useEffect(() => {
     let live = true;
@@ -374,8 +376,8 @@ export function AttendanceNoteForm({
             docKind,
             docOther,
             folder: folderToSend,
-            noteDate,
-            today,
+            noteDate: pickedDate ?? londonTodayIso(),
+            today: londonTodayIso(),
           }),
         ),
       });
@@ -394,7 +396,7 @@ export function AttendanceNoteForm({
       setDocOther("");
       setFolder("");
       setFolderOther("");
-      setNoteDate(londonTodayIso());
+      setPickedDate(null);
       syncDraftFlag();
       setRefreshSignal((n) => n + 1);
     } catch (err) {
@@ -442,7 +444,7 @@ export function AttendanceNoteForm({
             max={today}
             required
             disabled={saving}
-            onChange={(e) => setNoteDate(e.target.value)}
+            onChange={(e) => setPickedDate(e.target.value)}
           />
         </label>
         <button

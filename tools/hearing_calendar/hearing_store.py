@@ -1082,9 +1082,12 @@ def _auto_link_choice(row: dict[str, Any], suggestions: list[dict[str, Any]], pa
     wanted = _name_words(row.get("applicant"))
     if pick.get("exact"):
         matched = str(pick.get("matched_on") or "")
-        same_case = _compact(matched) != "" and _compact(matched) == _compact(row.get("case_ref"))
-        full_name = len(wanted) >= 2 and _name_words(matched) == wanted
-        return int(pick["matter_id"]) if same_case or full_name else None
+        if _compact(matched) != "" and _compact(matched) == _compact(row.get("case_ref")):
+            return int(pick["matter_id"])
+        if len(wanted) < 2 or _name_words(matched) != wanted:
+            return None
+        names = [pick.get("client_name"), *(party_names(int(pick["matter_id"])) or [])]
+        return int(pick["matter_id"]) if any(wanted <= _name_words(n) for n in names) else None
     if len(wanted) < 2:
         return None
     have: set[str] = set()

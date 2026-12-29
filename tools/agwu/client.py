@@ -182,6 +182,12 @@ def names_no_client(query: str) -> bool:
     return bool(_DATE_PHRASE_RE.search(text)) or len(text.split()) > _MAX_NAME_WORDS
 
 
+def _row_carries_name(row: dict, query: str) -> bool:
+    import name_match
+
+    return name_match.any_carries_name([row.get("client_name"), row.get("matter_name")], query)
+
+
 def resolve_client(query: str, *, limit: int = 6, caller: str = "") -> ClientResolution:
     clean_query = strip_possessive(query)
     if not clean_query:
@@ -191,14 +197,14 @@ def resolve_client(query: str, *, limit: int = 6, caller: str = "") -> ClientRes
 
     probe_limit = max(int(limit or 0), 2)
     exact_rows = search_clients(clean_query, limit=probe_limit)
+    query_kind = classify_query_kind(clean_query)
 
-    if len(exact_rows) == 1:
+    if len(exact_rows) == 1 and (query_kind != "name" or _row_carries_name(exact_rows[0], clean_query)):
         matches = [
             Candidate(row=exact_rows[0], score=100, margin=100, match_sources=["exact_search"], support_signals=[])
         ]
         return _finish("resolved", matches, clean_query, clean_query, caller)
 
-    query_kind = classify_query_kind(clean_query)
     ranked = _ranked_candidates(clean_query, query_kind)
 
     if exact_rows:

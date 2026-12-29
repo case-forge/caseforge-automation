@@ -24,6 +24,7 @@ if str(_TOOLS_DIR) not in sys.path:
 
 from graph_mail_safe_ops import GRAPH_BASE, GraphClient, _must
 import graph_files
+from london_time import LONDON
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -211,7 +212,9 @@ def format_message_dt(value: str) -> str:
         stamp = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
     except ValueError:
         return raw
-    return stamp.astimezone().strftime("%d/%m/%Y %H:%M")
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc)
+    return stamp.astimezone(LONDON).strftime("%d/%m/%Y %H:%M")
 
 
 def safe_text(value: str) -> str:

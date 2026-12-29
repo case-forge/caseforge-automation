@@ -157,13 +157,37 @@ def _render(pdf: Path, workdir: Path, dpi: int) -> list[Path]:
     return sorted(workdir.glob("p-*.png"))
 
 
-def redact(pdf: Path, terms: list[str], regions: list[tuple[str, Box]], pages_spec: str | None, out: Path | None, dpi: int = 200) -> dict:
-    "Plan always; write ``out`` only when given. Returns counts."
+def unlocated(pages: list[Page], terms: list[str], regions: list[tuple[str, Box]], only: set[int], optional_terms: list[str] = ()) -> tuple[int, list[int]]:
+    "What cannot be confirmed covered: how many required ``terms`` are found on no page searched, and the pages"
+    searched = [n for n in sorted(only) if 1 <= n <= len(pages)]
+    missing = sum(1 for t in terms if _squash(t) and not any(find_term_boxes(pages[n - 1], t) for n in searched))
+    blind: list[int] = []
+    if any(_squash(t) for t in [*terms, *optional_terms]):
+        for n in searched:
+            covered = any(rp == "*" or int(rp) == n for rp, _ in regions)
+            if not pages[n - 1].words and not covered:
+                blind.append(n)
+    return missing, blind
+
+
+def redact(
+    pdf: Path, terms: list[str], regions: list[tuple[str, Box]], pages_spec: str | None, out: Path | None, dpi: int = 200,
+    *, optional_terms: list[str] = (),
+) -> dict:
+    "Plan always; write ``out`` only when given. Returns counts. ``optional_terms`` (C8 details) are redacted where"
     from PIL import Image, ImageDraw
 
     pages = read_pages(pdf)
     only = parse_pages(pages_spec, len(pages))
-    boxes, must_vanish = plan(pages, terms, regions, only)
+    missing, blind = unlocated(pages, list(terms), regions, only, list(optional_terms))
+    if missing or blind:
+        why = []
+        if missing:
+            why.append(f"{missing} term(s) found on no page searched")
+        if blind:
+            why.append(f"page(s) {', '.join(map(str, blind))} have no text layer (a scan?) and no --region")
+        raise RedactionError("cannot confirm the redaction: " + "; ".join(why) + ". Give --region boxes for what the text layer cannot locate.")
+    boxes, must_vanish = plan(pages, [*terms, *optional_terms], regions, only)
     counts = {"pages": len(pages), "pages_with_boxes": len(boxes), "boxes": sum(len(v) for v in boxes.values()), "written": False}
     if out is None:
         log.info("dry run: %s", counts)
@@ -209,14 +233,15 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     terms = list(a.term)
+    optional: list[str] = []
     if a.c8_json:
         import json
 
-        terms += c8_terms(json.loads(a.c8_json.read_text()))
-    if not terms and not a.region:
+        optional = c8_terms(json.loads(a.c8_json.read_text()))
+    if not terms and not optional and not a.region:
         ap.error("give at least one --term, --region or --c8-json")
     try:
-        counts = redact(a.pdf, terms, [parse_region(r) for r in a.region], a.pages, a.out, a.dpi)
+        counts = redact(a.pdf, terms, [parse_region(r) for r in a.region], a.pages, a.out, a.dpi, optional_terms=optional)
     except (RedactionError, FileExistsError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"FAILED: {type(exc).__name__}: {exc}" if not isinstance(exc, subprocess.CalledProcessError) else "FAILED: poppler error", file=sys.stderr)
         return 1

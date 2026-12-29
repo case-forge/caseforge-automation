@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import contextlib
-import os
 import posixpath
 import re
 import tempfile
@@ -104,15 +103,10 @@ def intro_missing_from_prelim(ctx: Context) -> dict[str, Any] | None:
 
 @contextlib.contextmanager
 def _move_approved():
-    before = os.environ.get("CASEFORGE_GRAPH_FILE_MOVE_APPROVED")
-    os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = "1"
-    try:
+    import graph_files
+
+    with graph_files.move_approved():
         yield
-    finally:
-        if before is None:
-            os.environ.pop("CASEFORGE_GRAPH_FILE_MOVE_APPROVED", None)
-        else:
-            os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = before
 
 
 def move_into_prelim(ctx: Context, name: str, token: str) -> str:

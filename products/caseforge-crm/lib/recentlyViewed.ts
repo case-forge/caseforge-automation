@@ -43,6 +43,18 @@ export function recordRecentlyViewed(match: ClientMatch): void {
   announceChange();
 }
 
+export function updateRecentlyViewed(match: ClientMatch): void {
+  if (typeof window === "undefined" || match.matter_id == null) return;
+  const matterId = String(match.matter_id);
+  const next = loadRecentlyViewed().map((entry) => (String(entry.match.matter_id ?? "") === matterId ? { ...entry, match } : entry));
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+
+  }
+  announceChange();
+}
+
 export function withoutMatters(entries: RecentlyViewedEntry[], hidden: string[]): RecentlyViewedEntry[] {
   const gone = new Set(hidden.map(String));
   return entries.filter((entry) => !gone.has(String(entry.match.matter_id ?? "")));

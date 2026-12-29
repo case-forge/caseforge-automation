@@ -13,7 +13,7 @@ import re
 import sys
 import urllib.parse
 from pathlib import Path
-from typing import Any, Callable, Iterable, Protocol
+from typing import Any, Callable, Collection, Iterable, Protocol
 from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -74,6 +74,9 @@ def statement_surname(name: str) -> str:
 
 def _hash(text: str) -> str:
     return hashlib.sha256(str(text).encode("utf-8")).hexdigest()[:12]
+
+
+_NO_SURNAME = _hash("")
 
 
 def _utc_z(value: dt.datetime) -> str:
@@ -206,15 +209,33 @@ def _read_statements(mailbox: Mailbox, message: dict[str, Any], matter_of: Calla
     return items, failed
 
 
-def _prune(state: dict[str, Any], *, now: dt.datetime, lookback_hours: int) -> None:
+def _is_unsigned(item: dict[str, Any]) -> bool:
+    return item["status"] == pdf_signature.UNSIGNED and item.get("reason") != NO_BLOCK_REASON
+
+
+def _finding_id(key: str, index: int) -> str:
+    return key if index == 0 else f"{key}-{index}"
+
+
+def _still_open(key: str, entry: dict[str, Any], messages: dict[str, dict[str, Any]], dealt: Collection[str]) -> bool:
+    return any(
+        _is_unsigned(item) and _finding_id(key, index) not in dealt and not _resolved(entry, item, messages)
+        for index, item in enumerate(entry.get("items", []))
+    )
+
+
+def _prune(state: dict[str, Any], *, now: dt.datetime, lookback_hours: int, dealt: Collection[str] = ()) -> None:
     oldest = now - dt.timedelta(hours=lookback_hours + STATE_KEEP_EXTRA_HOURS)
+    messages = state.get("messages", {})
     state["messages"] = {
-        key: entry for key, entry in state.get("messages", {}).items()
-        if (_parse_z(entry.get("sent_utc", "")) or now) >= oldest
+        key: entry for key, entry in messages.items()
+        if (_parse_z(entry.get("sent_utc", "")) or now) >= oldest or _still_open(key, entry, messages, dealt)
     }
 
 
 def _resolved(entry: dict[str, Any], item: dict[str, Any], messages: dict[str, dict[str, Any]]) -> bool:
+    if item["surname"] == _NO_SURNAME:
+        return False
     sent = _parse_z(entry.get("sent_utc", ""))
     for other in messages.values():
         other_sent = _parse_z(other.get("sent_utc", ""))
@@ -233,7 +254,8 @@ def alert_text(item: dict[str, Any], entry: dict[str, Any], key: str) -> str:
     where = f"matter {item['matter_id']}" if item.get("matter_id") else f"a matter not matched (ref {key[:8]})"
     return (
         f"Unsigned witness statement emailed to a court: {where}, sent {when}. "
-        "Send the court the signed copy now, or confirm one has gone."
+        "Send the court the signed copy now. The alert stays on until a signed copy is emailed to the same court, "
+        "or someone presses Dealt with in the CRM because it went by post or the portal."
     )
 
 
@@ -245,6 +267,7 @@ def scan(
     lookback_hours: int = LOOKBACK_HOURS,
     matter_of: Callable[[str], str] = matter_for_surname,
     send_alert: Callable[[str], dict[str, Any]] | None = None,
+    dealt: Collection[str] = (),
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     state = copy.deepcopy({"messages": state.get("messages", {})})
     since = _utc_z(now - dt.timedelta(hours=lookback_hours))
@@ -269,24 +292,26 @@ def scan(
             "items": items,
             "alerted": False,
         }
-    _prune(state, now=now, lookback_hours=lookback_hours)
+    _prune(state, now=now, lookback_hours=lookback_hours, dealt=dealt)
 
     open_findings: list[dict[str, Any]] = []
-    resolved = signed = unverifiable = 0
+    resolved = signed = unverifiable = dealt_with = 0
     by_reason: dict[str, int] = {}
     for key, entry in sorted(state["messages"].items(), key=lambda kv: kv[1].get("sent_utc", "")):
-        for item in entry.get("items", []):
+        for index, item in enumerate(entry.get("items", [])):
             if item["status"] == pdf_signature.SIGNED:
                 signed += 1
-            elif item["status"] == pdf_signature.UNVERIFIABLE or item.get("reason") == NO_BLOCK_REASON:
+            elif not _is_unsigned(item):
                 unverifiable += 1
                 by_reason[item["reason"]] = by_reason.get(item["reason"], 0) + 1
             elif _resolved(entry, item, state["messages"]):
                 resolved += 1
+            elif _finding_id(key, index) in dealt:
+                dealt_with += 1
             else:
                 open_findings.append(
                     {
-                        "id": key,
+                        "id": _finding_id(key, index),
                         "matter_id": item.get("matter_id", ""),
                         "sent_utc": entry.get("sent_utc", ""),
                         "reason": item["reason"],
@@ -302,12 +327,13 @@ def scan(
         "computed_at": _utc_z(now),
         "lookback_hours": lookback_hours,
         "court_messages": court_messages,
-        "statements_checked": signed + unverifiable + resolved + len(open_findings),
+        "statements_checked": signed + unverifiable + resolved + dealt_with + len(open_findings),
         "signed": signed,
         "unverifiable": unverifiable,
         "unverifiable_by_reason": by_reason,
         "fetch_failures": fetch_failures,
         "resolved": resolved,
+        "dealt_with": dealt_with,
         "open": open_findings,
     }
     return report, state
@@ -325,6 +351,16 @@ def _read_state(path: Path) -> dict[str, Any]:
         return data if isinstance(data, dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+def _dealt_ids() -> frozenset[str]:
+    try:
+        from monitoring import court_ws_dealt_with
+
+        return court_ws_dealt_with.dealt_ids()
+    except Exception as exc:
+        print(f"court-ws-signature: the dealt-with list could not be read ({type(exc).__name__})", file=sys.stderr)
+        return frozenset()
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -353,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
             return telegram_secretary_alert.send_secretary_alert(text)
 
     try:
-        report, state = scan(graph_mailbox(), _read_state(state_path), now=now, lookback_hours=max(1, args.lookback_hours), send_alert=send)
+        report, state = scan(graph_mailbox(), _read_state(state_path), now=now, lookback_hours=max(1, args.lookback_hours), send_alert=send, dealt=_dealt_ids())
     except Exception as exc:
         report = {"schema": SCHEMA, "available": False, "computed_at": _utc_z(now), "error": type(exc).__name__}
         state = None

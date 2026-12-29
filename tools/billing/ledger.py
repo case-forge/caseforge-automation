@@ -74,13 +74,16 @@ def _resolve_matter_id(client_name: str) -> str:
 
 def _ledger_date(message: dict[str, Any], direction: str) -> str:
     import datetime as dt
+    from zoneinfo import ZoneInfo
 
     raw = clean_text(message.get("sentDateTime" if direction == "out" else "receivedDateTime"))
     try:
         when = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
     except ValueError:
         when = dt.datetime.now(dt.timezone.utc)
-    return when.strftime("%d.%m.%y")
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    return when.astimezone(ZoneInfo("Europe/London")).strftime("%d.%m.%y")
 
 
 def record_ledger_item(*, client_name: str, group: str, direction: str, message: dict[str, Any]) -> dict[str, Any]:

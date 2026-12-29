@@ -3242,6 +3242,10 @@
     "category": {
      "type": "string"
     },
+    "dealt_with_id": {
+     "default": "",
+     "type": "string"
+    },
     "kind": {
      "default": "state",
      "type": "string"
@@ -3261,6 +3265,29 @@
     "severity",
     "category",
     "title"
+   ],
+   "type": "object"
+  },
+  "OpsHealthDealtWithResponse": {
+   "properties": {
+    "dealt_by": {
+     "type": "string"
+    },
+    "dealt_utc": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "ok": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "ok",
+    "id",
+    "dealt_by",
+    "dealt_utc"
    ],
    "type": "object"
   },
@@ -5591,6 +5618,9 @@
   },
   "POST /client-viewer/nudge": {
    "$ref": "#/components/schemas/ClientNudgeResponse"
+  },
+  "POST /client-viewer/ops-health/dealt-with": {
+   "$ref": "#/components/schemas/OpsHealthDealtWithResponse"
   },
   "POST /client-viewer/parties/remove": {
    "additionalProperties": true,

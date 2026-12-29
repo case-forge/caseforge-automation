@@ -392,6 +392,12 @@ def date_from_fragments(values: list[str]) -> tuple[str, str, str]:
     return found[0][1], found[0][2], year
 
 
+def _full_year(year: str) -> str:
+    if len(year) == 2 and year.isdigit():
+        return f"20{year}" if int(year) < 40 else f"19{year}"
+    return year
+
+
 def loose_date_to_fields(prefix: str, values: list[str]) -> dict[str, str]:
     joined = " ".join(values)
     if not joined:
@@ -404,7 +410,7 @@ def loose_date_to_fields(prefix: str, values: list[str]) -> dict[str, str]:
         day, month, year = match.groups()
         updates = {f"{prefix} - DD": day.zfill(2), f"{prefix} - MM": month.zfill(2)}
         if year:
-            updates[f"{prefix} - YYYY"] = f"20{year}" if len(year) == 2 else year
+            updates[f"{prefix} - YYYY"] = _full_year(year)
         elif len(values) > 1 and re.fullmatch(r"\d{4}", values[1]):
             updates[f"{prefix} - YYYY"] = values[1]
         return updates
@@ -417,7 +423,7 @@ def loose_date_to_fields(prefix: str, values: list[str]) -> dict[str, str]:
         return {
             f"{prefix} - DD": nums[0].zfill(2),
             f"{prefix} - MM": nums[1].zfill(2),
-            f"{prefix} - YYYY": nums[2],
+            f"{prefix} - YYYY": _full_year(nums[2]),
         }
     return {}
 

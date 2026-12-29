@@ -4,7 +4,13 @@ import { useState } from "react";
 import { downloadCaseReviewForm, fetchCaseReview, saveCaseReview, useCaseReview } from "@/lib/caseReview";
 import { BLANK_ANSWER, countLine, countsOf, isAnswered, longDate, optionsOf, sameAnswer, savedLine, tickStatement } from "@/lib/caseReviewTypes";
 import type { CaseReview, CaseReviewAnswer, CaseReviewForm, CaseReviewFormKey, CaseReviewRow, CaseReviewSection } from "@/lib/caseReviewTypes";
+import { answersWithDraft, reviewDraftId } from "@/lib/caseReviewDraft";
+import { changedValues, useFormDraft } from "@/lib/formDrafts";
+import { confirmLeaveUnsaved, useCurrentClient, useReportUnsaved } from "@/lib/unsavedEdits";
 import { ConflictCheckPanel } from "./ConflictCheckPanel";
+import { DraftRestoredNote } from "./DraftRestoredNote";
+
+const UNSAVED_ID = "case-review";
 
 const FORM_NAMES: Record<CaseReviewFormKey, string> = { review: "File review", summary: "File summary sheet" };
 
@@ -166,6 +172,25 @@ function Review({ matterId, loaded, error, message, shownForm, onlyUnanswered, s
   const [dirty, setDirty] = useState(false);
   const [newDate, setNewDate] = useState(loaded.today);
   const [busy, setBusy] = useState("");
+  const client = useCurrentClient();
+  useReportUnsaved(
+    UNSAVED_ID,
+    { label: "Review", matterId, clientName: client?.matterId === matterId ? client.clientName : undefined, place: "Review tab" },
+    dirty,
+  );
+
+  const kept = useFormDraft<Partial<Record<string, CaseReviewAnswer>>>({
+    matterId,
+    formId: reviewDraftId(loaded),
+    dirty,
+    data: changedValues(answers, loaded.answers),
+    restore: (saved) => {
+      const next = answersWithDraft(loaded.answers, saved);
+      if (!next) return false;
+      setAnswers(next);
+      setDirty(true);
+    },
+  });
 
   function change(key: string, patch: Partial<CaseReviewAnswer>) {
     setAnswers((before) => {
@@ -181,7 +206,7 @@ function Review({ matterId, loaded, error, message, shownForm, onlyUnanswered, s
 
   async function open(reviewDate: string) {
     if (busy) return;
-    if (dirty && !window.confirm("This review has changes that are not saved. Leave it without saving?")) return;
+    if (dirty && !confirmLeaveUnsaved([UNSAVED_ID])) return;
     setBusy("open");
     setMessage("");
     try {
@@ -199,7 +224,9 @@ function Review({ matterId, loaded, error, message, shownForm, onlyUnanswered, s
     setBusy("save");
     setMessage("");
     try {
-      setData(await saveCaseReview(matterId, loaded.review_date, answers));
+      const saved = await saveCaseReview(matterId, loaded.review_date, answers);
+      kept.clear();
+      setData(saved);
       setError("");
       setMessage("Saved.");
     } catch (err) {
@@ -229,7 +256,7 @@ function Review({ matterId, loaded, error, message, shownForm, onlyUnanswered, s
   const isSavedVersion = loaded.versions.some((v) => v.review_date === loaded.review_date);
 
   return (
-    <div className="cf2 aud">
+    <div className="cf2 aud" data-unsaved-source={UNSAVED_ID}>
       <div className="cf2-bar">
         <h2 className="cf2-title">Review</h2>
         <span className="cf2-note" role="status">
@@ -240,6 +267,15 @@ function Review({ matterId, loaded, error, message, shownForm, onlyUnanswered, s
       <p className="cf2-note">
         The firm&apos;s File Review Form and File Summary Sheet. The system fills only what it holds and says where each answer came from; change any of them. Everything else starts unanswered. Nothing is filed in the client&apos;s folder and no Case flow step is run.
       </p>
+
+      <DraftRestoredNote
+        savedAt={kept.restoredAt}
+        saveLabel="Save this review"
+        onDiscard={() => {
+          setAnswers(loaded.answers);
+          setDirty(false);
+        }}
+      />
 
       <ConflictCheckPanel matterId={matterId} answers={answers} />
 

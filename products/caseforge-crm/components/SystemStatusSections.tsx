@@ -16,6 +16,7 @@ import {
 } from "@/lib/systemStatus";
 import { plainAction, schedulesSummary } from "@/lib/healthTiers";
 import type { OpsHealthAlert } from "@/lib/opsHealth";
+import { DealtWithButton } from "./DealtWithButton";
 import { BackupsSection, ExpiriesSection, Fold, SpendCard, WorkersSection } from "./SystemStatusMore";
 
 function Meter({ label, percent, tone, detail }: { label: string; percent: number | null | undefined; tone: Tone; detail: string }) {
@@ -93,10 +94,10 @@ function BoxCard({ box }: { box: SystemBox }) {
   );
 }
 
-export function NeedsYou({ status, alerts }: { status: SystemStatusResponse | null; alerts: OpsHealthAlert[] }) {
+export function NeedsYou({ status, alerts, onDealtWith }: { status: SystemStatusResponse | null; alerts: OpsHealthAlert[]; onDealtWith: () => void }) {
   const items = [
-    ...(status ? attentionItems(status).map((i) => ({ tone: i.tone, title: i.title, why: i.why })) : []),
-    ...alerts.map((a) => ({ tone: a.severity === "red" ? ("red" as const) : ("amber" as const), title: a.title, why: plainAction(a.next_action) })),
+    ...(status ? attentionItems(status).map((i) => ({ tone: i.tone, title: i.title, why: i.why, dealtWithId: "" })) : []),
+    ...alerts.map((a) => ({ tone: a.severity === "red" ? ("red" as const) : ("amber" as const), title: a.title, why: plainAction(a.next_action), dealtWithId: a.dealt_with_id ?? "" })),
   ];
   return (
     <section aria-label="Needs you">
@@ -106,12 +107,13 @@ export function NeedsYou({ status, alerts }: { status: SystemStatusResponse | nu
       ) : (
         <ul className="system-health-list">
           {items.map((item, i) => (
-            <li key={`${item.title}-${i}`} className={`system-provider system-provider--${item.tone}`}>
+            <li key={item.dealtWithId || `${item.title}-${i}`} className={`system-provider system-provider--${item.tone}`}>
               <div className="system-provider-row">
                 <span className="system-provider-name">{item.title}</span>
                 <span className={`system-provider-state system-provider-state--${item.tone}`}>{item.tone === "red" ? "Act now" : "Soon"}</span>
               </div>
               {item.why && <p className="system-provider-detail">{item.why}</p>}
+              {item.dealtWithId && <DealtWithButton id={item.dealtWithId} onDone={onDealtWith} />}
             </li>
           ))}
         </ul>

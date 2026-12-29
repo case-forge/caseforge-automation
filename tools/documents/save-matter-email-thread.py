@@ -20,6 +20,7 @@ if str(_TOOLS_DIR) not in sys.path:
 
 from graph_mail_safe_ops import GraphClient, _must
 from hearing_calendar.hearing_dates import short_date
+from london_time import LONDON
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -259,7 +260,7 @@ def filter_candidates(rows: Iterable[Dict[str, Any]], needles: Sequence[str]) ->
 
 
 def build_filename(seq: int, row: Dict[str, Any], surname_label: str) -> str:
-    moment = message_time(row).astimezone()
+    moment = message_time(row).astimezone(LONDON)
     stem = subject_stem(str(row.get("subject", "")))
     direction = str(row.get("_direction", "mail")).lower()
     return f"{seq}-{direction}-{short_date(moment.date())}-{moment:%H%M}-{stem}-{surname_label}.pdf"
@@ -348,7 +349,7 @@ def main() -> int:
         output_pdf = output_folder / filename
         result = {
             "direction": row.get("_direction"),
-            "time": message_time(row).astimezone().isoformat(),
+            "time": message_time(row).astimezone(LONDON).isoformat(),
             "subject": row.get("subject", ""),
             "from": ((row.get("from") or {}).get("emailAddress") or {}).get("address", ""),
             "to": [((item.get("emailAddress") or {}).get("address", "")) for item in (row.get("toRecipients") or [])],

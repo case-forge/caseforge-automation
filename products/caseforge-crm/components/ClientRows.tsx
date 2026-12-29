@@ -261,6 +261,12 @@ function RoleBox({ draft, set }: { draft: Row; set: (name: string, value: string
   );
 }
 
+export function keepTyped(fresh: Row, draft: Row | undefined, original: Row | undefined): Row {
+  if (!draft || !original) return fresh;
+  const typed = Object.entries(draft).filter(([name, value]) => name in original && value.trim() !== (original[name] ?? "").trim());
+  return { ...fresh, ...Object.fromEntries(typed) };
+}
+
 export function RowsSection({
   kind,
   matterId,
@@ -290,12 +296,15 @@ export function RowsSection({
   const [removed, setRemoved] = useState<Set<string>>(new Set());
   const addCounter = useRef(0);
 
+  const removedDone = useRef(new Set<string>());
+
   useEffect(() => {
     if (!editing) {
       setOriginals({});
       setDrafts({});
       setAdds([]);
       setRemoved(new Set());
+      removedDone.current = new Set();
       return;
     }
     const nextOriginals: Record<string, Row> = {};
@@ -305,7 +314,8 @@ export function RowsSection({
       const loaded: Row = {};
       for (const f of config.fields) loaded[f.name] = row[f.name] ?? "";
       nextOriginals[id] = loaded;
-      nextDrafts[id] = { ...loaded, ...config.prefill({ ...row, ...loaded }) };
+
+      nextDrafts[id] = keepTyped({ ...loaded, ...config.prefill({ ...row, ...loaded }) }, drafts[id], originals[id]);
     }
     setOriginals(nextOriginals);
     setDrafts(nextDrafts);
@@ -325,6 +335,7 @@ export function RowsSection({
     for (const row of shown) {
       const id = row[config.idKey];
       const title = nameOf(drafts[id] ?? row) || config.summary(row).title;
+      if (removedDone.current.has(id)) continue;
       if (removed.has(id)) lines.push(`Remove ${config.noun} "${title}"`);
       else {
         const parts = changedParts(id);
@@ -339,10 +350,24 @@ export function RowsSection({
   };
 
   const save = async (note: string) => {
+    try {
+      await saveRows(note);
+    } catch (err) {
+
+      await reload();
+      throw err;
+    }
+    await reload();
+    onChanged?.();
+  };
+
+  const saveRows = async (note: string) => {
     for (const row of shown) {
       const id = row[config.idKey];
+      if (removedDone.current.has(id)) continue;
       if (removed.has(id)) {
         await post(`/api/clients/${config.endpoint}/remove`, { matter_id: matterId, [config.idKey]: id }, "Could not remove that");
+        removedDone.current.add(id);
         continue;
       }
       const parts = changedParts(id);
@@ -355,11 +380,10 @@ export function RowsSection({
         "Could not save that change",
       );
     }
-    for (const { draft } of filledAdds) {
+    for (const { key, draft } of filledAdds) {
       await post(`/api/clients/${config.endpoint}`, { matter_id: matterId, ...draft, ...(kind === "parties" ? { role: roleToStore(draft.role ?? "") } : {}), note }, "Could not add that");
+      setAdds((prev) => prev.filter((a) => a.key !== key));
     }
-    await reload();
-    onChanged?.();
   };
 
   const latest = useRef({ changes, save });

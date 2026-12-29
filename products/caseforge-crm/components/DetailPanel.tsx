@@ -98,7 +98,8 @@ import { matterTextOf } from "@/lib/matterText";
 
 interface DetailPanelProps {
   match: ClientMatch | null;
-  onFieldUpdated?: (fieldName: string, newValue: string) => void;
+
+  onFieldUpdated?: (fieldName: string, newValue: string, matterId: string) => void;
 
   openTab?: OpenTab | null;
 
@@ -767,7 +768,7 @@ function CaseSwitcher({ match, onFieldUpdated, openTab, onOpenMatter, onShown }:
 
   function handleFieldUpdated(fieldName: string, newValue: string) {
     if (shownId === parentId) {
-      onFieldUpdated?.(fieldName, newValue);
+      onFieldUpdated?.(fieldName, newValue, parentId);
       return;
     }
     setRows((current) => current.map((row) => (String(row.matter_id) === shownId ? applyFieldUpdate(row, fieldName, newValue) : row)));
@@ -838,10 +839,12 @@ function DetailPanelBody({
     setDetailTab(landingTab(openTab.tab));
     setFocusHearing(openTab.hearingId != null ? { hearingId: openTab.hearingId, nonce: openTab.nonce } : null);
   }, [openTab, landMatterId]);
-  const [c8Error, setC8Error] = useState<string | null>(null);
+  const [c8Failure, setC8Failure] = useState<{ matterId: string; text: string } | null>(null);
+
+  const c8Error = c8Failure && c8Failure.matterId === matterId ? c8Failure.text : null;
 
   async function toggleC8(field: C8Field, next: boolean) {
-    setC8Error(null);
+    setC8Failure(null);
     try {
       const res = await fetch("/api/clients/edits", {
         method: "POST",
@@ -852,9 +855,9 @@ function DetailPanelBody({
         const body = await res.json().catch(() => ({}) as { error?: string });
         throw new Error(body.error || "Could not change C8");
       }
-      onFieldUpdated?.(field, next ? "1" : "0");
+      onFieldUpdated?.(field, next ? "1" : "0", matterId);
     } catch (err) {
-      setC8Error(describeFetchError(err, "Could not change C8"));
+      setC8Failure({ matterId, text: describeFetchError(err, "Could not change C8") });
     }
   }
   const [c8Guard] = useC8Guard();
@@ -1035,7 +1038,7 @@ function DetailPanelBody({
             <ClientEditProvider
               key={matterId}
               match={match}
-              onFieldUpdated={onFieldUpdated}
+              onFieldUpdated={(name, value) => onFieldUpdated?.(name, value, matterId)}
               onHistoryLoaded={setEditRows}
             >
               <ClientEditBar

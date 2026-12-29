@@ -27,8 +27,8 @@ import type { Hearing } from "@/lib/hearings";
 import { useFieldReviewQueue } from "@/lib/fieldReviewQueue";
 import type { ClientMatch } from "@/lib/types";
 import { fetchClientSearch, isAbortError, looksLikeStaleSession } from "@/lib/clientSearch";
-import { applyFieldUpdate, fullNameOf, matchKey } from "@/lib/types";
-import { recentSelection, recordRecentlyViewed } from "@/lib/recentlyViewed";
+import { applySavedField, fullNameOf, matchKey, refreshedMatch } from "@/lib/types";
+import { recentSelection, recordRecentlyViewed, updateRecentlyViewed } from "@/lib/recentlyViewed";
 import { markSessionStale } from "@/lib/sessionStale";
 import { measureScrollbarWidth } from "@/lib/scrollbarWidth";
 import { NARROW_LAYOUT_MAX_PX, narrowPane } from "@/lib/narrowPane";
@@ -304,6 +304,26 @@ export function Workspace() {
     const { matches, index } = recentSelection(all, match);
     handleQuickListResults(matches, "Recently viewed");
     selectResult(matches[index], matchKey(matches[index], index));
+    void refreshFromRecord(match);
+  }
+
+  const savesSeen = useRef(0);
+  async function refreshFromRecord(match: ClientMatch) {
+    const matterId = match.matter_id != null ? String(match.matter_id) : "";
+    if (!matterId) return;
+    const before = savesSeen.current;
+    try {
+      const res = await fetch(`/api/clients/person-matters?matter_id=${encodeURIComponent(matterId)}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const body = (await res.json()) as { matters?: ClientMatch[] };
+      const fresh = body.matters?.find((row) => String(row.matter_id ?? "") === matterId);
+      if (!fresh || savesSeen.current !== before) return;
+      setSelectedMatch((current) => (current ? refreshedMatch(current, fresh) : current));
+      setResults((current) => current.map((m) => refreshedMatch(m, fresh)));
+      updateRecentlyViewed(refreshedMatch(match, fresh));
+    } catch {
+
+    }
   }
 
   function openByNumber(match: ClientMatch) {
@@ -386,11 +406,10 @@ export function Workspace() {
     setView("search");
   }
 
-  function handleFieldUpdated(fieldName: string, newValue: string) {
-    setSelectedMatch((current) => (current ? applyFieldUpdate(current, fieldName, newValue) : current));
-    setResults((current) =>
-      current.map((m) => (m.matter_id === selectedMatch?.matter_id ? applyFieldUpdate(m, fieldName, newValue) : m)),
-    );
+  function handleFieldUpdated(fieldName: string, newValue: string, matterId: string) {
+    savesSeen.current += 1;
+    setSelectedMatch((current) => (current ? applySavedField(current, matterId, fieldName, newValue) : current));
+    setResults((current) => current.map((m) => applySavedField(m, matterId, fieldName, newValue)));
   }
 
   useEffect(() => {

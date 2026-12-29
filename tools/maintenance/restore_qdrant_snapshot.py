@@ -22,7 +22,12 @@ COLLECTION = "matter_documents_v1"
 DEFAULT_QDRANT = "http://127.0.0.1:6333"
 DEFAULT_BACKUP_FOLDER = firm_profile.load_profile().backup_folder
 
-SNAPSHOT_DATE_RE = re.compile(r"(?P<stamp>\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2})\.snapshot$")
+SNAPSHOT_DATE_RE = re.compile(r"(?P<stamp>\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2})\.snapshot(?:\.age)?$")
+AGE_SUFFIX = ".age"
+
+
+class QdrantUnreachable(RuntimeError):
+    "Qdrant did not answer, or answered with an error other than 404: the state is unknown, not absent."
 
 
 def _onedrive_folder() -> str:
@@ -39,24 +44,81 @@ def _qdrant_headers() -> dict:
 
 
 def _get_json(url: str, timeout: int = 20) -> dict | None:
+    "GET a Qdrant URL: the JSON on success, None on a 404, and ``QdrantUnreachable`` on anything else."
+    header_args = [x for k, v in _qdrant_headers().items() for x in ("-H", f"{k}: {v}")]
     try:
-        header_args = [x for k, v in _qdrant_headers().items() for x in ("-H", f"{k}: {v}")]
         result = subprocess.run(
-            ["curl", "-sf", "--max-time", str(timeout), url, *header_args],
-            capture_output=True, text=True, check=True,
+            ["curl", "-sS", "--max-time", str(timeout), "-w", "\n%{http_code}", url, *header_args],
+            capture_output=True, text=True, check=False,
             timeout=timeout + 15,
         )
-        return json.loads(result.stdout)
-    except Exception:
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise QdrantUnreachable(f"{url}: {exc}") from exc
+    body, _, code = result.stdout.rpartition("\n")
+    if result.returncode != 0:
+        raise QdrantUnreachable(f"{url}: curl exit {result.returncode}: {result.stderr.strip()[:200]}")
+    if code.strip() == "404":
         return None
+    if not code.strip().startswith("2"):
+        raise QdrantUnreachable(f"{url}: HTTP {code.strip()}")
+    try:
+        return json.loads(body)
+    except ValueError as exc:
+        raise QdrantUnreachable(f"{url}: not JSON") from exc
 
 
 def collection_state(qdrant: str, collection: str) -> dict | None:
-    "Current point count for `collection`, or None if it does not exist."
+    "Current point count for `collection`, or None if it does not exist (a 404)."
     payload = _get_json(f"{qdrant}/collections/{collection}")
-    if not payload:
+    if payload is None:
         return None
-    return payload.get("result")
+    return payload.get("result") or {}
+
+
+def upload_snapshot(qdrant: str, collection: str, snapshot: Path, *, max_time: int) -> tuple[bool, str]:
+    "POST a snapshot file into ``collection``: (True, Qdrant's answer) only on a 2xx with ``\"status\": \"ok\"``."
+    api_key = os.environ.get("CASEFORGE_QDRANT_API_KEY", "")
+    auth_header = ["-H", f"api-key: {api_key}"] if api_key else []
+    try:
+        result = subprocess.run(
+            ["curl", "-sS", "--max-time", str(max_time), "-w", "\n%{http_code}", "-X", "POST",
+             f"{qdrant}/collections/{collection}/snapshots/upload?priority=snapshot",
+             *auth_header,
+             "-H", "Content-Type: multipart/form-data",
+             "-F", f"snapshot=@{snapshot}"],
+            capture_output=True, text=True, check=False,
+            timeout=max_time + 60,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, f"upload call failed: {exc}"
+    if result.returncode != 0:
+        return False, f"upload call failed: curl exit {result.returncode}: {result.stderr.strip()[:300]}"
+    body, _, code = result.stdout.rpartition("\n")
+    code = code.strip()
+    if not code.startswith("2"):
+        return False, f"Qdrant refused the upload: HTTP {code}: {body.strip()[:300]}"
+    try:
+        status = json.loads(body).get("status")
+    except (ValueError, AttributeError):
+        status = None
+    if status != "ok":
+        return False, f"Qdrant did not confirm the upload: {body.strip()[:300]}"
+    return True, body.strip()
+
+
+def is_encrypted(name: str) -> bool:
+    return str(name).endswith(AGE_SUFFIX)
+
+
+def plain_snapshot(local: Path, identity: Path | None) -> Path:
+    "The snapshot file to upload: ``local`` itself, or its decryption beside it when it is ``.age``."
+    if not is_encrypted(local.name):
+        return local
+    if identity is None:
+        raise ValueError(f"{local.name} is encrypted; pass --identity <age private key file>")
+    import backup_crypto
+
+    return backup_crypto.decrypt_file(local, identity, local.with_name(local.name[: -len(AGE_SUFFIX)]))
 
 
 def newest_snapshot(items: list[dict]) -> dict | None:
@@ -138,6 +200,8 @@ def main() -> int:
     ap.add_argument("--container", default=None,
                     help="containerised install: container name to inspect for the /qdrant/storage bind mount "
                          "(use this instead of --qdrant-config, e.g. --container caseforge-qdrant)")
+    ap.add_argument("--identity", type=Path, default=None,
+                    help="age private key file, needed to restore an encrypted (.snapshot.age) backup")
     ap.add_argument("--dest-dir", default=None,
                     help="where to stage the download; defaults to <luks-mount>/restore")
     args = ap.parse_args()
@@ -147,7 +211,11 @@ def main() -> int:
 
     import graph_files
 
-    existing = collection_state(qdrant, args.collection)
+    try:
+        existing = collection_state(qdrant, args.collection)
+    except QdrantUnreachable as exc:
+        print(f"[fail] cannot read the target collection, so it is not treated as empty: {exc}")
+        return 7
     if existing is None:
         print(f"[state] collection '{args.collection}' does not exist on {qdrant}")
         existing_points = 0
@@ -165,10 +233,17 @@ def main() -> int:
     stamp = SNAPSHOT_DATE_RE.search(latest["name"]).group("stamp")
     size_mb = latest.get("size", 0) / 1e6
     print(f"[snapshot] newest by date is {latest['name']} ({size_mb:.1f} MB, {stamp})")
+    encrypted = is_encrypted(latest["name"])
+    if encrypted:
+        print("[snapshot] it is age-encrypted; --restore-live needs --identity <private key file>")
 
     if not args.restore_live:
         print("[list] report only. Re-run with --restore-live to restore.")
         return 0
+
+    if encrypted and (args.identity is None or not args.identity.is_file()):
+        print("[refuse] the snapshot is encrypted and no readable --identity key file was given.")
+        return 8
 
     if args.container:
         ok, detail = container_storage_is_encrypted(args.container, args.luks_mount)
@@ -193,11 +268,11 @@ def main() -> int:
 
     dest_dir.mkdir(parents=True, exist_ok=True)
 
-    need = int(latest.get("size", 0)) * 3
+    need = int(latest.get("size", 0)) * (4 if encrypted else 3)
     free = shutil.disk_usage(dest_dir).free
     if free < need:
         print(f"[refuse] need ~{need/1e9:.1f} GB free for a safe restore "
-              f"(snapshot x3), only {free/1e9:.1f} GB available on {dest_dir}")
+              f"(snapshot x{4 if encrypted else 3}), only {free/1e9:.1f} GB available on {dest_dir}")
         return 6
     print(f"[ok] {free/1e9:.1f} GB free, need ~{need/1e9:.1f} GB")
 
@@ -209,27 +284,27 @@ def main() -> int:
         graph_files.download(f"{folder}/{latest['name']}", local)
     print(f"[download] {local.stat().st_size / 1e6:.1f} MB on disk")
 
-    print("[restore] uploading into the live instance ...")
-    auth_header = []
-    api_key = os.environ.get("CASEFORGE_QDRANT_API_KEY", "")
-    if api_key:
-        auth_header = ["-H", f"api-key: {api_key}"]
-    result = subprocess.run(
-        ["curl", "-s", "--max-time", "1800", "-X", "POST",
-         f"{qdrant}/collections/{args.collection}/snapshots/upload?priority=snapshot",
-         *auth_header,
-         "-H", "Content-Type: multipart/form-data",
-         "-F", f"snapshot=@{local}"],
-        capture_output=True, text=True, check=False,
-        timeout=1860,
-    )
-    if result.returncode != 0:
-        print(f"[fail] upload call failed: {result.stderr.strip()}")
+    try:
+        upload = plain_snapshot(local, args.identity)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        print(f"[fail] could not decrypt {local.name}: {exc}")
         return 4
-    print(f"[restore] qdrant said: {result.stdout.strip()}")
+    if upload != local:
+        print(f"[decrypt] {upload.stat().st_size / 1e6:.1f} MB decrypted to {upload}")
 
-    after = collection_state(qdrant, args.collection)
-    if not after:
+    print("[restore] uploading into the live instance ...")
+    ok, detail = upload_snapshot(qdrant, args.collection, upload, max_time=1800)
+    if not ok:
+        print(f"[fail] {detail}")
+        return 4
+    print(f"[restore] qdrant said: {detail}")
+
+    try:
+        after = collection_state(qdrant, args.collection)
+    except QdrantUnreachable as exc:
+        print(f"[fail] cannot read the collection after the restore: {exc}")
+        return 5
+    if after is None:
         print("[fail] collection missing after restore")
         return 5
     print(f"[verify] now {after.get('points_count')} points, status={after.get('status')}")

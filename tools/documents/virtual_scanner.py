@@ -7,7 +7,6 @@ import datetime as dt
 import hashlib
 import io
 import json
-import os
 import re
 import sys
 import tempfile
@@ -678,15 +677,8 @@ def _move_into_removed(ctx, filed_path: str, token: str) -> str:
     while target_name.lower() in have:
         target_name = f"{stem} ({n}).{ext}"
         n += 1
-    before = os.environ.get("CASEFORGE_GRAPH_FILE_MOVE_APPROVED")
-    os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = "1"
-    try:
+    with graph_files.move_approved():
         graph_files.move_item(filed_path, f"{removed}/{target_name}", token)
-    finally:
-        if before is None:
-            os.environ.pop("CASEFORGE_GRAPH_FILE_MOVE_APPROVED", None)
-        else:
-            os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = before
     return f"{removed}/{target_name}"
 
 
@@ -797,15 +789,8 @@ def move_gated(source: str, target: str, token: str) -> dict[str, Any]:
     "`graph_files.move_item` with the owner-approved move gate on for this one call only. Also the move the"
     import graph_files
 
-    before = os.environ.get("CASEFORGE_GRAPH_FILE_MOVE_APPROVED")
-    os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = "1"
-    try:
+    with graph_files.move_approved():
         return graph_files.move_item(source, target, token) or {}
-    finally:
-        if before is None:
-            os.environ.pop("CASEFORGE_GRAPH_FILE_MOVE_APPROVED", None)
-        else:
-            os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = before
 
 
 def _record_order(mid: str, scan: dict[str, Any], who: str, confirm: bool, kind: str) -> dict[str, Any] | None:

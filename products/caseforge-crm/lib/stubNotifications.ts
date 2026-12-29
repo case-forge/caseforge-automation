@@ -4,6 +4,7 @@ import type { Notification, NotificationBoardData, NotificationState, Notificati
 import type { OpsAlert, RobotBoardData } from "./notifications";
 import { stubAttention } from "./stubAttention";
 import { stubRecentIntakes } from "./stubIntakeTray";
+import { stubCourtAlerts } from "./stubOpsHealth";
 import { stubRobotNotices } from "./stubRobot";
 import { stubStatementReplies } from "./stubStatementReplies";
 
@@ -80,12 +81,14 @@ export function stubNotifications(): NotificationsView {
 }
 
 export function stubRobotBoard(): RobotBoardData {
+  const court = stubCourtAlerts();
   const alerts: OpsAlert[] = [
+    ...court,
     { severity: "amber", category: "health", title: "A demo job has not run for 2 days", next_action: "Run the demo job by hand.", kind: "state", age_minutes: 2880 },
   ];
   return {
     open: stubRobotNotices().items,
     resolved: [],
-    ops: { admin: true, available: true, stale: false, overall_severity: "amber", generated_at: new Date().toISOString(), alerts },
+    ops: { admin: true, available: true, stale: false, overall_severity: court.length > 0 ? "red" : "amber", generated_at: new Date().toISOString(), alerts },
   };
 }

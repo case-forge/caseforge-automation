@@ -2,7 +2,7 @@
 import type { OpsHealthAlert, OpsHealthResponse } from "./opsHealth";
 
 export const STUB_OPS_HEALTH_COOKIE = "caseforge_stub_ops_health";
-export const STUB_OPS_HEALTH_STATES = ["clear", "amber", "red", "stale", "none", "nonadmin"] as const;
+export const STUB_OPS_HEALTH_STATES = ["clear", "amber", "red", "court", "stale", "none", "nonadmin"] as const;
 export type StubOpsHealthState = (typeof STUB_OPS_HEALTH_STATES)[number];
 
 const HOUSEKEEPING: OpsHealthAlert[] = [
@@ -52,6 +52,31 @@ const RED: OpsHealthAlert = {
   age_minutes: 40,
 };
 
+const COURT_IDS = [
+  { id: "3f9c1a7be204", where: "matter 9001" },
+  { id: "a81d5520c6ef", where: "matter 9003" },
+];
+
+const dealt: Set<string> = ((globalThis as { __stubCourtDealtWith?: Set<string> }).__stubCourtDealtWith ??= new Set());
+
+export function stubDealtWith(id: string): { ok: boolean; id: string; dealt_by: string; dealt_utc: string } {
+  dealt.add(id);
+  return { ok: true, id, dealt_by: "Demo Person", dealt_utc: new Date().toISOString() };
+}
+
+export function stubCourtAlerts(): OpsHealthAlert[] {
+  return COURT_IDS.filter((c) => !dealt.has(c.id)).map((c) => ({
+    severity: "red",
+    category: "health",
+    title: `An unsigned witness statement was emailed to a court: ${c.where}`,
+    next_action:
+      "Send the court the signed statement now. This clears by itself once a signed copy is emailed to the same court. If the signed copy went by post or through the portal, press Dealt with.",
+    kind: "state",
+    age_minutes: null,
+    dealt_with_id: c.id,
+  }));
+}
+
 function minutesAgo(minutes: number): string {
   return new Date(Date.now() - minutes * 60_000).toISOString();
 }
@@ -68,6 +93,10 @@ export function stubOpsHealth(state: string | undefined): OpsHealthResponse | nu
       return { ...base, overall_severity: "green", housekeeping_severity: "green", alerts: [] };
     case "red":
       return { ...base, overall_severity: "red", housekeeping_severity: "amber", alerts: [RED, ...AMBER, ...HOUSEKEEPING] };
+    case "court": {
+      const court = stubCourtAlerts();
+      return { ...base, overall_severity: court.length > 0 ? "red" : "amber", housekeeping_severity: "amber", alerts: [...court, ...AMBER, ...HOUSEKEEPING] };
+    }
     case "stale":
       return {
         ...base,

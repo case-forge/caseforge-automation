@@ -15,6 +15,10 @@ if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 
 import firm_profile
+try:
+    import restore_qdrant_snapshot as rqs
+except ImportError:
+    from maintenance import restore_qdrant_snapshot as rqs
 
 COLLECTION = "matter_documents_v1"
 DEFAULT_BACKUP_FOLDER = firm_profile.load_profile().backup_folder
@@ -55,14 +59,14 @@ def _onedrive_folder() -> str:
 
 
 def latest_snapshot(folder: str) -> dict:
-    "Newest .snapshot in the backup folder, by OneDrive's own mtime."
+    "Newest snapshot (``.snapshot`` or encrypted ``.snapshot.age``) in the backup folder, by OneDrive's own mtime."
     import graph_files
 
     listing = graph_files.list_children(folder)
     entries = [
         item
         for item in listing.get("value", [])
-        if item.get("name", "").endswith(".snapshot")
+        if item.get("name", "").endswith((".snapshot", ".snapshot" + rqs.AGE_SUFFIX))
     ]
     if not entries:
         raise SystemExit(
@@ -117,13 +121,18 @@ def teardown() -> None:
     _run(["docker", "volume", "rm", "-f", VERIFY_VOLUME])
 
 
-def verify(source_qdrant_url: str, keep: bool = False) -> dict:
+def verify(source_qdrant_url: str, keep: bool = False, identity: Path | None = None) -> dict:
     import graph_files
 
     folder = _onedrive_folder()
     newest = latest_snapshot(folder)
     size_mb = (newest.get("size") or 0) / (1024 * 1024)
     print(f"latest snapshot : {newest['name']} ({size_mb:.0f}MB)")
+    if rqs.is_encrypted(newest["name"]) and (identity is None or not identity.is_file()):
+        raise SystemExit(
+            f"{newest['name']} is encrypted: pass --identity <age private key file>. "
+            "An older plain snapshot is not checked instead; that would pass on a stale backup."
+        )
 
     source = source_fingerprint(source_qdrant_url)
     print(f"source          : {source['points_count']} points, {source['vectors']}")
@@ -135,6 +144,10 @@ def verify(source_qdrant_url: str, keep: bool = False) -> dict:
         print("downloading snapshot from OneDrive ...")
         graph_files.download(f"{folder}/{newest['name']}", local)
         print(f"downloaded      : {local.stat().st_size / (1024 * 1024):.0f}MB")
+        upload = rqs.plain_snapshot(local, identity)
+        if upload != local:
+            local.unlink()
+            print(f"decrypted       : {upload.stat().st_size / (1024 * 1024):.0f}MB")
 
         try:
             teardown()
@@ -154,17 +167,9 @@ def verify(source_qdrant_url: str, keep: bool = False) -> dict:
             _wait_ready(verify_url)
 
             print("restoring snapshot ...")
-            restored = _run(
-                [
-                    "curl", "-s", "--max-time", "900",
-                    "-X", "POST",
-                    f"{verify_url}/collections/{COLLECTION}/snapshots/upload?priority=snapshot",
-                    "-H", "Content-Type: multipart/form-data",
-                    "-F", f"snapshot=@{local}",
-                ]
-            )
-            if restored.returncode != 0:
-                raise SystemExit(f"restore call failed: {restored.stderr.strip()}")
+            ok, detail = rqs.upload_snapshot(verify_url, COLLECTION, upload, max_time=900)
+            if not ok:
+                raise SystemExit(f"restore call failed: {detail}")
 
             restored_fp = source_fingerprint(verify_url)
             print(f"restored        : {restored_fp['points_count']} points, {restored_fp['vectors']}")
@@ -204,6 +209,12 @@ def main() -> None:
         action="store_true",
         help="Leave the throwaway container up for inspection instead of removing it.",
     )
+    parser.add_argument(
+        "--identity",
+        type=Path,
+        default=None,
+        help="age private key file, needed when the newest snapshot is encrypted (.snapshot.age).",
+    )
     args = parser.parse_args()
 
     if args.dry_run:
@@ -211,13 +222,15 @@ def main() -> None:
         newest = latest_snapshot(folder)
         size_mb = (newest.get("size") or 0) / (1024 * 1024)
         print(f"latest snapshot : {newest['name']} ({size_mb:.0f}MB)")
+        if rqs.is_encrypted(newest["name"]):
+            print("encrypted       : yes; a real run needs --identity <age private key file>")
         print(f"would need      : ~{size_mb * 2 / 1024:.1f}GB free disk "
               f"(download + restored volume) and a {VERIFY_IMAGE} container")
         print(f"would bind      : 127.0.0.1:{VERIFY_HTTP_PORT} (never 6333)")
         print("nothing changed (--dry-run)")
         return
 
-    result = verify(args.source_qdrant, keep=args.keep)
+    result = verify(args.source_qdrant, keep=args.keep, identity=args.identity)
     print()
     print(json.dumps(result, indent=2))
     if not result["ok"]:

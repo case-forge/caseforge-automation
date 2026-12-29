@@ -3,7 +3,6 @@ from __future__ import annotations
 import contextlib
 import html
 import io
-import os
 import re
 import tempfile
 from pathlib import Path
@@ -337,15 +336,10 @@ def sends_drafts_for_signing(ctx: Context) -> bool:
 
 @contextlib.contextmanager
 def _own_scratch_delete_approved():
-    before = os.environ.get("CASEFORGE_GRAPH_FILE_MOVE_APPROVED")
-    os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = "1"
-    try:
+    import graph_files
+
+    with graph_files.move_approved():
         yield
-    finally:
-        if before is None:
-            os.environ.pop("CASEFORGE_GRAPH_FILE_MOVE_APPROVED", None)
-        else:
-            os.environ["CASEFORGE_GRAPH_FILE_MOVE_APPROVED"] = before
 
 
 def court_hint(ctx: Context, ws_docx: bytes) -> str:

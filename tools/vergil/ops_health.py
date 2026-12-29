@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import logging
 import re
 from pathlib import Path
 from typing import Any
 from london_time import parse_utc as _parse_utc
+
+log = logging.getLogger(__name__)
 
 STALE_AFTER_MINUTES = 45
 
@@ -37,6 +40,38 @@ def _age_minutes(metrics: Any) -> int | None:
     return None
 
 
+def _dealt_with_id(raw: dict) -> str:
+    from monitoring import court_ws_dealt_with
+
+    return court_ws_dealt_with.finding_id(str(raw.get("key") or ""))
+
+
+def _without_dealt(payload: dict) -> dict:
+    from monitoring import court_ws_dealt_with, ops_supervisor
+
+    alerts = [a for a in list(payload.get("alerts") or []) if isinstance(a, dict)]
+    if not any(_dealt_with_id(a) for a in alerts):
+        return payload
+    try:
+        dealt = court_ws_dealt_with.dealt_ids()
+    except Exception as exc:
+        log.warning("dealt-with list unreadable: %s", type(exc).__name__)
+        return payload
+    left = [a for a in alerts if _dealt_with_id(a) not in dealt]
+    if len(left) == len(alerts):
+        return payload
+    return {**payload, "alerts": left, "overall_severity": ops_supervisor._overall_severity(left)}
+
+
+def open_finding(finding: str, path: Path | None = None) -> bool:
+    try:
+        payload = json.loads((path or snapshot_path()).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    alerts = payload.get("alerts") if isinstance(payload, dict) else None
+    return bool(finding) and any(_dealt_with_id(a) == finding for a in alerts or [] if isinstance(a, dict))
+
+
 def _alert(raw: dict) -> dict:
     severity = str(raw.get("severity") or "info").lower()
     category = str(raw.get("category") or "health").lower()
@@ -47,6 +82,7 @@ def _alert(raw: dict) -> dict:
         "next_action": scrub_paths(str(raw.get("next_action") or "").strip()),
         "kind": str(raw.get("kind") or "state"),
         "age_minutes": _age_minutes(raw.get("metrics")),
+        "dealt_with_id": _dealt_with_id(raw),
     }
 
 
@@ -86,4 +122,6 @@ def load(path: Path | None = None, *, now: dt.datetime | None = None) -> dict:
         payload = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         payload = None
+    if isinstance(payload, dict):
+        payload = _without_dealt(payload)
     return reduce_snapshot(payload, now=now or dt.datetime.now(dt.timezone.utc))

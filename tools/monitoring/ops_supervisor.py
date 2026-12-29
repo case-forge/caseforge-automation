@@ -3034,7 +3034,10 @@ def _court_ws_signature_alerts(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                     f"The statement attached to an email sent to a court at {finding.get('sent_utc')} (UTC) is not signed "
                     f"({finding.get('reason')}), and no signed copy has been sent to that court since."
                 ),
-                next_action="Send the court the signed statement now, or confirm one has gone. This clears itself once a signed copy is emailed to the same court.",
+                next_action=(
+                    "Send the court the signed statement now. This clears by itself once a signed copy is emailed to the same court. "
+                    "If the signed copy went by post or through the portal, press Dealt with."
+                ),
                 metrics={"matter_id": finding.get("matter_id"), "sent_utc": finding.get("sent_utc"), "reason": finding.get("reason")},
             )
         )

@@ -124,8 +124,15 @@ export function ClientEditProvider({
   );
 
   const latestLoad = useRef("");
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   const load = useCallback(async (id: string) => {
-    if (!id) return;
+    if (!id || !mounted.current) return;
     latestLoad.current = id;
     setLoading(true);
     setError(null);
@@ -133,7 +140,8 @@ export function ClientEditProvider({
       const historyRes = await fetch(`/api/clients/edits?matter_id=${encodeURIComponent(id)}`);
       if (!historyRes.ok) throw new Error("Could not load the change history");
       const rows = await historyRes.json();
-      if (latestLoad.current === id) {
+
+      if (latestLoad.current === id && mounted.current) {
         setHistory(rows);
         onHistoryLoaded?.(rows);
       }

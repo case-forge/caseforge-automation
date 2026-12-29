@@ -32,6 +32,7 @@ TEMPLATE_FOR = {key: spec["template"] for key, spec in VARIANT_SPECS.items()}
 MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024
 LOA_DOCUMENT_TYPE = "LOA"
 ENVELOPE_WORDS = "Letter of Authority envelope "
+ENVELOPE_MADE = " is made and waiting for the client."
 _ENVELOPE_RE = re.compile(re.escape(ENVELOPE_WORDS) + r"([A-Za-z0-9_\-]+)")
 NEW, REUSE, REFUSE = "new", "reuse", "refuse"
 
@@ -168,11 +169,13 @@ def address_warning(ctx: Context) -> str:
 
 
 def _drafted(ctx: Context) -> dict[str, str]:
-    seen: dict[str, str] = {}
-    for e in reversed(active_events(ctx.matter_id)):
-        if e["step"] == "email" and e["status"] == "ok":
-            seen["Email"] = e["created_utc"][:16].replace("T", " ")
-    return seen
+    for e in active_events(ctx.matter_id):
+        if e["step"] != "email" or e["status"] != "ok":
+            continue
+        if ENVELOPE_MADE in str(e.get("summary") or ""):
+            return {}
+        return {"Email": e["created_utc"][:16].replace("T", " ")}
+    return {}
 
 
 def logged_envelope(ctx: Context) -> dict[str, str] | None:
@@ -332,7 +335,7 @@ def run(ctx: Context, *, variant: str = AUTO_VARIANT, by: str = "") -> dict[str,
     from onboarding import pipeline as pl
 
     pl.log_event(
-        ctx.matter_id, "email", "ok", f"{ENVELOPE_WORDS}{envelope_id} is made and waiting for the client.{ws_words}", by or "Case flow",
+        ctx.matter_id, "email", "ok", f"{ENVELOPE_WORDS}{envelope_id}{ENVELOPE_MADE}{ws_words}", by or "Case flow",
         "auto" if str(by or "").strip().lower() in ("", "auto") else "manual", instance=variant,
     )
     from onboarding.pipeline import board_email

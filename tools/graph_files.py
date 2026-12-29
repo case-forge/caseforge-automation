@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import contextvars
 import datetime as dt
 import hashlib
 import io
@@ -44,6 +46,7 @@ GRAPH_FILE_WRITE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 GRAPH_FILE_BLOCKED_METHODS = {"PATCH", "DELETE"}
 _SINGLE_MOVE = threading.local()
 _SINGLE_DELETE = threading.local()
+_MOVE_APPROVAL: contextvars.ContextVar[bool] = contextvars.ContextVar("graph_file_move_approval", default=False)
 MATTER_TREE_SEGMENTS = 4
 
 
@@ -115,7 +118,7 @@ def _extract_root_path(url: str) -> str:
     if marker not in url:
         return ""
     tail = url.split(marker, 1)[1]
-    for stop in (":/content", ":/children", "?", "#"):
+    for stop in (":/content", ":/children", ":/createUploadSession", "?", "#"):
         if stop in tail:
             tail = tail.split(stop, 1)[0]
     return urllib.parse.unquote(tail).strip("/")
@@ -360,10 +363,21 @@ def _nmo_cao_move_blocked_message(target: str) -> str:
 
 
 def _graph_file_move_approved() -> bool:
+    if _MOVE_APPROVAL.get():
+        return True
     return any(
         os.environ.get(name, "").strip().lower() in ("1", "true", "yes")
         for name in ("CASEFORGE_GRAPH_FILE_MOVE_APPROVED", "CASEFORGE_GRAPH_FILE_MOVE_APPROVED")
     )
+
+
+@contextlib.contextmanager
+def move_approved():
+    token = _MOVE_APPROVAL.set(True)
+    try:
+        yield
+    finally:
+        _MOVE_APPROVAL.reset(token)
 
 
 def _preflight_graph_file_call(url: str, method: str) -> None:
@@ -973,6 +987,15 @@ SIMPLE_UPLOAD_MAX_BYTES = 4 * 1024 * 1024
 LARGE_UPLOAD_CHUNK_BYTES = 10 * 1024 * 1024
 
 
+class GraphUploadError(urllib.error.HTTPError, RuntimeError):
+
+    def __init__(self, url: str, code: int, message: str) -> None:
+        super().__init__(url, int(code or 0), message, None, None)
+
+
+_CHUNK_RETRY_STATUSES = frozenset({408, 429})
+
+
 def _create_upload_session(drive_id: str, relative_path: str, conflict_behavior: str, access_token: str) -> str:
     url = item_url(drive_id, relative_path) + ":/createUploadSession"
     status, resp = _graph_post_json(
@@ -988,7 +1011,7 @@ def _create_upload_session(drive_id: str, relative_path: str, conflict_behavior:
         },
     )
     if status not in (200, 201):
-        raise RuntimeError(f"Graph createUploadSession failed ({status}): {resp.get('error', {}).get('message', resp)}")
+        raise GraphUploadError(url, status, f"Graph createUploadSession failed ({status}): {resp.get('error', {}).get('message', resp)}")
     return resp["uploadUrl"]
 
 
@@ -1025,11 +1048,22 @@ def _upload_large(
                         result = json.loads(raw) if raw else {}
                     last_exc = None
                     break
+                except urllib.error.HTTPError as exc:
+                    code = int(exc.code or 0)
+                    if 400 <= code < 500 and code not in _CHUNK_RETRY_STATUSES:
+                        raise GraphUploadError(
+                            item_url(drive_id, relative_path) + ":/content", code, f"Graph large-file chunk upload failed at byte {offset}: {exc}"
+                        ) from exc
+                    last_exc = exc
+                    time.sleep(min(2 ** attempt, 20))
                 except Exception as exc:
                     last_exc = exc
                     time.sleep(min(2 ** attempt, 20))
             if last_exc is not None:
-                raise RuntimeError(f"Graph large-file chunk upload failed at byte {offset}: {last_exc}")
+                code = int(getattr(last_exc, "code", 0) or 0)
+                raise GraphUploadError(
+                    item_url(drive_id, relative_path) + ":/content", code, f"Graph large-file chunk upload failed at byte {offset}: {last_exc}"
+                ) from last_exc
             offset += chunk_len
     _emit_graph_file_event(
         _graph_file_event(

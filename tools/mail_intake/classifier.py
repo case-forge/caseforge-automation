@@ -2755,31 +2755,9 @@ def _email_print_allowed_for_target(
 
 
 def _target_from_rows(matter_id: str, rows: Sequence[dict[str, Any]]) -> MatterTarget | None:
-    if not rows:
-        return None
-    first = rows[0]
-    target = MatterTarget(
-        matter_id=str(first.get("matter_id") or matter_id),
-        canonical_name=normalise_text(str(first.get("matter_name") or first.get("person_name") or matter_id)),
-        live_matter_folder=normalise_text(str(first.get("live_matter_folder") or "")),
-        client_id=str(first.get("primary_person_id") or "").strip(),
-    )
-    for row in rows:
-        for field_name in ("matter_name", "person_name", "alias_text", "party_name"):
-            value = normalise_text(str(row.get(field_name) or ""))
-            if value and is_matter_identity_alias(value):
-                target.aliases.add(value)
-        for field_name in ("email_primary", "party_email"):
-            value = normalise_text(str(row.get(field_name) or "")).lower()
-            if is_matter_specific_email(value):
-                target.emails.add(value)
-                if field_name == "party_email" and party_is_respondent(row):
-                    target.respondent_emails.add(value)
-        for field_name in ("company_reference", "ref_value", "ref_value_normalised"):
-            for match in CASE_REF_RE.finditer(str(row.get(field_name) or "")):
-                target.case_refs.add(match.group(0).upper())
-    target.aliases.add(target.canonical_name)
-    return target
+    from agents.email_print_archive import _matter_target_from_rows
+
+    return _matter_target_from_rows(matter_id, rows)
 
 
 @_timed("matter_match")
@@ -2916,8 +2894,20 @@ def _merge_matters_prefer_onedrive(
     sql_matters: Sequence[MatterTarget],
 ) -> list[MatterTarget]:
     merged = list(folder_matters)
-    by_name = {normalise_key(matter.canonical_name): matter for matter in merged if normalise_key(matter.canonical_name)}
+    folder_name_counts: dict[str, int] = {}
+    for matter in merged:
+        key = normalise_key(matter.canonical_name)
+        if key:
+            folder_name_counts[key] = folder_name_counts.get(key, 0) + 1
+    by_name = {
+        normalise_key(matter.canonical_name): matter
+        for matter in merged
+        if normalise_key(matter.canonical_name) and folder_name_counts[normalise_key(matter.canonical_name)] == 1
+    }
     by_path = {normalise_graph_path(matter.live_matter_folder).lower(): matter for matter in merged if matter.live_matter_folder}
+    claimed_by_path = {
+        id(by_path[key]) for key in (normalise_graph_path(m.live_matter_folder).lower() for m in sql_matters if m.live_matter_folder) if key in by_path
+    }
     sql_name_counts: dict[str, int] = {}
     for sql_matter in sql_matters:
         name_key = normalise_key(sql_matter.canonical_name)
@@ -2929,6 +2919,8 @@ def _merge_matters_prefer_onedrive(
         target = by_path.get(path_key) if path_key else None
         if target is None and name_key and sql_name_counts.get(name_key, 0) == 1:
             target = by_name.get(name_key)
+            if target is not None and id(target) in claimed_by_path:
+                target = None
         if target is None:
             merged.append(sql_matter)
             continue

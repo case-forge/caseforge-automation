@@ -333,6 +333,10 @@ class Handler(BaseHTTPRequestHandler):
             REPORT_SLOTS.release()
         return self._json(HTTPStatus.OK if ok else HTTPStatus.SERVICE_UNAVAILABLE, {"ok": ok}, route)
 
+    def _refuse_submit(self, status: HTTPStatus) -> None:
+        self.limiter.hit("refused", self._client())
+        return self._json(status, {"ok": False}, "submit")
+
     def _submit(self, token: str) -> None:
         route = "submit"
         self.close_connection = True
@@ -344,22 +348,22 @@ class Handler(BaseHTTPRequestHandler):
         ctype = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
         length_text = self.headers.get("Content-Length", "")
         if ctype != "application/json" or not re.fullmatch(r"[0-9]{1,7}", length_text):
-            return self._json(HTTPStatus.BAD_REQUEST, {"ok": False}, route)
+            return self._refuse_submit(HTTPStatus.BAD_REQUEST)
         length = int(length_text)
         if length > BODY_MAX:
-            return self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"ok": False}, route)
+            return self._refuse_submit(HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
         raw = self.rfile.read(length)
         if len(raw) != length:
-            return self._json(HTTPStatus.BAD_REQUEST, {"ok": False}, route)
+            return self._refuse_submit(HTTPStatus.BAD_REQUEST)
         try:
             body = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, ValueError, RecursionError):
-            return self._json(HTTPStatus.BAD_REQUEST, {"ok": False}, route)
+            return self._refuse_submit(HTTPStatus.BAD_REQUEST)
         try:
             payload = rules.validate_submission(store.clean_doc(link["snapshot"]), body)
         except rules.Refused as exc:
             status = HTTPStatus.UNPROCESSABLE_ENTITY if exc.code == "locked" else HTTPStatus.BAD_REQUEST
-            return self._json(status, {"ok": False}, route)
+            return self._refuse_submit(status)
         now = dt.datetime.now(dt.timezone.utc)
         payload["date"], payload["time"] = _london(now)
         if len(json.dumps(payload, ensure_ascii=False).encode("utf-8")) > store.SUBMISSION_MAX_BYTES:
