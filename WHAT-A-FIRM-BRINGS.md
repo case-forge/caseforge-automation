@@ -9,6 +9,23 @@ your own accounts as well (section 5).
 Names in `{{DOUBLE_BRACES}}` are blanks the code fills. Keep each one spelt exactly as shown. The words around them
 are yours.
 
+## Where it goes
+
+Keep it all in one private folder, your firm pack, and name that folder in `CASEFORGE_FIRM_PACK`:
+
+```
+my-firm/
+  profile/firm.yaml                  copy firm.example.yaml
+  profile/form-answers.json          copy form-answers.example.json
+  profile/statement-wording.json     copy statement-wording.example.json
+  templates/                         your letters, emails and orders
+  context/email-routing-rules.json   who your emails come from
+  runtime-data/nudge-rules.json      when to chase, and what to say
+```
+
+Apart from `firm.yaml`, anything missing falls back to the example in this repository. Back the folder up, and never commit
+it to a public repository.
+
 ## 1. Decisions to make first
 
 | Decision | Why the code needs it |
