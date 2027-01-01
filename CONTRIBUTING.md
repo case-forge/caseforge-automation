@@ -8,7 +8,7 @@ The project is licensed under FSL-1.1-MIT (see `LICENSE`). By sending a pull req
 
 - Bugs: say what you ran, what you expected and what happened. Include the command and the error, not a screenshot of it.
 - Never include client data, real names, addresses, case numbers, email content or secrets in an issue, a pull request, a test or a log, even redacted by hand. Use the synthetic firm in `profile/firm.example.yaml` and made-up people.
-- Security problems go by email, not as issues. See [SECURITY.md](SECURITY.md).
+- Report security problems privately, not as issues. See [SECURITY.md](SECURITY.md).
 
 ## Pull requests
 
