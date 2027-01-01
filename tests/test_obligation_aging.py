@@ -33,7 +33,7 @@ def test_modelled_bank_holidays_all_fall_on_weekdays():
     assert oa.is_working_day(dt.date(2026, 8, 31)) is False
 
 
-def test_bank_holidays_are_refreshed_at_least_a_year_ahead():
+def test_bank_holidays_reach_at_least_a_year_ahead():
     current_year = dt.datetime.now(dt.timezone.utc).year
     assert max(d.year for d in oa.BANK_HOLIDAYS) >= current_year + 1
 

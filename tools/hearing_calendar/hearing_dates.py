@@ -298,6 +298,9 @@ def short_date(day: dt.date) -> str:
 _YEAR_FIRST_HEARING = re.compile(r"^\s*(?:\d{1,3}\.\s+)?(\d{4}|\d{2})\.(\d{1,2})\.(\d{1,2})(?:-[A-Za-z]{2,12}){0,3}[-.]hearing(?=[-\s_]|$)(.*)$", re.I | re.S)
 
 
+_YEAR_FIRST_SINCE = 2026
+
+
 def year_first_start(name: str, today: dt.date | None = None) -> tuple[dt.date, str] | None:
     found = _YEAR_FIRST_HEARING.match(str(name or ""))
     if not found:
@@ -312,6 +315,8 @@ def year_first_start(name: str, today: dt.date | None = None) -> tuple[dt.date, 
         try:
             day_first = dt.date(last + 2000, month, first)
         except ValueError:
+            return year_first, rest
+        if year_first.year >= _YEAR_FIRST_SINCE and day_first.year > _YEAR_FIRST_SINCE:
             return year_first, rest
         from london_time import london_today
 

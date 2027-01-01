@@ -156,7 +156,7 @@
   },
   {
    "date": "2023-05-08",
-   "title": "Bank holiday for the coronation of King Jordan III"
+   "title": "Bank holiday for the coronation of King Charles III"
   },
   {
    "date": "2023-05-29",
@@ -332,6 +332,38 @@
   },
   {
    "date": "2028-12-26",
+   "title": "Boxing Day"
+  },
+  {
+   "date": "2029-01-01",
+   "title": "New Year’s Day"
+  },
+  {
+   "date": "2029-03-30",
+   "title": "Good Friday"
+  },
+  {
+   "date": "2029-04-02",
+   "title": "Easter Monday"
+  },
+  {
+   "date": "2029-05-07",
+   "title": "Early May bank holiday"
+  },
+  {
+   "date": "2029-05-28",
+   "title": "Spring bank holiday"
+  },
+  {
+   "date": "2029-08-27",
+   "title": "Summer bank holiday"
+  },
+  {
+   "date": "2029-12-25",
+   "title": "Christmas Day"
+  },
+  {
+   "date": "2029-12-26",
    "title": "Boxing Day"
   }
  ]
