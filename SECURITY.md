@@ -4,7 +4,7 @@ This software handles family-law casework, much of it for survivors of domestic 
 
 ## Reporting a vulnerability
 
-Email **security@caseforge.uk** with:
+[Report it on GitHub](https://github.com/case-forge/caseforge-automation/security/advisories/new), where only you and CaseForge can see it, or use the [contact form](https://caseforge.uk/contact/?type=bug) and choose "Bug or security report". Say:
 
 - what you found and where (a file and line, or the behaviour you saw);
 - the steps to reproduce it;

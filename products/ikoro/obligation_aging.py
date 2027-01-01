@@ -43,6 +43,14 @@ BANK_HOLIDAYS: set[dt.date] = {
     dt.date(2027, 8, 30),
     dt.date(2027, 12, 27),
     dt.date(2027, 12, 28),
+    dt.date(2028, 1, 3),
+    dt.date(2028, 4, 14),
+    dt.date(2028, 4, 17),
+    dt.date(2028, 5, 1),
+    dt.date(2028, 5, 29),
+    dt.date(2028, 8, 28),
+    dt.date(2028, 12, 25),
+    dt.date(2028, 12, 26),
 }
 
 _NONE_TOKENS = {"", "none", "n/a", "na", "tbc", "-", "unknown", "no order", "none yet"}
