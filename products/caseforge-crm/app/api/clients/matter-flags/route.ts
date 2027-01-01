@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { hubIdentityHeaders } from "@/lib/hubProxy";
+import { asText, hubIdentityHeaders, readJsonObject } from "@/lib/hubProxy";
 import { stubFlagKinds, stubListFlags, stubSetFlag } from "@/lib/stub";
 import { stubFlagReasons } from "@/lib/stubFlagReasons";
 import { stubUserFor } from "@/lib/stubUser";
@@ -80,21 +80,10 @@ export async function POST(request: NextRequest): Promise<Response> {
     return rejection;
   }
 
-  let payload: {
-    matter_id?: string;
-    flag_name?: string;
-    is_set?: boolean;
-    reason?: string;
-    only_if_reason?: string;
-    scope?: string;
-  };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
-  const matterId = (payload.matter_id ?? "").trim();
-  const flagName = (payload.flag_name ?? "").trim();
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
+  const matterId = asText(payload.matter_id);
+  const flagName = asText(payload.flag_name);
   const setBy = editorFor(remoteUser);
   const reason = typeof payload.reason === "string" ? payload.reason.trim().slice(0, 200) : "";
   const onlyIfReason = typeof payload.only_if_reason === "string" ? payload.only_if_reason.trim().slice(0, 200) : "";

@@ -1,7 +1,6 @@
 
-import { nextDockSeq } from "./demoDock";
+import { nextMinimisedSeq } from "./minimisedTabs";
 import { clampBox, sameBox } from "./windowFit";
-import type { DockSide, DockSlot } from "./demoDock";
 
 export interface DemoWindow {
   id: string;
@@ -12,24 +11,20 @@ export interface DemoWindow {
   h: number;
   open: boolean;
   minimised: boolean;
-  maximised: boolean;
 
-  side: DockSide;
-  slot: DockSlot;
-  dockSeq: number;
-
-  snapPrev: { x: number; y: number; w: number; h: number } | null;
+  minimisedSeq: number;
 
   z: number;
 }
 
-export const DEMO_WINDOWS = ["demo", "inbox", "email", "explorer", "caseflow"] as const;
+export const DEMO_WINDOWS = ["demo", "inbox", "email", "next", "explorer", "caseflow"] as const;
 export type DemoWindowId = (typeof DEMO_WINDOWS)[number];
 
 export const WINDOW_TITLES: Record<DemoWindowId, string> = {
   demo: "Demo",
   inbox: "Inbox",
   email: "Email",
+  next: "Next",
   explorer: "Explorer",
   caseflow: "Case flow",
 };
@@ -45,10 +40,12 @@ export function startingBox(id: DemoWindowId, vp: Viewport) {
   const usable = Math.max(MIN_H * 2, bottom - top);
   const colW = Math.max(MIN_W, Math.floor((vp.w - 48) / 3));
   const rowH = Math.floor(usable / 2) - 8;
+  const nextH = Math.max(MIN_H, Math.min(240, Math.floor(usable * 0.36)));
   const boxes: Record<DemoWindowId, { x: number; y: number; w: number; h: number }> = {
     demo: { x: 16, y: top, w: colW, h: Math.min(rowH, 300) },
     inbox: { x: 16, y: top + Math.min(rowH, 300) + 12, w: colW, h: Math.max(MIN_H, usable - Math.min(rowH, 300) - 12) },
-    email: { x: 24 + colW, y: top, w: colW, h: usable },
+    email: { x: 24 + colW, y: top, w: colW, h: usable - nextH - 12 },
+    next: { x: 24 + colW, y: top + usable - nextH, w: colW, h: nextH },
     explorer: { x: 32 + colW * 2, y: top, w: Math.max(MIN_W, vp.w - colW * 2 - 48), h: Math.floor(usable * 0.58) },
     caseflow: { x: 32 + colW * 2, y: top + Math.floor(usable * 0.58) + 12, w: Math.max(MIN_W, vp.w - colW * 2 - 48), h: Math.max(MIN_H, Math.floor(usable * 0.42) - 12) },
   };
@@ -62,11 +59,7 @@ export function initialWindows(vp: Viewport): DemoWindow[] {
     ...startingBox(id, vp),
     open: false,
     minimised: false,
-    maximised: false,
-    side: "left",
-    slot: "top",
-    dockSeq: 0,
-    snapPrev: null,
+    minimisedSeq: 0,
     z: index + 1,
   }));
 }
@@ -87,8 +80,7 @@ export function shiftForBanner(list: DemoWindow[], delta: number, viewport: View
   if (delta === 0) return list;
   const floor = viewport.h - 8;
   return list.map((w) => {
-    if (w.maximised) return w;
-    const y = w.y + delta;
+    const y = Math.min(w.y + delta, floor - MIN_H);
     const h = Math.max(MIN_H, Math.min(w.h, floor - y));
     return { ...w, y, h };
   });
@@ -98,9 +90,9 @@ export function toggleAll(list: DemoWindow[]): DemoWindow[] {
   return list.some((w) => w.open && !w.minimised) ? list.map((w) => ({ ...w, open: false })) : openAll(list);
 }
 
-export function dockWindow(list: DemoWindow[], id: string, place?: { side: DockSide; slot: DockSlot }): DemoWindow[] {
-  const seq = nextDockSeq();
-  return list.map((w) => (w.id === id ? { ...w, ...place, minimised: true, dockSeq: seq } : w));
+export function minimiseWindow(list: DemoWindow[], id: string): DemoWindow[] {
+  const seq = nextMinimisedSeq();
+  return list.map((w) => (w.id === id ? { ...w, minimised: true, minimisedSeq: seq } : w));
 }
 
 export function focusWindow(list: DemoWindow[], id: string): DemoWindow[] {
@@ -179,9 +171,7 @@ export const demoWindows = {
   shift: (delta: number) => set(fitWindows(shiftForBanner(state, delta, vp()), vp())),
   focus: (id: string) => set(focusWindow(state, id)),
   patch: (id: string, patch: Partial<DemoWindow>) => set(patchWindow(state, id, patch)),
-  minimise: (id: string) => set(dockWindow(state, id)),
-
-  dock: (id: string, side: DockSide, slot: DockSlot) => set(dockWindow(state, id, { side, slot })),
+  minimise: (id: string) => set(minimiseWindow(state, id)),
   restore: (id: string) => set(focusWindow(patchWindow(state, id, { minimised: false }), id)),
   close: (id: string) => set(patchWindow(state, id, { open: false })),
 };

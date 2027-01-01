@@ -121,6 +121,47 @@ def plain_snapshot(local: Path, identity: Path | None) -> Path:
     return backup_crypto.decrypt_file(local, identity, local.with_name(local.name[: -len(AGE_SUFFIX)]))
 
 
+def remove_copy(path: Path, what: str) -> None:
+    "Delete one of this run's own copies and say so. A copy that will not go is said out loud, never passed over."
+    try:
+        size = path.stat().st_size
+        path.unlink()
+    except FileNotFoundError:
+        return
+    except OSError as exc:
+        print(f"[WARNING] could not delete the {what} at {path}: {exc}. Delete it by hand: it holds client text.")
+        return
+    print(f"[clean] deleted the {what} at {path} ({size / 1e6:.1f} MB)")
+
+
+def restore_and_clean(qdrant: str, collection: str, local: Path, identity: Path | None, *, keep: bool, fetched: bool) -> int:
+    "Decrypt if needed and upload ``local``: 0 once Qdrant has confirmed it, else the exit code. No decrypted copy is"
+    decrypted = local.with_name(local.name[: -len(AGE_SUFFIX)]) if is_encrypted(local.name) else None
+    try:
+        try:
+            upload = plain_snapshot(local, identity)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            print(f"[fail] could not decrypt {local.name}: {exc}")
+            return 4
+        if upload != local:
+            print(f"[decrypt] {upload.stat().st_size / 1e6:.1f} MB decrypted to {upload}")
+        print("[restore] uploading into the live instance ...")
+        ok, detail = upload_snapshot(qdrant, collection, upload, max_time=1800)
+    finally:
+        if decrypted is not None:
+            remove_copy(decrypted, "decrypted copy")
+    if not ok:
+        print(f"[fail] {detail}")
+        print(f"[keep] the download is still at {local}")
+        return 4
+    print(f"[restore] qdrant said: {detail}")
+    if keep or not fetched:
+        print(f"[keep] the download is still at {local}")
+    else:
+        remove_copy(local, "download")
+    return 0
+
+
 def newest_snapshot(items: list[dict]) -> dict | None:
     "Newest snapshot BY EMBEDDED DATE. See the module docstring for why."
     dated = [i for i in items if SNAPSHOT_DATE_RE.search(i.get("name", ""))]
@@ -202,6 +243,8 @@ def main() -> int:
                          "(use this instead of --qdrant-config, e.g. --container caseforge-qdrant)")
     ap.add_argument("--identity", type=Path, default=None,
                     help="age private key file, needed to restore an encrypted (.snapshot.age) backup")
+    ap.add_argument("--keep", action="store_true",
+                    help="keep the downloaded snapshot after a restore that worked (the decrypted copy always goes)")
     ap.add_argument("--dest-dir", default=None,
                     help="where to stage the download; defaults to <luks-mount>/restore")
     args = ap.parse_args()
@@ -277,27 +320,17 @@ def main() -> int:
     print(f"[ok] {free/1e9:.1f} GB free, need ~{need/1e9:.1f} GB")
 
     local = dest_dir / latest["name"]
-    if local.exists() and local.stat().st_size == latest.get("size"):
+    fetched = not (local.exists() and local.stat().st_size == latest.get("size"))
+    if not fetched:
         print(f"[download] already present at {local}")
     else:
         print(f"[download] fetching to {local} ...")
         graph_files.download(f"{folder}/{latest['name']}", local)
     print(f"[download] {local.stat().st_size / 1e6:.1f} MB on disk")
 
-    try:
-        upload = plain_snapshot(local, args.identity)
-    except (ValueError, OSError, subprocess.SubprocessError) as exc:
-        print(f"[fail] could not decrypt {local.name}: {exc}")
-        return 4
-    if upload != local:
-        print(f"[decrypt] {upload.stat().st_size / 1e6:.1f} MB decrypted to {upload}")
-
-    print("[restore] uploading into the live instance ...")
-    ok, detail = upload_snapshot(qdrant, args.collection, upload, max_time=1800)
-    if not ok:
-        print(f"[fail] {detail}")
-        return 4
-    print(f"[restore] qdrant said: {detail}")
+    code = restore_and_clean(qdrant, args.collection, local, args.identity, keep=args.keep, fetched=fetched)
+    if code:
+        return code
 
     try:
         after = collection_state(qdrant, args.collection)

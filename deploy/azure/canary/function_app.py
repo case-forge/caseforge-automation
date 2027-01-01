@@ -61,6 +61,18 @@ def _send_telegram(text: str) -> bool:
         return False
 
 
+def _probe(rule: dict[str, Any]) -> bool:
+    url = _env(str(rule.get("probe_env", "")))
+    if not url.startswith("https://"):
+        return False
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "CaseForge-canary/1.0"}), timeout=10) as resp:
+            return resp.status == 200
+    except Exception as exc:
+        logging.warning("canary probe: no answer (%s)", type(exc).__name__)
+        return False
+
+
 @app.route(route="beat", methods=["POST"])
 def beat(req: func.HttpRequest) -> func.HttpResponse:
     raw = req.get_body()
@@ -85,7 +97,12 @@ def watch(timer: func.TimerRequest) -> None:
     table = _table()
     for source, rule in (canary.load_policy().get("sources") or {}).items():
         try:
-            row, alert = canary.step(source, rule, _row(table, source), _now())
+            seen = _row(table, source)
+            if rule.get("probe_env") and _probe(rule):
+                beat_fields = canary.record_beat({}, rule, _now())
+                seen = {**(seen or {}), **beat_fields}
+                table.upsert_entity({"PartitionKey": PARTITION, "RowKey": source, **beat_fields}, mode=UpdateMode.MERGE)
+            row, alert = canary.step(source, rule, seen, _now())
             if alert is not None and _send_telegram(canary.format_alert(alert)):
                 row["pending_alert"] = ""
             entity = {"PartitionKey": PARTITION, "RowKey": source, **{k: row.get(k, "") for k in canary.STATE_FIELDS}}

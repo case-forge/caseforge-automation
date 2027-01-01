@@ -7,7 +7,7 @@ const css = read("../app/globals.css");
 const board = read("../app/statusboard.css");
 
 describe("the Details tab's markers show the value alone", () => {
-  for (const file of ["MatterMarkers", "MatterMilestones", "LegalAidSection", "LexcelLetters"]) {
+  for (const file of ["MatterMarkers", "MatterMilestones", "LegalAidSection", "AccreditationLetters"]) {
     it(`${file} draws no tick box, only a green value or Not recorded`, () => {
       const src = read(`../components/${file}.tsx`);
       expect(src).not.toContain("matter-marker-box");

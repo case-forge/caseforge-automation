@@ -9,10 +9,26 @@ import re
 import socket
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from healthchecks_ping import ping as _ping
+
+
+STARTING_WAIT_SECONDS = 90
+STARTING_POLL_SECONDS = 10
+
+
+def settled_container_status(name: str) -> dict:
+    "``container_status``, asked again while the container is only just starting."
+    status = container_status(name)
+    for _ in range(STARTING_WAIT_SECONDS // STARTING_POLL_SECONDS):
+        if status["detail"] != "status=running health=starting":
+            break
+        time.sleep(STARTING_POLL_SECONDS)
+        status = container_status(name)
+    return status
 
 
 def container_status(name: str) -> dict:
@@ -62,7 +78,7 @@ def run(containers: list[str], hostname: str | None = None) -> dict:
             name = name[len("unit:"):]
             status = unit_status(name)
         else:
-            status = container_status(name)
+            status = settled_container_status(name)
         slug = f"container-{hostname}-" + re.sub(r"[^A-Za-z0-9_-]+", "-", name)
         ok = _ping(base, slug, fail=not status["healthy"], message=status["detail"])
         result["containers"][name] = {**status, "pinged_ok": ok}

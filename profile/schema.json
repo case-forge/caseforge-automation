@@ -211,6 +211,10 @@
         "export_board": {
           "description": "The referral partner's status (export) board. Optional.",
           "$ref": "#/$defs/domain"
+        },
+        "rescue": {
+          "description": "The rescue page (deploy/cloudflare/rescue), hosted away from the server. Optional.",
+          "$ref": "#/$defs/domain"
         }
       }
     },
@@ -370,6 +374,16 @@
           ]
         }
       }
+    },
+    "hosting_panel_name": {
+      "description": "The company the server is rented from, as the rescue page names it. Optional.",
+      "type": "string",
+      "minLength": 1
+    },
+    "hosting_panel_url": {
+      "description": "Its control panel, which the rescue page can ask to restart a frozen server. Optional.",
+      "type": "string",
+      "pattern": "^https://[A-Za-z0-9.-]+$"
     },
     "firm_initials": {
       "description": "The firm's initials as running text and labels print them (a reference prefix, a calendar's name). Optional.",

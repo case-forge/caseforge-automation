@@ -52,9 +52,10 @@ async function start(): Promise<GameParts> {
   holder.id = "demoGameHolder";
   holder.className = "demo-game";
   holder.hidden = true;
-  for (const el of Array.from(app.querySelectorAll<HTMLElement>("[data-window]"))) {
+
+  const next = document.importNode(doc.querySelector('[data-window="next"]')!, true) as HTMLElement;
+  for (const el of [...Array.from(app.querySelectorAll<HTMLElement>("[data-window]")), next]) {
     const name = el.dataset.window!;
-    if (name === "tutorial") continue;
     parts.set(name, el);
     holder.appendChild(el);
 
@@ -73,7 +74,7 @@ async function start(): Promise<GameParts> {
   overlays.appendChild(app);
 
   for (const el of Array.from(doc.body.children)) {
-    if (el.matches(".app") || el.tagName === "SCRIPT") continue;
+    if (el.matches(".app, [data-window]") || el.tagName === "SCRIPT") continue;
     overlays.appendChild(document.importNode(el, true));
   }
   document.body.append(holder, overlays);

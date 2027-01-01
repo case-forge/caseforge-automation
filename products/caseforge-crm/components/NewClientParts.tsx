@@ -4,12 +4,7 @@ import { cleanPhone, EMAIL_MAX, NAME_MAX, previewSections, validEmail, validMidd
 
 export type Category = { key: string; label: string };
 
-export interface DemoReferral {
-  onAuto: () => void;
-  onManual: () => void;
-}
-
-export function NewClientChoice({ onEmail, onManual, onMissing, onCancel, demo }: { onEmail: () => void; onManual: () => void; onMissing: () => void; onCancel: () => void; demo?: DemoReferral }) {
+export function NewClientChoice({ onEmail, onManual, onMissing, onCancel }: { onEmail: () => void; onManual: () => void; onMissing: () => void; onCancel: () => void }) {
   return (
     <div className="new-client-choice">
       <p className="new-client-note new-client-choice-note">How do you want to add the client?</p>
@@ -17,8 +12,6 @@ export function NewClientChoice({ onEmail, onManual, onMissing, onCancel, demo }
         <button type="button" className="cf-btn cf-btn--primary" onClick={onEmail}>Add client by email</button>
         <button type="button" className="cf-btn cf-btn--primary" onClick={onManual}>Add client manually</button>
         <button type="button" className="cf-btn cf-btn--primary" onClick={onMissing}>Add missing client</button>
-        {demo && <button type="button" className="cf-btn cf-btn--primary" onClick={demo.onAuto}>Add auto referral (demo)</button>}
-        {demo && <button type="button" className="cf-btn cf-btn--primary" onClick={demo.onManual}>Add manual referral (demo)</button>}
         <button type="button" className="cf-btn cf-btn--flush dialog-button--quiet" onClick={onCancel}>Cancel</button>
       </div>
     </div>

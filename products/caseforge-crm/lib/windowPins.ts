@@ -20,7 +20,7 @@ export function bringForward(behind: ReadonlySet<string>, id: string): Set<strin
   return next;
 }
 
-export type Request = "move" | "resize" | "snap" | "dock" | "pull-off";
+export type Request = "move" | "resize";
 
 export function allows(pinned: boolean, request: Request): boolean {
   void request;

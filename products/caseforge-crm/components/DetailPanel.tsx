@@ -78,7 +78,7 @@ import { CaseReviewTab } from "./CaseReviewTab";
 import { AuditFolderView } from "./AuditFolderView";
 import { PortalTab } from "./PortalTab";
 import { ScannerTab } from "./ScannerTab";
-import { LexcelLetters } from "./LexcelLetters";
+import { AccreditationLetters } from "./AccreditationLetters";
 import { RemoveBillingButton } from "./RemoveBillingButton";
 import { RemovedBillingItems } from "./RemovedBillingItems";
 import { HeaderFlagToggles, type FlagKinds } from "./HeaderFlagToggles";
@@ -1162,7 +1162,7 @@ function DetailPanelBody({
               {matterId && (
                 <>
                   <h3 className="detail-section-title">Lexcel</h3>
-                  <LexcelLetters key={`lexcel-${matterId}`} matterId={matterId} />
+                  <AccreditationLetters key={`lexcel-${matterId}`} matterId={matterId} />
                 </>
               )}
             </>

@@ -56,6 +56,15 @@ def _drafts() -> list[dict[str, Any]]:
     return list(mailbox_drafts.list_drafts().get("items") or [])
 
 
+def _check(draft: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "to_finish": list(draft.get("to_finish") or []),
+        "unread": list(draft.get("unread") or []),
+        "checking": bool(draft.get("checking")),
+        "marked": bool(draft.get("marked")),
+    }
+
+
 def _intake(db_path: Any) -> list[dict[str, Any]]:
     from vergil import intake_tray
 
@@ -235,6 +244,20 @@ def _tile_rows(db_path: Any, hidden: set[str]) -> dict[str, list[dict[str, Any]]
 
 
 
+def _add_checks(tiles: dict[str, list[dict[str, Any]]]) -> None:
+    rows = [r for rows in tiles.values() for r in rows if (r.get("link") or {}).get("kind") == "draft"]
+    if not rows:
+        return
+    try:
+        checks = {_https(d.get("web_link")): _check(d) for d in _drafts()}
+    except Exception as exc:
+        log.warning("today board draft checks failed: %s", type(exc).__name__)
+        return
+    for row in rows:
+        if row["link"].get("url") in checks:
+            row["check"] = checks[row["link"]["url"]]
+
+
 def _section(key: str, build: Callable[[], list[dict[str, Any]]]) -> dict[str, Any]:
     try:
         items = build()
@@ -274,6 +297,7 @@ def board(*, now: dt.datetime | None = None, db_path: Any = None) -> dict[str, A
                 "scheduled_utc": str(d.get("scheduled_utc") or ""),
                 "human_touched": bool(d.get("scheduled_utc")),
                 "web_link": _https(d.get("web_link")),
+                "check": _check(d),
             }
             for d in rows
         ]
@@ -312,6 +336,7 @@ def board(*, now: dt.datetime | None = None, db_path: Any = None) -> dict[str, A
             cache["tiles"] = {k: [r for r in v if visible(r["matter_id"])] for k, v in rows.items()}
             taken = {str(r["matter_id"]) for v in cache["tiles"].values() for r in v}
             cache["tiles"]["email"] = cache["tiles"].get("email", []) + new_intakes(taken)
+            _add_checks(cache["tiles"])
         return cache["tiles"]
 
     def unheld_drafts() -> list[dict[str, Any]]:

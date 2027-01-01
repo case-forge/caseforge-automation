@@ -313,8 +313,12 @@ def markers(matter_id: str, *, ctx: Context | None = None, db_path: str | Path |
         return hit[1]
     out: dict[str, Any] = {"matter_id": key}
     pending: list[str] = []
+    linkless: dict[str, dict[str, str]] = {}
     for name in NAMES:
         row = _stored(key, name, db_path)
+        if row and name in _FINDERS and not str(row["web_url"]).startswith("https://"):
+            linkless[name] = marker("received", row["date"])
+            row = None
         if row and _due_for_check(row):
             if _item_gone(row):
                 _forget(key, name, db_path)
@@ -332,13 +336,13 @@ def markers(matter_id: str, *, ctx: Context | None = None, db_path: str | Path |
         out["matter_id"] = ctx.matter_id
         if not ctx.folder_path or not ctx.surname:
             for name in pending:
-                out[name] = marker("unsearchable", reason=NO_FOLDER)
+                out[name] = linkless.get(name) or marker("unsearchable", reason=NO_FOLDER)
         else:
             _prefetch(ctx, pending)
             with ThreadPoolExecutor(max_workers=3) as pool:
                 results = list(pool.map(lambda name: _read(name, ctx), pending))
             for name, (view, item) in zip(pending, results):
-                out[name] = view
+                out[name] = view if view["status"] == "received" else linkless.get(name, view)
                 if view["status"] == "received" and item is not None:
                     _remember(key, name, view, item, db_path)
     _note_referral_check(key, out.get("intro"), db_path)

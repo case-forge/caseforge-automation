@@ -25,8 +25,7 @@ def _is_draft_filename(name: str) -> bool:
     return bool(_DRAFT_RE.search(_DRAFT_SEPARATOR_RE.sub(" ", name)))
 
 
-def clean_text(value: Any) -> str:
-    return str(value or "").strip()
+from text_clean import strip_text as clean_text
 
 
 def _is_sos_filename(name: str) -> bool:

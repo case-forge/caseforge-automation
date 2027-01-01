@@ -131,13 +131,24 @@ def render(first_name: str, wording_: dict[str, Any]) -> str:
 
 def page_link(mail: Any, client_email: str, token_hash: str | tuple[str, ...]) -> str:
     wanted = {token_hash} if isinstance(token_hash, str) else set(token_hash)
-    rows = mail.graph(
-        "GET", mail.mailbox_path("/mailFolders/sentitems/messages"),
-        params={"$top": "100", "$orderby": "sentDateTime desc", "$select": "toRecipients,body"},
-    ).get("value", [])
+    newest = {"$top": "100", "$orderby": "sentDateTime desc", "$select": "toRecipients,body"}
+    found = _link_in(_sent(mail, newest), client_email, wanted)
+    if found or not _ADDRESS_RE.fullmatch(client_email.strip()):
+        return found
+    return _link_in(_sent(mail, {"$top": "100", "$search": f'"to:{client_email.strip()}"', "$select": "toRecipients,body"}), client_email, wanted)
+
+
+_ADDRESS_RE = re.compile(r"[A-Za-z0-9._%+'\-]+@[A-Za-z0-9.\-]+")
+
+
+def _sent(mail: Any, params: dict[str, str]) -> list[dict[str, Any]]:
+    return mail.graph("GET", mail.mailbox_path("/mailFolders/sentitems/messages"), params=params).get("value", [])
+
+
+def _link_in(rows: list[dict[str, Any]], client_email: str, wanted: set[str]) -> str:
     for row in rows:
         to = [str(r.get("emailAddress", {}).get("address") or "").lower() for r in row.get("toRecipients", [])]
-        if client_email.lower() not in to:
+        if client_email.strip().lower() not in to:
             continue
         for token in re.findall(re.escape(store_base()) + r"([A-Za-z0-9_\-]{16,})", str((row.get("body") or {}).get("content") or "")):
             if store.hash_token(token) in wanted:

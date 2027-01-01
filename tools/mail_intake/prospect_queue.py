@@ -17,6 +17,7 @@ for _p in (REPO_ROOT / "tools", REPO_ROOT / "tools" / "mail_intake"):
 from email_sorter_common import (
     BULK_SENDER_PATTERNS,
     CHAMBERS_DOMAINS,
+    FIRM_MAIL_DOMAINS,
     COURT_DOMAINS,
     REFERRALPARTNER_ADDRESSES,
     PROCESS_SERVER_DOMAINS,
@@ -37,7 +38,7 @@ DEFAULT_WINDOW_DAYS = 14
 DEFAULT_STATE_SUBPATH = Path("telemetry") / "prospect-queue"
 STATE_FILENAME = "state.jsonl"
 
-FIRM_DOMAINS = ("example.org",)
+FIRM_DOMAINS = FIRM_MAIL_DOMAINS
 INVOICE_NOTIFICATION_DOMAINS = ("notification.intuit.com",)
 IGNORED_ADDRESSES = frozenset(str(a).lower() for a in REFERRALPARTNER_ADDRESSES)
 IGNORED_DOMAINS = frozenset(

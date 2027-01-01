@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import ops_db
 
@@ -81,6 +82,27 @@ def repeat_referrals(rows: list[dict[str, str]]) -> set[str]:
             out.add(str(row.get("matter_id")))
         seen.setdefault(name, []).append(when)
     return out
+
+
+def _who(row: dict[str, Any]) -> str:
+    person = str(row.get("person") or "").strip()
+    return f"id:{person}" if person else "name:" + " ".join(str(row.get("client_name") or "").lower().split())
+
+
+def second_rows(rows: list[dict[str, Any]]) -> set[str]:
+    kept: dict[str, tuple[Any, ...]] = {}
+    for row in rows:
+        mid = str(row.get("matter_id"))
+        key = (bool(row.get("left")), str(row.get("date_joined") or "9999"), int(mid) if mid.isdigit() else 0, mid)
+        who = _who(row)
+        if who != "name:" and (who not in kept or key < kept[who]):
+            kept[who] = key
+    return {str(r.get("matter_id")) for r in rows if _who(r) in kept and kept[_who(r)][3] != str(r.get("matter_id"))}
+
+
+def ended_beside_open(rows: list[dict[str, Any]]) -> set[str]:
+    live = {_who(r) for r in rows if not r.get("left")} - {"name:"}
+    return {str(r.get("matter_id")) for r in rows if r.get("left") and _who(r) in live}
 
 
 FINISHED_FLAGS = ("dropped_out", "transferred", "billed")

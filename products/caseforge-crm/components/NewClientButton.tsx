@@ -9,8 +9,6 @@ import { cleanPhone, currentPreview, manualReady, EMAIL_MAX, NAME_MAX, validEmai
 import { usePolledStore } from "@/lib/polledStore";
 import { newPressId, pendingBadgeLabel, pendingCountsStore, resumedLines, type ResumedNewClient } from "@/lib/pendingNewClients";
 import { PendingNewClients } from "./PendingNewClients";
-import { addDemoClient } from "@/lib/demoBridge";
-import { IS_DEMO } from "./HeaderClock";
 import { MissingClientPanel } from "./MissingClientPanel";
 import { BLANK_MANUAL_EXTRAS, ManualFields, NewClientChoice, PhoneField, PreviewBox, PreviewCreateActions, type Category } from "./NewClientParts";
 
@@ -55,12 +53,6 @@ export function NewClientButton() {
     setAddressCheck(false);
     setAddressChecked(false);
     setMode(next);
-  }
-
-  async function referral(auto: boolean) {
-    const problem = await addDemoClient(auto);
-    if (problem) setError(problem);
-    else close();
   }
 
   function openList() {
@@ -281,7 +273,7 @@ export function NewClientButton() {
             ) : mode === "choose" ? (
               <>
                 {error && <p className="new-client-error" role="alert">{error}</p>}
-                <NewClientChoice onEmail={() => choose("email")} onManual={() => choose("manual")} onMissing={() => choose("missing")} onCancel={close} demo={IS_DEMO ? { onAuto: () => void referral(true), onManual: () => void referral(false) } : undefined} />
+                <NewClientChoice onEmail={() => choose("email")} onManual={() => choose("manual")} onMissing={() => choose("missing")} onCancel={close} />
               </>
             ) : mode === "missing" ? (
               <MissingClientPanel onBack={() => choose("choose")} onDone={close} />

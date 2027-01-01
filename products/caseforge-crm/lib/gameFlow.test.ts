@@ -253,7 +253,8 @@ describe("auto-send regardless of mode, as the production send gate does", () =>
   it("sends every draft itself in Auto, after a pause, and only the safelist in Manual", () => {
     const app = readFileSync(fileURLToPath(new URL("../../training-engine/public/app.js", import.meta.url)), "utf8");
 
-    expect(app).toMatch(/if \(!safelist && !autoFor\(c\)\) return null;/);
+    expect(app).toMatch(/if \(!safelist && !runsItself\(c\)\) return null;/);
+    expect(app).toContain("const runsItself = (c) => autoFor(c) && !cardPaused[c.id];");
     expect(app).toMatch(/const AUTO_READ_PAUSE_MS = \d{4};/);
   });
 
@@ -303,7 +304,7 @@ describe("auto-send regardless of mode, as the production send gate does", () =>
   });
 
   it("no longer tells the trainee that Case flow never sends an email, or that a person sends the statement", () => {
-    const engine = readFileSync(fileURLToPath(new URL("../../training-engine/engine/engine.gen.js", import.meta.url)), "utf8");
+    const engine = readFileSync(fileURLToPath(new URL("../../training-engine/engine/engine.js", import.meta.url)), "utf8");
     expect(engine).not.toContain("It never sends");
     expect(engine).not.toContain("never sends an email by itself");
     expect(engine).toContain("sent automatically, in Auto or Manual");

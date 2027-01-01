@@ -7,7 +7,6 @@ import hashlib
 import re
 import sys
 import tempfile
-import urllib.error
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 from zoneinfo import ZoneInfo
@@ -26,6 +25,7 @@ from vergil_chat.vergil_chat_errors import user_safe_error
 
 import firm_profile
 import graph_files
+destination_exists = graph_files.exists
 from agwu import children as agwu_children
 from onboarding import notice_of_acting
 from agwu import client_rows as matter_helper
@@ -47,8 +47,7 @@ TARGET_LABELS = {
 }
 
 
-def clean_text(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+from text_clean import squash_space_re as clean_text
 
 
 def normalise_graph_path(value: Any) -> str:
@@ -295,16 +294,6 @@ def choose_destination_folder(
         }
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return {"ok": True, **scored[0][1]}
-
-
-def destination_exists(destination: str, access_token: str | None = None) -> bool:
-    try:
-        graph_files.metadata(destination, access_token=access_token)
-        return True
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            return False
-        raise
 
 
 def allocate_destination(destination: str, access_token: str | None = None) -> str:

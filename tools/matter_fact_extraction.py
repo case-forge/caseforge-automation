@@ -20,6 +20,9 @@ if str(TOOLS_DIR) not in sys.path:
 import model_backend
 import clientdb_sql
 import field_shapes
+import firm_profile
+
+_REFERRER = firm_profile.load_profile().referrer_name()
 import graph_files
 from agwu.client import resolve_client
 from documents.address_utils import normalise_address_line_values
@@ -299,8 +302,8 @@ SOURCE_RECORD = "record"
 SOURCE_SOS = "sos"
 SOURCE_LABELS = {
     SOURCE_RECORD: "client record",
-    SOURCE_INTRO: "referrer intro",
-    SOURCE_FL401: "referrer's FL401",
+    SOURCE_INTRO: f"{_REFERRER} intro",
+    SOURCE_FL401: f"{_REFERRER}'s FL401",
     SOURCE_STATEMENT: "signed witness statement",
     SOURCE_ID: "ID document",
     SOURCE_SOS: "statement of service",

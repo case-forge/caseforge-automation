@@ -1017,7 +1017,7 @@ def build_findings(client: dict[str, Any], ops: dict[str, Any]) -> list[dict[str
                 f"matter_live_status covers only {recent_covered}/{recent_matters} matters opened in the last "
                 f"{RECENT_MATTER_WINDOW_DAYS} days -- a lifetime ratio would read this as healthy."
             ),
-            "Confirm the intake-time writer (referralpartner-intake-check.py) and order_intake.py's own upsert are actually running before adding any new hearing/status tables.",
+            "Confirm the intake-time writer (referrer_intake_check.py) and order_intake.py's own upsert are actually running before adding any new hearing/status tables.",
         )
     if status_rows and live_nonempty == 0:
         add_finding(

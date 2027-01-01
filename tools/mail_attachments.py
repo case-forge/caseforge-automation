@@ -33,8 +33,7 @@ MAX_ZIP_MEMBERS = 250
 MAX_ZIP_EXTRACTED_BYTES = 250 * 1024 * 1024
 
 
-def normalise_space(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "").replace("\xa0", " ")).strip()
+from text_clean import squash_space as normalise_space
 
 
 def safe_filename(value: str, default: str = "attachment") -> str:

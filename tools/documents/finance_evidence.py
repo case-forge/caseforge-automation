@@ -35,8 +35,7 @@ FINANCE_MONTH_LEAF_RE = re.compile(rf"^\s*{_MONTH_WORD}\b[\w\s.,\-\u2013()]*$", 
 FINANCE_ACCOUNT_FOLDER_RE = re.compile(r"^[A-Za-z][A-Za-z&' .\-]*\s+(?:x{2,}|\*{2,})?(\d{4,6})$", re.IGNORECASE)
 
 
-def _normalise_space(value: object) -> str:
-    return re.sub(r"\s+", " ", str(value or "").replace("\xa0", " ")).strip()
+from text_clean import squash_space as _normalise_space
 
 
 def is_finance_evidence_name(path: str) -> bool:

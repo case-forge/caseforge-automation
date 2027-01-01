@@ -13,22 +13,13 @@ export interface DemoBridge {
   setAuto(on: boolean): void;
   auto(): boolean;
 
-  addClient(auto: boolean): Promise<"ok" | "full" | "busy">;
+  setCardAuto(cardId: string, on: boolean): void;
 }
 
 declare global {
   interface Window {
     __trainingDemo?: DemoBridge;
   }
-}
-
-export async function addDemoClient(auto: boolean): Promise<string> {
-  const bridge = demoBridge();
-  if (!bridge) return "Press DEMO first, so the demo windows are open.";
-  const result = await bridge.addClient(auto);
-  if (result === "full") return "The demo Inbox is full (6 clients). Close a client first.";
-  if (result === "busy") return "The demo is still part-way through a step. Try again in a moment.";
-  return "";
 }
 
 export function isGameClient(matterId: string): boolean {
@@ -54,15 +45,19 @@ function firm(bridge: DemoBridge | null): PipelineMode {
   return firmMode;
 }
 
+function settingFor(matterId: string, bridge: DemoBridge | null): MatterModeSetting {
+  return bridge?.cardForMatter(matterId)?.mode ?? ownSettings.get(matterId)?.setting ?? "inherit";
+}
+
 function effectiveFor(matterId: string, bridge: DemoBridge | null): PipelineMode {
-  const own = ownSettings.get(matterId)?.setting ?? "inherit";
+  const own = settingFor(matterId, bridge);
   return own === "inherit" ? firm(bridge) : own;
 }
 
 export function gameClientPipeline(matterId: string): Pipeline {
   const bridge = demoBridge();
   const own = ownSettings.get(matterId);
-  const setting = own?.setting ?? "inherit";
+  const setting = settingFor(matterId, bridge);
   if (!bridge) return lockedGamePipeline(matterId, "", GAME_NOT_OPEN, firm(null), setting);
   const card = bridge.cardForMatter(matterId);
   if (!card) return lockedGamePipeline(matterId, "", GAME_NOT_OPEN, firm(bridge), setting);
@@ -103,7 +98,8 @@ export function setGameMatterMode(matterId: string, setting: MatterModeSetting, 
   if (setting === "inherit") ownSettings.delete(matterId);
   else ownSettings.set(matterId, { setting, by, at });
   const mode = firm(bridge);
-  const effective = effectiveFor(matterId, bridge);
-  bridge?.setAuto(effective === "auto");
+  const effective: PipelineMode = setting === "inherit" ? mode : setting;
+  const card = bridge?.cardForMatter(matterId);
+  if (card) bridge?.setCardAuto(card.id, effective === "auto");
   return { matter_id: matterId, setting, by: setting === "inherit" ? "" : by, at: setting === "inherit" ? "" : at, mode, effective_mode: effective };
 }

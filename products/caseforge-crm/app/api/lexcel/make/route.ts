@@ -2,9 +2,9 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { londonTodayIso } from "@/lib/hearings";
-import { stubMakeLexcel } from "@/lib/stubLexcel";
+import { stubMakeAccreditation } from "@/lib/stubAccreditation";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
 export const dynamic = "force-dynamic";
@@ -15,12 +15,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const matterId = String(payload.matter_id ?? "").trim();
   const kind = String(payload.kind ?? "").trim();
   const by = editorFor(remoteUser);
@@ -37,7 +33,7 @@ export async function POST(request: NextRequest): Promise<Response> {
   }
 
   if (isStubMode()) {
-    const result = stubMakeLexcel(matterId, kind, by, variant, { letterDate });
+    const result = stubMakeAccreditation(matterId, kind, by, variant, { letterDate });
     return "error" in result ? Response.json(result, { status: 422 }) : Response.json(result);
   }
   return hubPostJson(request, "/client-viewer/lexcel/make", { matter_id: matterId, kind, by, variant: variant || null, letter_date: letterDate || null }, remoteUser);

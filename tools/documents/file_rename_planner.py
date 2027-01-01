@@ -15,10 +15,12 @@ TOOLS_DIR = Path(__file__).resolve().parent.parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+import firm_profile
+
 AN_KIND = "attendance_note"
 EMAIL_KIND = "saved_email"
 MAX_SUFFIX = 9
-FIRM_DOMAINS = ("example.org", "example.net")
+FIRM_DOMAINS = firm_profile.load_base_profile().firm_domains
 
 HOUSE_AN_RE = re.compile(r"^\d{2}\.\d{1,2}\.\d{1,2}-AN-.+\.docx$", re.IGNORECASE)
 OLD_AN_RE = re.compile(r"^AN\((\d{2})\.(\d{2})\.(\d{2})\)\(([^()]*)\)-(.+)-([^-()]+)\.docx$", re.IGNORECASE)

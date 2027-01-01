@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import logging
 import re
 import sys
@@ -118,9 +119,13 @@ def belongs_to_matter(msg: dict[str, Any], facts: dict[str, Any], to: str) -> bo
     if len(candidates) != 1:
         return False
     if to == "court":
-        cases = [c.lower() for c in facts.get("case_names") or [facts["case_name"]] if c]
-        return any(case in subject for case in cases)
+        cases = facts.get("case_names") or [facts["case_name"]]
+        return _names_case(subject, cases) and not any(_names_case(subject, forms) for forms in facts.get("same_case_names", list)())
     return facts["email"] in recipients(msg)
+
+
+def _names_case(subject: str, cases: Iterable[str]) -> bool:
+    return any(re.search(rf"(?<!\w){re.escape(c.lower())}(?!\w)", subject.lower()) for c in cases if c)
 
 
 def _recipient_ok(msg: dict[str, Any], to: str) -> bool:
@@ -168,7 +173,25 @@ def shared_matters(address: str) -> dict[str, str]:
     return found
 
 
-def _matter_facts(matter_id: str, ctx: Any, shared_fn: Callable[[str], dict[str, str]]) -> dict[str, Any]:
+def same_case_names(matter_id: str, ctx: Any) -> list[list[str]]:
+    import clientdb_sql
+    from onboarding.pipeline import court_common as cc
+
+    ours, theirs = cc.surname_as_written(ctx.client_name), cc.surname_as_written(ctx.respondent)
+    if not ours or not theirs:
+        return []
+    return [
+        [f for f in (cc.full_name_title(row["client_name"], row["other_party"]), f"{ours} v {theirs}") if f]
+        for row in clientdb_sql.matters_by_party_surnames(ours, theirs)
+        if str(row["matter_id"]) != str(matter_id)
+        and cc.surname_as_written(row["client_name"]).lower() == ours.lower()
+        and cc.surname_as_written(row["other_party"]).lower() == theirs.lower()
+    ]
+
+
+def _matter_facts(
+    matter_id: str, ctx: Any, shared_fn: Callable[[str], dict[str, str]], same_case_fn: Callable[[str, Any], list[list[str]]]
+) -> dict[str, Any]:
     from onboarding.pipeline import court_common as cc
 
     email = str(ctx.email or "").strip().lower()
@@ -181,6 +204,7 @@ def _matter_facts(matter_id: str, ctx: Any, shared_fn: Callable[[str], dict[str,
         "case_name": cc.case_name(ctx),
         "case_names": cc.case_name_forms(ctx),
         "candidates": candidates,
+        "same_case_names": functools.cache(lambda: same_case_fn(str(matter_id), ctx)),
         "sign_host": _sign_host(),
     }
 
@@ -230,12 +254,13 @@ def sent_evidence_checked(
     ctx: Any = None,
     shared_fn: Callable[[str], dict[str, str]] | None = None,
     messages: dict[str, Any] | None = None,
+    same_case_fn: Callable[[str, Any], list[list[str]]] | None = None,
 ) -> dict[str, Any]:
     try:
         batch = messages if messages is not None else fetch_sent(client, since)
         if not batch.get("readable", True):
             return {"rows": {}, "readable": False, "truncated": False}
-        rows = _sent_evidence(matter_id, ctx, shared_fn or shared_matters, batch["messages"])
+        rows = _sent_evidence(matter_id, ctx, shared_fn or shared_matters, batch["messages"], same_case_fn or same_case_names)
         return {"rows": rows, "readable": True, "truncated": bool(batch.get("truncated"))}
     except Exception as exc:
         LOG.warning("sent_evidence: matter %s not read (%s)", matter_id, type(exc).__name__)
@@ -250,16 +275,17 @@ def sent_evidence(
     ctx: Any = None,
     shared_fn: Callable[[str], dict[str, str]] | None = None,
     messages: dict[str, Any] | None = None,
+    same_case_fn: Callable[[str, Any], list[list[str]]] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    return sent_evidence_checked(matter_id, client=client, since=since, ctx=ctx, shared_fn=shared_fn, messages=messages)["rows"]
+    return sent_evidence_checked(matter_id, client=client, since=since, ctx=ctx, shared_fn=shared_fn, messages=messages, same_case_fn=same_case_fn)["rows"]
 
 
-def _sent_evidence(matter_id, ctx, shared_fn, messages) -> dict[str, dict[str, Any]]:
+def _sent_evidence(matter_id, ctx, shared_fn, messages, same_case_fn) -> dict[str, dict[str, Any]]:
     if ctx is None:
         from onboarding import pipeline
 
         ctx = pipeline.load_context(matter_id)
-    facts = _matter_facts(matter_id, ctx, shared_fn)
+    facts = _matter_facts(matter_id, ctx, shared_fn, same_case_fn)
     if not facts["email"] and not facts["case_name"] and not any(facts["candidates"].values()):
         return {}
 

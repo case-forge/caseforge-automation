@@ -1,0 +1,17 @@
+[Unit]
+Description=E-signing file store certificate (fetch a new one from Tailscale when under 30 days are left)
+After=network-online.target docker.service tailscaled.service
+Wants=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/root
+Type=oneshot
+TimeoutStartSec=300
+WorkingDirectory=/root/caseforge-automation
+ExecStart=/bin/bash deploy/documenso-production/renew-ts-cert.sh

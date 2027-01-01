@@ -37,13 +37,12 @@ describe("the window title bar buttons", () => {
     expect(read("../lib/useFloatingBox.ts")).toContain("clampBox(box,");
     expect(read("./DemoWindows.tsx")).toContain("clampBox(win,");
   });
-  it("pinned means locked: no drag, no resize grips, no tab drag or arrow moves, and a default cursor", () => {
+  it("pinned means locked: no drag, no resize grips, and a default cursor", () => {
     expect(read("../lib/windowChrome.ts")).toContain("windowPins.isPinned(id)");
     const hook = read("../lib/useFloatingBox.ts");
     expect(hook.match(/windowPins\.isPinned\(id\)/g)?.length).toBeGreaterThanOrEqual(3);
-    expect(read("./DemoWindows.tsx")).toContain("!win.maximised && !pinned");
+    expect(read("./DemoWindows.tsx")).toContain("{!pinned &&");
     for (const file of ["./ClassifierPrompt.tsx", "./UpcomingRail.tsx"]) expect(read(file)).toContain("!win.pinned && RESIZE_EDGES");
-    expect(read("./MinimisedTabs.tsx")).toContain("if (isPinned(item.pinId)) return;");
     expect(read("../app/windows.css")).toContain(".fw-pinned .fw-bar");
   });
   it("the hearings panel is a window, not a sidebar: no rail layout, no edge tab, no page space reserved", () => {
@@ -55,17 +54,14 @@ describe("the window title bar buttons", () => {
     expect(read("./UpcomingRail.tsx")).toContain("useFloatingBox(RAIL_WINDOW_ID");
     expect(read("./UpcomingRail.tsx")).not.toContain("Open the calendar");
   });
-  it("windows are opaque: no layer drops them under the page, short fades, and every cue is cleared when a drag ends", () => {
+  it("windows are opaque: no layer drops them under the page, short fades, and a window let go outside the page stops following the pointer", () => {
     const css = read("../app/windows.css");
     expect(css).not.toMatch(/fw-layer-behind\s*\{/);
     for (const m of css.matchAll(/\.fw(?:-away)?\s*\{[^}]*opacity\s+([0-9.]+)s/g)) expect(Number(m[1])).toBeLessThanOrEqual(0.12);
     const hook = read("../lib/useFloatingBox.ts");
-    expect(hook).toContain("dockingClass(docking, dragging, minimised)");
 
     expect(read("../lib/windowPins.ts")).not.toContain("behind = sendBack(");
-    expect(hook.match(/setDragging\(false\)/g)?.length).toBeGreaterThanOrEqual(4);
-    expect(hook).toContain('window.addEventListener("pointerup", clear)');
-    expect(hook).toContain('window.addEventListener("blur", clear)');
+    for (const code of [hook, read("../lib/windowChrome.ts")]) expect(code).toContain("event.buttons === 0");
   });
   it("titles are never shortened, windows have a minimum width from their title, and the classifier fits its three buttons on one line", () => {
     const bar = read("./CardBar.tsx");
@@ -81,16 +77,21 @@ describe("the window title bar buttons", () => {
     expect(css).toContain("scrollbar-gutter: stable;");
     for (const selector of [".page,", ".hearing-drawer-body,", ".hearings-rail-body,", ".fw-card > .fw-body,", ".demo-window-body,"]) expect(css).toContain(selector);
     expect(css).toContain("@supports not (scrollbar-gutter: stable)");
-    for (const file of ["../lib/useFloatingBox.ts", "../lib/windowChrome.ts", "./MinimisedTabs.tsx", "./SnapPreview.tsx", "./DemoWindows.tsx"]) {
+    for (const file of ["../lib/useFloatingBox.ts", "../lib/windowChrome.ts", "./DemoWindows.tsx"]) {
       const code = read(file);
       expect(code, file).not.toContain("window.innerWidth");
       expect(code, file).toContain("viewportWidth()");
     }
   });
-  it("snapping and dock-by-drag come from the one table in lib/windowSnap.ts, not from per-component flags", () => {
-    const hook = read("../lib/useFloatingBox.ts");
-    expect(hook).toContain("gestureTarget(event.clientX, event.clientY, vp, windowGestures(id))");
-    expect(read("../lib/windowChrome.ts")).toContain("windowGestures(id)");
-    for (const file of ["./ClassifierPrompt.tsx", "./UpcomingRail.tsx", "./HearingDrawer.tsx"]) expect(read(file)).not.toMatch(/useFloatingBox\([^)]*"(card|window)"\)/);
+  it("windows do not snap or dock to a side: a drag only moves one, and minimised ones sit in one row at the bottom (owner, 30 Dec 2026)", () => {
+    for (const [file, code] of [...sources("../components"), ...sources("../lib"), ...sources("../app")]) {
+      expect(code, file).not.toMatch(/snapPrev|gestureTarget|setDockCue|fw-snap|fw-dock|fw-tab-(left|right)/);
+    }
+    expect(read("../app/windows.css")).toMatch(/\.fw-tabs \{[^}]*bottom:/);
+  });
+  it("every scroll bar is the browser's own: none is restyled, thinned or hidden (owner, 30 Dec 2026)", () => {
+    for (const [file, code] of [...sources("../components"), ...sources("../lib"), ...sources("../app")]) {
+      expect(code, file).not.toMatch(/::-webkit-scrollbar|scrollbar-width|scrollbar-color|scrollbarColor/);
+    }
   });
 });

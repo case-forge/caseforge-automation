@@ -1,7 +1,7 @@
 
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
-import { hubIdentityHeaders } from "@/lib/hubProxy";
+import { asText, hubIdentityHeaders, readJsonObject } from "@/lib/hubProxy";
 import { stubCreateAttendanceNote } from "@/lib/stub";
 import { ATTENDANCE_CALLERS, ATTENDANCE_CREATE_KINDS, MAX_TIME_MINUTES, isAttendanceCreateKind, takesPages } from "@/lib/types";
 import type { AttendanceNoteCreateResponse } from "@/lib/types";
@@ -19,29 +19,13 @@ export async function POST(request: NextRequest): Promise<Response> {
     return rejection;
   }
 
-  let payload: {
-    matter_id?: string;
-    caller?: string;
-    caller_other?: string;
-    note_text?: string;
-    time_minutes?: unknown;
-    kind?: unknown;
-    pages?: unknown;
-    doc_kind?: unknown;
-    doc_other?: unknown;
-    attendance_folder?: unknown;
-    note_date?: unknown;
-  };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
-  const matterId = (payload.matter_id ?? "").trim();
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
+  const matterId = asText(payload.matter_id);
   if (!matterId) {
     return Response.json({ error: "matter_id is required" }, { status: 400 });
   }
-  const noteText = (payload.note_text ?? "").trim();
+  const noteText = asText(payload.note_text);
   if (!noteText) {
     return Response.json({ error: "the note is empty" }, { status: 400 });
   }
@@ -51,11 +35,11 @@ export async function POST(request: NextRequest): Promise<Response> {
     return Response.json({ error: `kind must be ${ATTENDANCE_CREATE_KINDS.join(", ")}` }, { status: 400 });
   }
 
-  const caller = (payload.caller ?? "").trim();
+  const caller = asText(payload.caller);
   if (!(takesPages(kind) && caller === "") && !(ATTENDANCE_CALLERS as readonly string[]).includes(caller)) {
     return Response.json({ error: "the party must be court, counsel, client, respondent or other" }, { status: 400 });
   }
-  const callerOther = (payload.caller_other ?? "").trim();
+  const callerOther = asText(payload.caller_other);
   if (caller === "other" && !callerOther) {
     return Response.json({ error: "say who the party was" }, { status: 400 });
   }

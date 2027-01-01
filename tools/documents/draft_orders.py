@@ -48,8 +48,7 @@ WITNESS_RE = re.compile(r"\b(witness\s+statement|statement)\b", re.I)
 EXCLUDED_STATEMENT_RE = re.compile(r"\b(statement\s+of\s+service|bank\s+statement|position\s+statement|statement\s+of\s+account)\b", re.I)
 
 
-def clean_text(value: Any) -> str:
-    return " ".join(str(value or "").strip().split())
+from text_clean import squash_space_split as clean_text
 
 
 def normalise_graph_path(value: Any) -> str:

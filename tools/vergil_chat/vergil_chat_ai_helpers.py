@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 from london_time import london_today
+from documents.document_labels import _firm_name_words
 import json
 import os
 import re
@@ -36,15 +37,6 @@ from documents.document_labels import (
     suggest_document_label,
     validate_label,
 )
-
-
-def _firm_name_words() -> frozenset[str]:
-    try:
-        import firm_profile
-
-        return firm_profile.firm_name_words()
-    except Exception:
-        return frozenset()
 
 
 ASSISTED_SOURCE = "model"

@@ -1,24 +1,27 @@
 
 import { useSyncExternalStore } from "react";
-import { nextDockSeq } from "./demoDock";
-import type { DockSide, DockSlot } from "./demoDock";
 
-export type Place = { side: DockSide; slot: DockSlot };
-export type MinimisedTab = Place & { id: string; title: string; seq: number; size?: { w: number; h: number } };
+export type MinimisedTab = { id: string; title: string; seq: number };
 
-export const DEFAULT_PLACE: Place = { side: "right", slot: "middle" };
+let seqCounter = 0;
 
-export function addTab(tabs: MinimisedTab[], id: string, title: string, place: Place = DEFAULT_PLACE, seq: number = nextDockSeq(), size?: { w: number; h: number }): MinimisedTab[] {
+export function nextMinimisedSeq(): number {
+  return ++seqCounter;
+}
+
+export function addTab(tabs: MinimisedTab[], id: string, title: string, seq: number = nextMinimisedSeq()): MinimisedTab[] {
   if (tabs.some((t) => t.id === id)) return tabs.map((t) => (t.id === id ? { ...t, title } : t));
-  return [...tabs, { id, title, ...place, seq, size }];
+  return [...tabs, { id, title, seq }];
 }
 
 export function removeTab(tabs: MinimisedTab[], id: string): MinimisedTab[] {
   return tabs.some((t) => t.id === id) ? tabs.filter((t) => t.id !== id) : tabs;
 }
 
-export function moveTab(tabs: MinimisedTab[], id: string, place: Place, seq: number = nextDockSeq()): MinimisedTab[] {
-  return tabs.map((t) => (t.id === id ? { ...t, ...place, seq } : t));
+const ROW_START = { x: 80, y: 24 };
+
+export function flightVector(centre: { x: number; y: number }, vpHeight: number): { x: number; y: number } {
+  return { x: Math.round(ROW_START.x - centre.x), y: Math.round(vpHeight - ROW_START.y - centre.y) };
 }
 
 let state: MinimisedTab[] = [];
@@ -37,9 +40,8 @@ export const minimisedTabs = {
     return () => listeners.delete(listener);
   },
   get: () => state,
-  add: (id: string, title: string, place?: Place, size?: { w: number; h: number }) => set(addTab(state, id, title, place, undefined, size)),
+  add: (id: string, title: string) => set(addTab(state, id, title)),
   remove: (id: string) => set(removeTab(state, id)),
-  move: (id: string, place: Place) => set(moveTab(state, id, place)),
   has: (id: string) => state.some((t) => t.id === id),
 };
 

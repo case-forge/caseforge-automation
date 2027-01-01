@@ -53,3 +53,33 @@ def wait_for_cooldown() -> float:
     if left > 0:
         time.sleep(left)
     return left
+
+
+RETRY_STATUSES = (429, 503, 504)
+RETRY_IDEMPOTENT_STATUSES = (500, 502)
+IDEMPOTENT_METHODS = ("GET", "HEAD", "PUT", "DELETE")
+
+
+def should_retry(status: int, method: str, *, idempotent_5xx: bool = False) -> bool:
+    verb = str(method or "").upper()
+    if status in RETRY_STATUSES:
+        return not (status == 504 and verb == "POST")
+    return idempotent_5xx and status in RETRY_IDEMPOTENT_STATUSES and verb in IDEMPOTENT_METHODS
+
+
+def parse_retry_after(value: object) -> float | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        return min(max(0.0, float(text)), MAX_COOLDOWN_SECONDS)
+    except ValueError:
+        return None
+
+
+def retry_delay(headers: object, status: int, attempt: int, base_seconds: float) -> float:
+    retry_after = parse_retry_after(headers.get("Retry-After", "")) if headers else None
+    delay = retry_after if retry_after is not None else base_seconds * (2**attempt)
+    if status == 429:
+        record_429(delay)
+    return delay

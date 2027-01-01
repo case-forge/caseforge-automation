@@ -49,8 +49,8 @@ describe("the pinned z-band", () => {
 });
 
 describe("a pinned window is locked", () => {
-  it("ignores move, resize, snap, dock and pull-off requests until it is unpinned", () => {
-    for (const request of ["move", "resize", "snap", "dock", "pull-off"] as const) {
+  it("ignores move and resize requests until it is unpinned", () => {
+    for (const request of ["move", "resize"] as const) {
       expect(allows(true, request)).toBe(false);
       expect(allows(false, request)).toBe(true);
     }

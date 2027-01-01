@@ -65,6 +65,9 @@ hostnames:
   amend: amend.example.net
   pictures: pictures.example.net
   export_board: status.example.net
+  rescue: rescue.example.net
+hosting_panel_name: Example Hosting
+hosting_panel_url: https://panel.example.net
 
 legal_rep_name: Alex Example
 legal_rep_firm: Example Family Law LLP

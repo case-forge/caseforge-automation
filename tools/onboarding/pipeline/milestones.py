@@ -888,7 +888,7 @@ def open_matters(include_dropped: bool = False, include_closed: bool = False) ->
     with clientdb_sql.get_connection() as conn:
         cur = conn.cursor()
         cur.execute(
-            "SELECT matter_id, canonical_name, referral_sent_at, source_email_sent_at, closed_at FROM dbo.matters "
+            "SELECT matter_id, canonical_name, referral_sent_at, source_email_sent_at, closed_at, primary_person_id FROM dbo.matters "
             "ORDER BY matter_id DESC"
         )
         rows = cur.fetchall()
@@ -905,6 +905,8 @@ def open_matters(include_dropped: bool = False, include_closed: bool = False) ->
             "client_name": str(r[1] or ""),
             "date_joined": str(r[2] or r[3] or ""),
             "_closed": r[4] is not None,
+            "person": str(r[5] or ""),
+            "left": r[4] is not None,
         }
         for r in rows
         if str(r[0]) not in hidden and (r[4] is None or closed_too or str(r[0]) in dropped)
@@ -912,9 +914,9 @@ def open_matters(include_dropped: bool = False, include_closed: bool = False) ->
     if include_dropped:
         from onboarding.pipeline import board_sink
 
-        repeats = board_sink.repeat_referrals(out)
+        repeats = board_sink.repeat_referrals(out) | board_sink.ended_beside_open(out)
         out = [r for r in out if not (r["_closed"] and r["matter_id"] in repeats)]
-    return [{**{k: v for k, v in r.items() if k != "_closed"}, **({"concluded": r["_closed"]} if include_closed else {})} for r in out]
+    return [{**{k: v for k, v in r.items() if k not in ("_closed", "person", "left")}, **({"concluded": r["_closed"]} if include_closed else {})} for r in out]
 
 
 def book_of(folder: Any) -> str:

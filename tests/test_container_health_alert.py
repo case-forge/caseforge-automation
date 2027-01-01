@@ -133,3 +133,15 @@ def test_an_instance_unit_name_gets_a_slug_without_the_at_sign(monkeypatch, no_n
     assert seen == [["systemctl", "is-active", "postgresql@16-main.service"]]
     assert no_network[0]["slug"] == "container-prod-1-postgresql-16-main"
     assert no_network[0]["fail"] is False
+
+
+@pytest.mark.parametrize("then,failed", [("healthy", False), ("unhealthy", True), ("starting", True)])
+def test_a_container_that_is_still_starting_is_given_time_to_settle(monkeypatch, no_network, then, failed):
+    monkeypatch.setenv("CASEFORGE_HEALTHCHECKS_PING_BASE", "http://caseforge:8000/ping/key")
+    answers = iter(["starting", "starting"])
+    waits = []
+    monkeypatch.setattr(cha.subprocess, "run", lambda cmd, **kw: _fake_inspect("running", next(answers, then))(cmd, **kw))
+    monkeypatch.setattr(cha.time, "sleep", waits.append)
+    cha.run(["caseforge-postgres"], hostname="testbox")
+    assert [c["fail"] for c in no_network] == [failed]
+    assert 0 < sum(waits) <= cha.STARTING_WAIT_SECONDS

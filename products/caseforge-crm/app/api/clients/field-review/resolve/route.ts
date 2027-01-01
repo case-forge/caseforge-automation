@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { hubIdentityHeaders } from "@/lib/hubProxy";
+import { asText, hubIdentityHeaders, readJsonObject } from "@/lib/hubProxy";
 import type { FieldReviewFlag } from "@/lib/types";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -16,13 +16,9 @@ export async function POST(request: NextRequest): Promise<Response> {
     return rejection;
   }
 
-  let payload: { review_id?: string; resolved_by?: string };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
-  const reviewId = (payload.review_id ?? "").trim();
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
+  const reviewId = asText(payload.review_id);
   const resolvedBy = editorFor(remoteUser);
   if (!reviewId) {
     return Response.json({ error: "review_id is required" }, { status: 400 });

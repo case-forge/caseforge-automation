@@ -41,7 +41,7 @@ STEPS: list[tuple[str, str, str]] = [
     ("court_email", "Application emailed to the court (drafted once)", "onboarding.pipeline.step_court_email"),
     ("court_reply", "Court's reply filed", "onboarding.pipeline.step_court_reply"),
     ("client_papers", "Court's papers and hearing date to the client, drafted", "onboarding.pipeline.step_client_papers"),
-    ("serve", "Papers to referrer for service, drafted", "onboarding.pipeline.step_serve"),
+    ("serve", f"Papers to {firm_profile.load_profile().process_server.name or 'the process server'} for service, drafted", "onboarding.pipeline.step_serve"),
     ("book_counsel", "Counsel requested from chambers (per hearing)", "onboarding.pipeline.step_book_counsel"),
     ("bundle", "Hearing bundle built (per hearing)", "onboarding.pipeline.step_bundle"),
     ("serve_other", "Service on someone else (optional), drafted", "onboarding.pipeline.step_serve_other"),
@@ -1403,9 +1403,9 @@ def _run_claimed_step(
     except Exception as exc:
         ok, message = False, f"Stopped: {_plain(exc)}"
     if ok:
-        from onboarding.pipeline import lexcel
+        from onboarding.pipeline import accreditation
 
-        billed = lexcel.bill_letter(
+        billed = accreditation.bill_letter(
             ctx.matter_id,
             step,
             {"status": "ok", "summary": message, "instance": instance},

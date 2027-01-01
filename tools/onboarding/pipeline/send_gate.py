@@ -98,6 +98,9 @@ def arm(
     return {"state": "error", "status": int(status)}
 
 
+UNFINISHED = "it still holds something to fill in, so it carries the NOT READY TO SEND warning and only a person can send it"
+
+
 def _log(matter_id: str, step: str, text: str, db_path: Any) -> None:
     from onboarding import pipeline as pl
     from onboarding.pipeline import sent_watch
@@ -168,7 +171,10 @@ def arm_if_enabled(
     result: dict[str, Any] | None = None
     claimed = False
     try:
-        if any(r["draft_id"] == draft_id and r.get("armed_utc") for r in sent_watch.open_rows(db_path=db_path)):
+        mine = [r for r in sent_watch.open_rows(db_path=db_path) if r["draft_id"] == draft_id]
+        if any(UNFINISHED in str(r.get("arm_note") or "") for r in mine):
+            return {"state": "refused", "reasons": [UNFINISHED]}
+        if any(r.get("armed_utc") for r in mine):
             return None
         why = send_guard.claim(draft_id, recipients, db_path=db_path)
         if not why:

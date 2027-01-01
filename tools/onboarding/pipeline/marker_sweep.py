@@ -6,7 +6,7 @@ import sys
 from typing import Any
 
 SWEEP_KEY = "marker_sweep.checked"
-FINDER_VERSION = 2
+FINDER_VERSION = 3
 SWEEP_LIMIT = 10
 RESCAN_AFTER = dt.timedelta(days=7)
 UNKNOWN_RETRY_AFTER = dt.timedelta(hours=6)

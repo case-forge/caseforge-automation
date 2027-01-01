@@ -584,7 +584,7 @@ def main() -> None:
 
     if graph_ok and report_json_arg:
         _print_section("REFERRALPARTNER INTAKE", "📥")
-        intake_script = TOOLS_DIR / "onboarding" / "referralpartner-intake-check.py"
+        intake_script = TOOLS_DIR / "onboarding" / "referrer_intake_check.py"
         intake_args = ["--report-json", report_json_arg, "--repo-root", str(repo_root)]
         if args.dry_run:
             intake_args += ["--dry-run"]

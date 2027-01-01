@@ -1099,7 +1099,9 @@ def make_draft(
         "isDraft": True,
         "categories": draft_categories(),
     }
-    payload["body"] = with_unfinished_note({**payload, "attachments": [attachment(n, d) for n, d in files]})["body"]
+    noted = with_unfinished_note({**payload, "attachments": [attachment(n, d) for n, d in files]})
+    unfinished = noted["body"] != payload["body"]
+    payload["subject"], payload["body"] = noted["subject"], noted["body"]
     guarded_path()
     client = mail_client()
     created = post_draft_payload(client, payload, matter_id=ctx.matter_id, client_name=ctx.client_name, source=source, auto_send=auto_send)
@@ -1120,11 +1122,11 @@ def make_draft(
 
     note_link(ctx, "Open the draft in Outlook", str((created or {}).get("webLink") or ""))
     if auto_send or watch_step:
-        _watch_draft(ctx, client, created, draft_id, subject, to, auto_send=auto_send, step=watch_step, round_no=watch_round, mail_class=mail_class)
+        _watch_draft(ctx, client, created, draft_id, subject, to, auto_send=auto_send, step=watch_step, round_no=watch_round, mail_class=mail_class, unfinished=unfinished)
     return created
 
 
-def _watch_draft(ctx: Context, client: Any, created: dict[str, Any], draft_id: str, subject: str, to: list[str], *, auto_send: bool, step: str, round_no: int, mail_class: str) -> None:
+def _watch_draft(ctx: Context, client: Any, created: dict[str, Any], draft_id: str, subject: str, to: list[str], *, auto_send: bool, step: str, round_no: int, mail_class: str, unfinished: bool = False) -> None:
     from onboarding.pipeline import sent_watch
 
     try:
@@ -1138,9 +1140,13 @@ def _watch_draft(ctx: Context, client: Any, created: dict[str, Any], draft_id: s
             ctx.matter_id, step, round_no, draft_id, message_id, subject, list(to), class_=mail_class,
             web_link=str((created or {}).get("webLink") or ""), auto_send=auto_send,
         )
+        if unfinished:
+            from onboarding.pipeline import send_gate
+
+            sent_watch.record_arm_refused(draft_id, send_gate.UNFINISHED)
     except Exception:
         pass
-    if auto_send:
+    if auto_send and not unfinished:
         from onboarding.pipeline import send_gate
 
         send_gate.arm_if_enabled(ctx.matter_id, step, draft_id, mail_class, list(to), subject=subject)

@@ -263,16 +263,6 @@
 .sb-confirm-detail { margin: 0 0 var(--sp-3); color: var(--muted); }
 .sb-compact-no { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.status-board-scroll::-webkit-scrollbar,
-.sb-compact-scroll::-webkit-scrollbar { height: 0.75rem; }
-.status-board-scroll::-webkit-scrollbar-track,
-.sb-compact-scroll::-webkit-scrollbar-track { background: transparent; margin-inline: var(--radius-sm); }
-.status-board-scroll::-webkit-scrollbar-thumb,
-.sb-compact-scroll::-webkit-scrollbar-thumb { background: var(--sb-field-edge, var(--muted)); background-clip: padding-box; border: 3px solid transparent; border-radius: var(--radius-pill); }
-@supports not selector(::-webkit-scrollbar) {
-  .status-board-scroll, .sb-compact-scroll { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
-}
-
 html:has(.status-board):not(:has(.app-shell)) { scrollbar-gutter: auto; }
 
 .status-board-export-link {

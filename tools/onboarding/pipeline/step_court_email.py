@@ -123,6 +123,8 @@ def sent_court_email(ctx: Context) -> dict[str, Any] | None:
     hit = _SENT_CACHE.get(key)
     if hit and time.monotonic() - hit[0] < (SENT_TTL_SECONDS if hit[1] else NOT_SENT_TTL_SECONDS):
         return hit[1]
+    from documents.placeholder_check import plain_subject
+
     forms = [_versus(f) for f in cc.case_name_forms(ctx)]
     rows: list[dict[str, Any]] = []
     for form in cc.case_name_forms(ctx):
@@ -133,7 +135,7 @@ def sent_court_email(ctx: Context) -> dict[str, Any] | None:
         sent_at = _as_utc(row.get("sentDateTime"))
         if opened and sent_at and sent_at < opened:
             continue
-        subject = _versus(str(row.get("subject") or ""))
+        subject = _versus(plain_subject(row.get("subject")))
         if (
             subject.startswith("without notice")
             and "application for" in subject

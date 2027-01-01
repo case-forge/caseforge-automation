@@ -33,7 +33,8 @@ if [[ "$_rc" -eq 0 ]]; then
   _counts="$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print(len(r), sum(1 for x in r if x.get("attention")))' "$_out" 2>/dev/null)" || _counts=""
   if [[ -n "$_counts" ]]; then
     read -r _n _a <<<"$_counts"
-    _ok=1; _matters=$_n; _look=$_a
+    _matters=$_n; _look=$_a
+    if [[ "$_n" -gt 0 ]]; then _ok=1; else _bad=1; fi
   else
     _bad=1
   fi

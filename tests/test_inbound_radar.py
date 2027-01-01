@@ -2,7 +2,7 @@
 import datetime as dt
 import json
 
-from tools.monitoring import inbound_radar as ir
+from products.ikoro import inbound_radar as ir
 
 NOW = dt.datetime(2026, 6, 19, 12, 0, tzinfo=dt.timezone.utc)
 
@@ -47,7 +47,7 @@ def test_pii_safe_line_has_no_name_or_subject():
     line = ir.pii_safe_referral_line(_rec(status="inserted", matter_id=100))
     assert "Jane Doe" not in line
     assert "DV referral" not in line
-    assert "New referrer referral" in line
+    assert f"New {ir._REFERRER} referral" in line
     assert "100" in line
 
 

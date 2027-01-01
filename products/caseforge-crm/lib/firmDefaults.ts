@@ -7,6 +7,8 @@ export const ADMIN_LINK_DEFAULTS = {
 
 export const EXPORT_BOARD_DEFAULT = "https://export.example.net";
 
+export const RESCUE_DEFAULT = "https://rescue.example.net/";
+
 export const FIRM_FULL_NAME = "Example Family Law";
 
 export const FIRM_DEFAULTS: FirmProfile = {

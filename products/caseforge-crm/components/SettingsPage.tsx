@@ -10,7 +10,7 @@ import { IconActivity, IconAutomation, IconBot, IconEnvelope, IconFolder, IconFo
 import { SendGateSettings } from "./SendGateSettings";
 import { ModelsPanel } from "./ModelsPanel";
 import { NetworkPanel } from "./NetworkPanel";
-import { BillingDefaultTime, ClassifierPromptsField, WindowGestureFields } from "./SettingsBox";
+import { BillingDefaultTime, ClassifierPromptsField, FaviconLockField } from "./SettingsBox";
 import { SettingsGroupPanel } from "./SettingsGroupPanel";
 import { SpecialSendersPanel } from "./SpecialSendersPanel";
 import { SystemHealthPanel } from "./SystemHealthPanel";
@@ -53,7 +53,7 @@ const ALL_TABS: Tab[] = [
   { id: "storage", title: "Storage", body: <StoragePanel />, devOnly: true },
   { id: "windows", title: "This Browser", body: (
       <div className="settings-group">
-        <WindowGestureFields />
+        <FaviconLockField />
         <BillingDefaultTime />
         <ClassifierPromptsField />
       </div>

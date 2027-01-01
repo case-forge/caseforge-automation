@@ -54,8 +54,8 @@ def clean_phone(value: Any) -> str:
 
 
 def _intake_module() -> Any:
-    path = REPO_ROOT / "tools" / "onboarding" / "referralpartner-intake-check.py"
-    spec = importlib.util.spec_from_file_location("referralpartner_intake_check_for_new_client", path)
+    path = REPO_ROOT / "tools" / "onboarding" / "referrer_intake_check.py"
+    spec = importlib.util.spec_from_file_location("referrer_intake_check_for_new_client", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

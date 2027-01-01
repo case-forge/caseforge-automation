@@ -1,7 +1,7 @@
 
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
-import { hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { stubSetFlag } from "@/lib/stubAuditFolders";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -13,12 +13,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const client = String(payload.client ?? "").trim().slice(0, 200);
   const path = String(payload.path ?? "").trim().slice(0, 500);
   if (!client || !path) return Response.json({ error: "client and path are required" }, { status: 400 });

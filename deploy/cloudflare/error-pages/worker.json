@@ -1,0 +1,6 @@
+{
+  "worker": "caseforge-error-pages",
+  "compatibility_date": "2026-12-01",
+  "staff": ["crm", "chat"],
+  "clients": ["sign", "amend", "export_board"]
+}

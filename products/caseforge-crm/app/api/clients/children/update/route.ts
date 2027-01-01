@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { hubIdentityHeaders } from "@/lib/hubProxy";
+import { asText, hubIdentityHeaders, readJsonObject, refuseNonText } from "@/lib/hubProxy";
 import { CHILD_FIELD_NAMES } from "@/lib/types";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -16,23 +16,21 @@ export async function POST(request: NextRequest): Promise<Response> {
     return rejection;
   }
 
-  let payload: Record<string, string | undefined>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
-  const matterId = (payload.matter_id ?? "").trim();
-  const rowId = (payload.child_id ?? "").trim();
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
+  const notText = refuseNonText(payload, ["note", ...CHILD_FIELD_NAMES]);
+  if (notText) return notText;
+  const matterId = asText(payload.matter_id);
+  const rowId = asText(payload.child_id);
   const editedBy = editorFor(remoteUser);
   if (!matterId || !rowId) {
     return Response.json({ error: "matter_id and child_id are both required" }, { status: 400 });
   }
 
-  const body: Record<string, string> = { matter_id: matterId, child_id: rowId, edited_by: editedBy, note: (payload.note ?? "").trim() };
+  const body: Record<string, string> = { matter_id: matterId, child_id: rowId, edited_by: editedBy, note: asText(payload.note) };
   for (const name of CHILD_FIELD_NAMES) {
     const value = payload[name];
-    if (value !== undefined) body[name] = value.trim();
+    if (value !== undefined) body[name] = asText(value);
   }
 
   if (process.env.CASEFORGE_HUB_API_STUB === "1") {

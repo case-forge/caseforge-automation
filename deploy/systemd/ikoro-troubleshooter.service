@@ -1,0 +1,14 @@
+[Unit]
+Description=Find out what is wrong, when an administrator asks on the rescue page
+OnFailure=caseforge-failure-alert@%n.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/caseforge-rescue.env
+EnvironmentFile=/etc/caseforge-troubleshooter.env
+ExecStart=/usr/bin/python3 /opt/caseforge-rescue/troubleshoot.py
+TimeoutStartSec=420
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

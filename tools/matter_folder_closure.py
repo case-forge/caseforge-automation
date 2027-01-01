@@ -111,8 +111,8 @@ def _matters_needing_closure_backfill() -> list[dict[str, Any]]:
 
 
 def _open_matters_with_folder() -> list[dict[str, Any]]:
-    "Every open matter that records a folder, in a closing place or live (``concluded`` says which)."
-    sql = "SELECT matter_id, live_matter_folder FROM matters WHERE closed_at IS NULL AND closed_notes IS NULL AND live_matter_folder IS NOT NULL"
+    "Every open matter that records a folder, in a closing place or live (``concluded`` says which), and when it was referred."
+    sql = "SELECT matter_id, live_matter_folder, referral_sent_at FROM matters WHERE closed_at IS NULL AND closed_notes IS NULL AND live_matter_folder IS NOT NULL"
     with clientdb_sql.get_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(sql)
@@ -122,7 +122,7 @@ def _open_matters_with_folder() -> list[dict[str, Any]]:
     for r in rows:
         path = str(r.get("live_matter_folder") or "").strip()
         if path:
-            out.append({"matter_id": r["matter_id"], "live_matter_folder": path, "concluded": closes_matter(path)})
+            out.append({"matter_id": r["matter_id"], "live_matter_folder": path, "concluded": closes_matter(path), "referred": str(r.get("referral_sent_at") or "")})
     return out
 
 
@@ -172,8 +172,16 @@ def closed_at_from_folder(folder_path: str) -> str:
     return last_modified
 
 
-def backfill_matter(matter_id: str, folder_path: str, *, dry_run: bool = False) -> dict[str, Any]:
+def predates_referral(closed_at: str, referred: str) -> bool:
+    "Whether the folder was last changed before the client was referred. Such a folder is left from an earlier case and says nothing"
+    closed, sent = str(closed_at or "")[:10], str(referred or "")[:10]
+    return bool(re.fullmatch(r"\d{4}-\d\d-\d\d", closed) and re.fullmatch(r"\d{4}-\d\d-\d\d", sent) and closed < sent)
+
+
+def backfill_matter(matter_id: str, folder_path: str, *, dry_run: bool = False, referred: str = "") -> dict[str, Any]:
     closed_at = closed_at_from_folder(folder_path)
+    if predates_referral(closed_at, referred):
+        return {"matter_id": matter_id, "closed_at": "", "applied": False, "reason": "the folder is older than the referral"}
     if dry_run:
         return {"matter_id": matter_id, "closed_at": closed_at, "applied": False}
     client_edits.record_edit(
@@ -246,6 +254,7 @@ def scan(*, dry_run: bool = False, limit: int | None = None, include_closed: boo
         "stale_paths": [],
         "errored": [],
         "live_checked": 0,
+        "older_than_referral": [],
         "reopened": [],
         "flags_set": [],
         "flags_cleared": [],
@@ -270,10 +279,11 @@ def scan(*, dry_run: bool = False, limit: int | None = None, include_closed: boo
         matter_id = row["matter_id"]
         folder_path = row["live_matter_folder"]
         concluded = row.get("concluded", True)
+        referred = str(row.get("referred") or "")
         try:
             try:
                 if concluded:
-                    result = backfill_matter(matter_id, folder_path, dry_run=dry_run)
+                    result = backfill_matter(matter_id, folder_path, dry_run=dry_run, referred=referred)
                 else:
                     closed_at_from_folder(folder_path)
                     result = None
@@ -293,12 +303,14 @@ def scan(*, dry_run: bool = False, limit: int | None = None, include_closed: boo
                     except Exception as move_exc:
                         summary["errored"].append({"matter_id": matter_id, "reason": f"folder found but record not updated ({type(move_exc).__name__})"})
                         continue
-                result = backfill_matter(matter_id, moved.path, dry_run=dry_run) if concluded else None
+                result = backfill_matter(matter_id, moved.path, dry_run=dry_run, referred=referred) if concluded else None
         except FolderClosureError as exc:
             summary["errored"].append({"matter_id": matter_id, "reason": str(exc)})
             continue
         if result is None:
             summary["live_checked"] += 1
+        elif result.get("reason"):
+            summary["older_than_referral"].append(str(matter_id))
         else:
             summary["applied"].append(result)
     return summary

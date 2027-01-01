@@ -131,6 +131,8 @@ class FirmProfile:
     portal_filing_mailboxes: tuple[str, ...] = ()
     portal_defaults: Mapping[str, Any] = MappingProxyType({})
     firm_initials: str = ""
+    hosting_panel_name: str = ""
+    hosting_panel_url: str = ""
     shared_mailbox: str = ""
     internal_sender_address: str = ""
     signing: SigningSettings = SigningSettings()
@@ -147,6 +149,11 @@ class FirmProfile:
 
     def referral_partner(self, key: str) -> ReferralPartner | None:
         return next((p for p in self.referral_partners if p.key == key), None)
+
+    def referrer_name(self) -> str:
+        partner = self.referral_partner(self.process_server.referral_partner) if self.process_server.referral_partner else None
+        partner = partner or (self.referral_partners[0] if self.referral_partners else None)
+        return partner.display_name if partner else "the referrer"
 
     def referral_partner_for_route(self, route_label: str) -> ReferralPartner | None:
         return next((p for p in self.referral_partners if p.route_label == route_label), None)
@@ -231,6 +238,8 @@ def _from_mapping(data: Mapping[str, Any], source: str) -> FirmProfile:
         portal_filing_mailboxes=tuple(data.get("portal_filing_mailboxes") or ()),
         portal_defaults=MappingProxyType({k: dict(v) for k, v in (data.get("portal_defaults") or {}).items()}),
         firm_initials=data.get("firm_initials") or "",
+        hosting_panel_name=data.get("hosting_panel_name") or "",
+        hosting_panel_url=data.get("hosting_panel_url") or "",
         shared_mailbox=data.get("shared_mailbox") or "",
         internal_sender_address=data.get("internal_sender_address") or "",
         signing=SigningSettings(**(data.get("signing") or {})),

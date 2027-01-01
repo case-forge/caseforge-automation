@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/glitchtip-tunnel/route";
+import { ACCESS_AUD_ENV, ACCESS_TEAM_DOMAIN_ENV } from "./accessIdentity";
 import { reportBackendFailure, routeName } from "./backendFailure";
 import { envelopeUrl, filterEnvelope, MAX_ENVELOPE_BYTES, parseDsn } from "./glitchtipTunnel";
 
@@ -201,5 +202,111 @@ describe("the tunnel route's safeguards", () => {
     spies.forEach((spy) => spy.mockRestore());
     expect(text).not.toContain("abc123");
     expect(text).not.toContain("glitchtip.example.invalid");
+  });
+});
+
+describe("who may send a report", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  async function report(headers: Record<string, string>) {
+    vi.stubEnv("GLITCHTIP_DSN", DSN);
+    vi.stubEnv(ACCESS_TEAM_DOMAIN_ENV, "team.example.invalid");
+    vi.stubEnv(ACCESS_AUD_ENV, "test-aud");
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const urls: string[] = [];
+    vi.stubGlobal("fetch", async (url: string | URL) => {
+      urls.push(String(url));
+      if (!String(url).includes("/envelope/")) throw new Error("keys unreachable");
+      return new Response(null, { status: 200 });
+    });
+    const res = await POST(new Request("https://crm.example.invalid/api/glitchtip-tunnel", { method: "POST", body: envelope(), headers }));
+    return { status: res.status, forwarded: urls.some((u) => u.includes("/envelope/")) };
+  }
+
+  it.each([
+    ["through the public address with no sign-in token", { "Cf-Connecting-Ip": "203.0.113.9" }],
+    ["with a plain email header and no sign-in token", { "Cf-Access-Authenticated-User-Email": "someone@example.invalid" }],
+  ])("refuses one sent %s", async (_name, headers) => {
+    expect(await report(headers as Record<string, string>)).toEqual({ status: 403, forwarded: false });
+  });
+
+  it("keeps one from a signed-in person whose token cannot be checked, so an outage still reports its errors", async () => {
+    expect(await report({ "Cf-Connecting-Ip": "203.0.113.9", "Cf-Access-Jwt-Assertion": "not.a.token" })).toEqual({ status: 200, forwarded: true });
+  });
+
+  it("keeps one from the tailnet, which carries no sign-in headers", async () => {
+    expect(await report({})).toEqual({ status: 200, forwarded: true });
+  });
+});
+
+describe("the size limit when no Content-Length is sent", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  const CHUNK = 64 * 1024;
+
+  function streamed(bytes: Uint8Array, step = CHUNK) {
+    const read = { bytes: 0 };
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (read.bytes >= bytes.length) return controller.close();
+        const piece = bytes.slice(read.bytes, read.bytes + step);
+        read.bytes += piece.length;
+        controller.enqueue(piece);
+      },
+    });
+    const init = { method: "POST", body, duplex: "half" } as RequestInit;
+    return { read, request: new Request("https://crm.example.invalid/api/glitchtip-tunnel", init) };
+  }
+
+  it("refuses a body over the limit and stops reading it there", async () => {
+    vi.stubEnv("GLITCHTIP_DSN", DSN);
+    const forwarded = vi.fn(async () => new Response(null, { status: 200 }));
+    vi.stubGlobal("fetch", forwarded);
+    const { read, request } = streamed(new Uint8Array(5 * 1024 * 1024).fill(97));
+    expect(request.headers.get("content-length")).toBeNull();
+    const res = await POST(request);
+    expect(res.status).toBe(413);
+    expect(read.bytes).toBeLessThanOrEqual(MAX_ENVELOPE_BYTES + 2 * CHUNK);
+    expect(forwarded).not.toHaveBeenCalled();
+  });
+
+  it("still forwards a report within the limit, a character split between two pieces included", async () => {
+    vi.stubEnv("GLITCHTIP_DSN", DSN);
+    let sent = "";
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      sent = String(init.body);
+      return new Response(null, { status: 200 });
+    });
+    const res = await POST(streamed(new TextEncoder().encode(envelope({ event: { message: "caf\u00e9 \u00a35 \u2713" } })), 1).request);
+    expect(res.status).toBe(200);
+    expect(sent).toContain("caf\u00e9 \u00a35 \u2713");
+  });
+});
+
+describe("a malformed envelope is refused, never a 500", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+  const header = JSON.stringify({ event_id: "e1", dsn: DSN });
+  it.each([
+    ["a null header", "null\n"],
+    ["a null item header", `${header}\nnull\n{}\n`],
+    ["a null event", `${header}\n{"type":"event"}\nnull\n`],
+  ])("%s", async (_name, body) => {
+    vi.stubEnv("GLITCHTIP_DSN", DSN);
+    const forwarded = vi.fn(async () => new Response(null, { status: 200 }));
+    vi.stubGlobal("fetch", forwarded);
+    const res = await POST(new Request("https://crm.example.invalid/api/glitchtip-tunnel", { method: "POST", body }));
+    expect(res.status).toBeGreaterThanOrEqual(400);
+    expect(res.status).toBeLessThan(500);
+    expect(forwarded).not.toHaveBeenCalled();
   });
 });

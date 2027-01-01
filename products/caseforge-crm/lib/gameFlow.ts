@@ -20,6 +20,8 @@ export interface DemoCard {
 
   revision: number;
   matterId?: string;
+
+  mode?: "auto" | "manual";
 }
 
 export interface DemoEvent {

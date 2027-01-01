@@ -4,7 +4,7 @@ import { DEMO_WINDOWS, shiftForBanner, toggleAll, clampPosition, clampSize, focu
 const vp = { w: 1400, h: 900 };
 
 describe("demo windows", () => {
-  it("has the five windows, all closed to begin with", () => {
+  it("has the six windows, all closed to begin with", () => {
     const list = initialWindows(vp);
     expect(list.map((w) => w.id)).toEqual([...DEMO_WINDOWS]);
     expect(list.every((w) => !w.open)).toBe(true);
@@ -24,7 +24,7 @@ describe("demo windows", () => {
     const minimised = patchWindow(initialWindows(vp), "inbox", { minimised: true });
     const opened = openAll(minimised);
     expect(opened.every((w) => w.open && !w.minimised)).toBe(true);
-    expect(new Set(opened.map((w) => w.z)).size).toBe(5);
+    expect(new Set(opened.map((w) => w.z)).size).toBe(6);
   });
 
   it("puts the window pressed last in front", () => {
@@ -71,7 +71,7 @@ describe("the DEMO button pressed again", () => {
     expect(closed.map(({ x, y, w, h }) => ({ x, y, w, h }))).toEqual(opened.map(({ x, y, w, h }) => ({ x, y, w, h })));
   });
 
-  it("opens all five again on the next press, none of them minimised", () => {
+  it("opens all six again on the next press, none of them minimised", () => {
     const reopened = toggleAll(toggleAll(openAll(initialWindows(vp))));
     expect(reopened.every((w) => w.open && !w.minimised)).toBe(true);
   });

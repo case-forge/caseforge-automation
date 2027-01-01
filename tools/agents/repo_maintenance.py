@@ -1001,7 +1001,7 @@ def default_doc_paths(repo_root: str | Path | None = None, *, include_runtime_da
     for rel in single_files:
         if (root / rel).exists():
             paths.add(rel)
-    for dirname in ("context", "tasks", "skills", "templates", ".github/agents"):
+    for dirname in ("context", "tasks", "skills", "templates"):
         base = root / dirname
         if not base.exists():
             continue

@@ -3,8 +3,7 @@ from __future__ import annotations
 import re
 
 
-def _normalise_space(value: object) -> str:
-    return re.sub(r"\s+", " ", str(value or "").replace("\xa0", " ")).strip()
+from text_clean import squash_space as _normalise_space
 
 
 def derive_surname(client_name: str) -> str:

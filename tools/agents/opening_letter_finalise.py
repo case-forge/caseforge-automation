@@ -42,8 +42,7 @@ EMAIL_RE = re.compile(r"(?i)\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 FIRM_EMAIL_DOMAIN = "example.org"
 
 
-def clean_text(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "").replace("\xa0", " ")).strip()
+from text_clean import squash_space as clean_text
 
 
 def known_text(value: Any) -> str:

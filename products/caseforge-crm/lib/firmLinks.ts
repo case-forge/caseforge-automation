@@ -1,5 +1,5 @@
 
-import { ADMIN_LINK_DEFAULTS, EXPORT_BOARD_DEFAULT } from "./firmDefaults";
+import { ADMIN_LINK_DEFAULTS, EXPORT_BOARD_DEFAULT, RESCUE_DEFAULT } from "./firmDefaults";
 
 export type FirmLink = {
   label: string;
@@ -37,6 +37,8 @@ function webAddress(value: string | undefined): string {
 }
 
 export const EXPORT_BOARD_URL: string = webAddress(process.env.NEXT_PUBLIC_FIRM_LINK_EXPORT_BOARD) || EXPORT_BOARD_DEFAULT;
+
+export const RESCUE_URL: string = webAddress(process.env.NEXT_PUBLIC_FIRM_LINK_RESCUE) || RESCUE_DEFAULT;
 
 export function buildFirmLinks(umamiUrl: string | undefined): FirmLink[] {
   const umami = webAddress(umamiUrl);

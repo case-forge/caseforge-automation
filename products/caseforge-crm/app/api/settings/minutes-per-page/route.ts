@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { refuseUnlessDev } from "@/lib/crmRole";
 import { editorFor } from "@/lib/editor";
-import { hubGetJson, hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubGetJson, hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { validMinutesPerPage } from "@/lib/minutesPerPage";
 import { DEFAULT_MINUTES_PER_PAGE } from "@/lib/types";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
@@ -29,12 +29,8 @@ export async function PUT(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: { minutes_per_page?: unknown };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const value = payload.minutes_per_page;
   if (!validMinutesPerPage(value)) {
     return Response.json({ error: "minutes per page must be a whole number, 1 to 60" }, { status: 400 });

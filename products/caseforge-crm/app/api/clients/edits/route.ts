@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { detailMessage, hubIdentityHeaders } from "@/lib/hubProxy";
+import { asText, detailMessage, hubIdentityHeaders, readJsonObject, refuseNonText } from "@/lib/hubProxy";
 import { stubListEdits, stubRecordEdit } from "@/lib/stub";
 import type { ClientEdit } from "@/lib/types";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
@@ -70,15 +70,13 @@ export async function POST(request: NextRequest): Promise<Response> {
     return rejection;
   }
 
-  let payload: { matter_id?: string; field_name?: string; new_value?: string; note?: string };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
-  const matterId = (payload.matter_id ?? "").trim();
-  const fieldName = (payload.field_name ?? "").trim();
-  const newValue = (payload.new_value ?? "").trim();
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
+  const notText = refuseNonText(payload, ["new_value", "note"]);
+  if (notText) return notText;
+  const matterId = asText(payload.matter_id);
+  const fieldName = asText(payload.field_name);
+  const newValue = asText(payload.new_value);
   const editorName = editorFor(remoteUser);
 
   if (!matterId || !fieldName || typeof payload.new_value !== "string") {
@@ -94,7 +92,7 @@ export async function POST(request: NextRequest): Promise<Response> {
         matterId,
         fieldName,
         newValue,
-        note: (payload.note ?? "").trim(),
+        note: asText(payload.note),
         editedBy: editorName,
       });
       return Response.json(row, { status: 201 });
@@ -125,7 +123,7 @@ export async function POST(request: NextRequest): Promise<Response> {
         matter_id: matterId,
         field_name: fieldName,
         new_value: newValue,
-        note: (payload.note ?? "").trim(),
+        note: asText(payload.note),
         edited_by: editorName,
       }),
       signal: request.signal,

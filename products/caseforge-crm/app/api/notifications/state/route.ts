@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { stubSetNotificationState } from "@/lib/stubNotifications";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -14,12 +14,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const nid = String(payload.nid ?? "").trim().slice(0, 200);
   const state = String(payload.state ?? "").trim();
   const by = editorFor(remoteUser);

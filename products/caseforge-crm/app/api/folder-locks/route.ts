@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { refuseUnlessDev } from "@/lib/crmRole";
 import { editorFor } from "@/lib/editor";
-import { hubGetJson, hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubGetJson, hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { stubFolderLocks, stubSetFolderLock } from "@/lib/stubFolderLocks";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -25,12 +25,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const folder = String(payload.folder ?? "").trim();
   const by = editorFor(remoteUser);
   if (!folder) return Response.json({ error: "folder is required" }, { status: 400 });

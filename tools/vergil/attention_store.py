@@ -39,6 +39,12 @@ class AttentionNotFound(AttentionError):
 _ensured: set[str] = set()
 
 
+
+def _referrer() -> str:
+    import firm_profile
+
+    return firm_profile.load_profile().referrer_name()
+
 def _ddl_statements() -> list[str]:
     text = "\n".join(line for line in MIGRATION_PATH.read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("--"))
     text = re.sub(r"\s+--[^\n]*", "", text)
@@ -382,8 +388,8 @@ def new_client_notice(matter_id: Any, client_name: str, *, now: dt.datetime | No
         message_key=f"new-client:{mid}",
         matter_id=mid,
         who=client_name,
-        subject="New referrer referral",
-        summary="A new referrer client has come in.",
+        subject=f"New {_referrer()} referral",
+        summary=f"A new {_referrer()} client has come in.",
         label="NEW REFERRAL",
         now=now,
     )

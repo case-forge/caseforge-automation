@@ -21,7 +21,7 @@ Environment=CASEFORGE_CHAT_API_HOST=127.0.0.1
 Environment=CASEFORGE_CF_ACCESS_TEAM_DOMAIN=example.cloudflareaccess.com
 Environment=CASEFORGE_CF_ACCESS_CLIENT_VIEWER_AUD=0000000000000000000000000000000000000000000000000000000000000000
 Environment=DOCUMENSO_API_ENABLED=1
-Environment=CASEFORGE_CHAT_ADMIN_USERS=alex@example.org
+Environment=CASEFORGE_CHAT_ADMIN_USERS=alex@example.org,solicitor@example.org,cu@example.org,examplefamilylaw@gmail.com
 Environment=CASEFORGE_DEV_USERS=alex@example.org
 Environment=CASEFORGE_TAILNET_DEV_LOGINS=
 ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/vergil/api.py'

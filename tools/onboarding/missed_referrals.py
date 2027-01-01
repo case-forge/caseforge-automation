@@ -33,8 +33,8 @@ class MissedReferralError(ValueError):
 def _intake_module():
     global _intake
     if _intake is None:
-        path = TOOLS_DIR / "onboarding" / "referralpartner-intake-check.py"
-        spec = importlib.util.spec_from_file_location("referralpartner_intake_check", path)
+        path = TOOLS_DIR / "onboarding" / "referrer_intake_check.py"
+        spec = importlib.util.spec_from_file_location("referrer_intake_check", path)
         module = importlib.util.module_from_spec(spec)
         assert spec and spec.loader
         spec.loader.exec_module(module)
@@ -180,7 +180,7 @@ def create(message_ids: list[str], by: str) -> list[dict[str, Any]]:
         report = Path(tmp) / "report.json"
         report.write_text(json.dumps({"rows": rows}), encoding="utf-8")
         proc = subprocess.run(
-            [sys.executable, str(TOOLS_DIR / "onboarding" / "referralpartner-intake-check.py"), "--report-json", str(report)],
+            [sys.executable, str(TOOLS_DIR / "onboarding" / "referrer_intake_check.py"), "--report-json", str(report)],
             cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=600, check=False,
         )
     results = _results_since(dv, log_start, ids)

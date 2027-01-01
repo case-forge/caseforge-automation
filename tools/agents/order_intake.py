@@ -25,6 +25,12 @@ class WorkflowResult:
     error_text: str = ""
 
 
+
+def _process_server_name() -> str:
+    import firm_profile
+
+    return firm_profile.load_profile().process_server.name or "the process server"
+
 def normalise_text(value: str) -> str:
     return " ".join(str(value or "").lower().split())
 
@@ -215,7 +221,7 @@ def _artifact_payload(kind: str, payload: dict[str, Any], matter: dict[str, Any]
                     "notice of acting",
                     "respondent information",
                 ],
-                "statement_of_service_owner": "referrer / process server",
+                "statement_of_service_owner": f"{_process_server_name()} / process server",
             }
         )
     if kind == "counsel_follow_up_task":

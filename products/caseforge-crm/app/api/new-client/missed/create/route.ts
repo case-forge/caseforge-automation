@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { editorFor } from "@/lib/editor";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
-import { hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { STUB_MISSED_REFERRALS } from "@/lib/stubClients";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -14,12 +14,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const ids = Array.isArray(payload.message_ids) ? payload.message_ids.map((v) => String(v)).filter(Boolean) : [];
   if (ids.length === 0) return Response.json({ error: "Pick at least one referral." }, { status: 400 });
   if (ids.length > 10) return Response.json({ error: "Pick at most 10 at a time." }, { status: 400 });

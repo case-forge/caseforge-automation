@@ -6,6 +6,7 @@ import * as route from "../app/api/today/route";
 import {
   asOf,
   draftLinkText,
+  draftWarnings,
   isStepTile,
   itemLine,
   stepLine,
@@ -169,5 +170,37 @@ describe("scheduled drafts", () => {
     expect(draftLinkText(item(""))).toBe("Open draft");
     expect(scheduledLabel("not a time")).toBe("");
     expect(scheduledLabel(undefined)).toBe("");
+  });
+});
+
+describe("what a draft still needs before it is sent", () => {
+  const row = (check?: unknown) => ({ matter_id: "1", client_name: "Test", ...(check ? { check } : {}) });
+
+  it("says what is missing and where, once for each place", () => {
+    expect(draftWarnings(row({ to_finish: [{ where: "email", what: "TBC" }, { where: "email", what: "[court]" }, { where: "Order.docx", what: "TBC" }] }))).toEqual([
+      "Not ready to send. Still to fill in: TBC, [court] in the email; TBC in the attachment Order.docx.",
+    ]);
+  });
+
+  it("names three places, then counts the rest", () => {
+    const five = ["a", "b", "c", "d", "e"].map((n) => ({ where: `${n}.docx`, what: "TBC" }));
+    expect(draftWarnings(row({ to_finish: five }))[0]).toMatch(/c\.docx; and 2 more\.$/);
+  });
+
+  it("never passes an unread or unchecked file as finished, and asks for the email's own warning to be taken out", () => {
+    expect(draftWarnings(row({ to_finish: [], unread: ["Order.pdf"], checking: true, marked: true }))).toEqual([
+      'Before sending, delete the "NOT READY TO SEND" warning from the subject and the top of the email.',
+      "Could not check Order.pdf. Open it before sending.",
+      "Still checking the attachments. Refresh in a minute.",
+    ]);
+  });
+
+  it("says nothing for a finished draft or a row with no draft", () => {
+    expect(draftWarnings(row({ to_finish: [], unread: [], checking: false, marked: false }))).toEqual([]);
+    expect(draftWarnings(row())).toEqual([]);
+  });
+
+  it("is shown on the row", () => {
+    expect(readFileSync(fileURLToPath(new URL("../components/TodayBoard.tsx", import.meta.url)), "utf8")).toContain("draftWarnings(item).map");
   });
 });

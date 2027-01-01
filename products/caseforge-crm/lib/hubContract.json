@@ -1630,6 +1630,10 @@
      },
      "type": "array"
     },
+    "checking": {
+     "default": false,
+     "type": "boolean"
+    },
     "client_name": {
      "default": "",
      "type": "string"
@@ -1644,6 +1648,10 @@
     },
     "id": {
      "type": "string"
+    },
+    "marked": {
+     "default": false,
+     "type": "boolean"
     },
     "matter_id": {
      "default": "",
@@ -1661,6 +1669,21 @@
     },
     "subject": {
      "type": "string"
+    },
+    "to_finish": {
+     "items": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "unread": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
     },
     "web_link": {
      "default": "",

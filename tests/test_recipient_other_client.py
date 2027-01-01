@@ -225,3 +225,26 @@ def test_client_email_owner_lookup_feeds_the_check(monkeypatch, tmp_path):
     assert check.decision == ri.NEEDS_CONFIRMATION and "matter 202" in check.reason
     own = _check("Dear Jane,", addresses=["jane.doe@example.com"], owner_lookup=clientdb_sql.client_email_owner_lookup(["jane.doe@example.com"]))
     assert own.decision == ri.ALLOW
+
+
+def test_matters_by_party_surnames_reads_the_other_party_not_the_client(monkeypatch, tmp_path):
+    path = tmp_path / "pairs.db"
+    conn = sqlite3.connect(path)
+    conn.executescript(
+        """
+        CREATE TABLE people (person_id INTEGER PRIMARY KEY, canonical_name TEXT);
+        CREATE TABLE matters (matter_id INTEGER PRIMARY KEY, primary_person_id INTEGER, client_role TEXT);
+        CREATE TABLE matter_parties (matter_party_id INTEGER PRIMARY KEY, matter_id INTEGER, role TEXT, display_name TEXT);
+        INSERT INTO people VALUES (1, 'Ann EXAMPLE'), (2, 'Testa Example'), (3, 'Dan Other');
+        INSERT INTO matters VALUES (900, 1, NULL), (901, 2, 'Applicant'), (902, 3, 'Respondent');
+        INSERT INTO matter_parties VALUES (1, 900, 'Respondent', 'Bob OTHER'), (2, 901, 'respondent', 'Dan Other'),
+            (3, 901, 'Applicant', 'Testa Example'), (4, 902, 'Respondent', 'Dan Other'), (5, 902, 'Applicant', 'Testa Example');
+        """
+    )
+    conn.commit()
+    conn.close()
+    clientdb_sql = _load_clientdb_sql(monkeypatch, path)
+    found = clientdb_sql.matters_by_party_surnames
+    assert [r["matter_id"] for r in found("Example", "Other")] == [900, 901]
+    assert [r["matter_id"] for r in found("Other", "Example")] == [902]
+    assert found("Other", "Other") == [] and found("", "Other") == []

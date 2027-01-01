@@ -321,6 +321,11 @@ export function asText(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+export function refuseNonText(payload: Record<string, unknown>, names: readonly string[]): Response | null {
+  const bad = names.find((name) => payload[name] !== undefined && typeof payload[name] !== "string");
+  return bad ? Response.json({ error: `${bad} must be text` }, { status: 400 }) : null;
+}
+
 export function asPositiveInt(value: unknown): number | null {
   const n = typeof value === "number" ? value : typeof value === "string" && /^\d+$/.test(value.trim()) ? Number(value) : NaN;
   return Number.isInteger(n) && n > 0 ? n : null;

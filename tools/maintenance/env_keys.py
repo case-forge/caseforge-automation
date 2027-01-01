@@ -8,20 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from env_bootstrap import parse_env_file
-
-
-def _shape(value: str) -> str:
-    "A length + character-class summary, never the value itself."
-    if not value:
-        return "empty"
-    classes = []
-    if any(c.isalpha() for c in value):
-        classes.append("alpha")
-    if any(c.isdigit() for c in value):
-        classes.append("digit")
-    if any(not c.isalnum() for c in value):
-        classes.append("symbol")
-    return f"{len(value)} chars, {'+'.join(classes) or 'none'}"
+from load_kv_secrets import _shape
 
 
 def main() -> int:

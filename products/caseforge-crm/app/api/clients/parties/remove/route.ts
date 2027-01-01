@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { hubIdentityHeaders } from "@/lib/hubProxy";
+import { asText, hubIdentityHeaders, readJsonObject, refuseNonText } from "@/lib/hubProxy";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
 export const dynamic = "force-dynamic";
@@ -15,20 +15,18 @@ export async function POST(request: NextRequest): Promise<Response> {
     return rejection;
   }
 
-  let payload: { matter_id?: string; party_id?: string; note?: string };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
-  const matterId = (payload.matter_id ?? "").trim();
-  const partyId = (payload.party_id ?? "").trim();
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
+  const notText = refuseNonText(payload, ["note"]);
+  if (notText) return notText;
+  const matterId = asText(payload.matter_id);
+  const partyId = asText(payload.party_id);
   const editedBy = editorFor(remoteUser);
   if (!matterId || !partyId) {
     return Response.json({ error: "matter_id and party_id are both required" }, { status: 400 });
   }
 
-  const body = { matter_id: matterId, party_id: partyId, edited_by: editedBy, note: (payload.note ?? "").trim() };
+  const body = { matter_id: matterId, party_id: partyId, edited_by: editedBy, note: asText(payload.note) };
 
   if (process.env.CASEFORGE_HUB_API_STUB === "1") {
     return Response.json({ removed: true, party_id: partyId }, { status: 200 });

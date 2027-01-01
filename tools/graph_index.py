@@ -858,16 +858,21 @@ def _client_folder_paths(root_name: str) -> list[str]:
     like = prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     with ops_db.connect() as conn:
         rows = conn.execute(
-            "SELECT path FROM onedrive_items WHERE item_type = 'folder' AND deleted_at_utc IS NULL "
+            "SELECT path, item_type FROM onedrive_items WHERE deleted_at_utc IS NULL "
             "AND path LIKE ? ESCAPE '\\' COLLATE NOCASE",
             (like,),
         ).fetchall()
-    out = []
-    for (path,) in rows:
-        rest = path[len(prefix):].strip("/")
-        if rest and "/" not in rest:
-            out.append(path)
-    return sorted(set(out))
+    out: dict[str, str] = {}
+    left_behind: dict[str, str] = {}
+    for path, item_type in rows:
+        name, _, below = path[len(prefix):].strip("/").partition("/")
+        if not name:
+            continue
+        if below:
+            left_behind.setdefault(name.lower(), prefix + name)
+        elif item_type == "folder":
+            out[name.lower()] = path
+    return sorted({**left_behind, **out}.values())
 
 
 def select_rolling_slice(paths: list[str], percent: int, rebuilt: dict[str, str]) -> list[str]:
@@ -1130,6 +1135,37 @@ def _refresh_one_root(
     return {"root": root_name, "mode": "full" if full else "delta", "processed": added, "deleted": deleted}
 
 
+def _indexed_folder_id(folder_path: str, drive_id: str) -> str:
+    cleaned = ops_db.normalise_graph_path(folder_path)
+    with ops_db.connect() as conn:
+        rows = conn.execute(
+            "SELECT path, item_id, parent_item_id FROM onedrive_items WHERE drive_id = ? AND deleted_at_utc IS NULL "
+            "AND (path = ? COLLATE NOCASE OR (path >= ? COLLATE NOCASE AND path < ? COLLATE NOCASE)) ORDER BY path",
+            (drive_id, cleaned, f"{cleaned}/", f"{cleaned}0"),
+        ).fetchall()
+    parent = ""
+    for path, item_id, parent_id in rows:
+        if len(path) == len(cleaned):
+            return str(item_id)
+        if not parent and "/" not in path[len(cleaned) + 1:]:
+            parent = str(parent_id or "")
+    return parent
+
+
+def _find_moved_folder(folder_path: str, drive_id: str, access_token: Any) -> dict | None:
+    item_id = _indexed_folder_id(folder_path, drive_id)
+    if not item_id:
+        return None
+    try:
+        item = _graph_get(f"{GRAPH}/drives/{drive_id}/items/{urllib.parse.quote(item_id, safe='')}", access_token)
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        return None
+    new_path = _logical_path(item, drive_id)
+    return item if "folder" in item and _matter_folder_from_path(new_path) else None
+
+
 def _refresh_one_matter_folder(*, folder_path: str, drive_id: str, access_token: str) -> dict[str, Any]:
     root_name = _root_from_path(folder_path)
     if root_name not in ROOTS:
@@ -1138,7 +1174,21 @@ def _refresh_one_matter_folder(*, folder_path: str, drive_id: str, access_token:
         raise RuntimeError(f"Hot refresh is excluded for archive/concluded folder: {folder_path}")
     print(f"  Rebuilding hot matter folder {folder_path} ...", file=sys.stderr)
     started = _utc_now_z()
-    item = _resolve_item(folder_path, drive_id, access_token)
+    moved_from = ""
+    try:
+        item = _resolve_item(folder_path, drive_id, access_token)
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        found = _find_moved_folder(folder_path, drive_id, access_token)
+        if found is None:
+            ops_db.reset_path_for_full_refresh(folder_path, drive_id)
+            print("    not found (HTTP 404); its index rows are marked deleted", file=sys.stderr)
+            return {"path": folder_path, "root": root_name, "processed": 0, "deleted": 0, "gone": True}
+        item, moved_from = found, folder_path
+        folder_path = _logical_path(item, drive_id)
+        root_name = _root_from_path(folder_path)
+        print(f"    moved; rebuilding it at {folder_path}", file=sys.stderr)
     item_id = item["id"]
     root_entry = _entry_from_graph_item(item, drive_id, root_name)
     start_url = (
@@ -1160,10 +1210,13 @@ def _refresh_one_matter_folder(*, folder_path: str, drive_id: str, access_token:
     written = ops_db.replace_onedrive_subtree(
         folder_path, drive_id, entries, deleted_item_ids=deleted_ids, root_name=root_name
     )
+    if moved_from:
+        ops_db.reset_path_for_full_refresh(moved_from, drive_id)
     ops_db.set_meta(_hot_rebuilt_key(folder_path), started)
     deleted = len(deleted_ids)
     print(f"    {written} items rebuilt, {deleted} deleted", file=sys.stderr)
-    return {"path": folder_path, "root": root_name, "processed": written, "deleted": deleted}
+    stats = {"path": folder_path, "root": root_name, "processed": written, "deleted": deleted}
+    return {**stats, "moved_from": moved_from} if moved_from else stats
 
 
 def _refresh_roots(

@@ -103,8 +103,7 @@ class GraphNoticeClient:
         return items
 
 
-def clean_text(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+from text_clean import squash_space_re as clean_text
 
 
 def known_text(value: Any) -> str:

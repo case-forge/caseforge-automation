@@ -1,0 +1,12 @@
+[Unit]
+Description=Check the e-signing file store's certificate every Sunday night
+
+[Timer]
+OnCalendar=Sun *-*-* 03:52:17
+AccuracySec=1s
+RandomizedDelaySec=5m
+Persistent=true
+Unit=esign-ts-cert-renew.service
+
+[Install]
+WantedBy=timers.target

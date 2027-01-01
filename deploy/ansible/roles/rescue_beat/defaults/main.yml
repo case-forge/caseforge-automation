@@ -1,0 +1,10 @@
+---
+rescue_beat_enabled: false
+rescue_beat_app_dir: /opt/caseforge-rescue
+rescue_beat_env_file: /etc/caseforge-rescue.env
+rescue_beat_source_dir: "{{ repo_checkout_dir }}/tools/monitoring"
+rescue_beat_troubleshooter_env_file: /etc/caseforge-troubleshooter.env
+rescue_beat_troubleshooter_model: anthropic/claude-haiku-5.5
+rescue_beat_goose: "{{ checkout_owner_home }}/.local/bin/goose"
+rescue_beat_url: ""
+rescue_beat_crm_url: ""

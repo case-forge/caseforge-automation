@@ -19,18 +19,15 @@ describe("the first choice", () => {
   });
 });
 
-describe("the demo referral buttons", () => {
-  it("are offered only in the demo", () => {
-    const demo = render(createElement(NewClientChoice, { onEmail: noop, onManual: noop, onMissing: noop, onCancel: noop, demo: { onAuto: noop, onManual: noop } }));
-    expect(demo).toContain("Add auto referral (demo)");
-    expect(demo).toContain("Add manual referral (demo)");
-    expect(html0()).not.toContain("referral (demo)");
+describe("the demo's own clients", () => {
+  it("are added from the Demo window, not from New client", () => {
+    const html = render(createElement(NewClientChoice, { onEmail: noop, onManual: noop, onMissing: noop, onCancel: noop }));
+    expect(html).not.toMatch(/demo|referral \(/i);
+    const game = readFileSync(fileURLToPath(new URL("../../training-engine/public/index.html", import.meta.url)), "utf8");
+    const box = game.slice(game.indexOf('data-window="demo"'), game.indexOf("</header>"));
+    for (const text of ["New auto client", "New manual client", 'id="checklist"', 'id="stageJumpMenu"']) expect(box).toContain(text);
   });
 });
-
-function html0() {
-  return render(createElement(NewClientChoice, { onEmail: noop, onManual: noop, onMissing: noop, onCancel: noop }));
-}
 
 describe("the telephone field", () => {
   it("is always visible, with no reveal button", () => {

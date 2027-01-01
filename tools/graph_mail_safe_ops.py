@@ -539,25 +539,6 @@ def _audit_graph_call_best_effort(event: Dict[str, Any]) -> None:
         pass
 
 
-MAX_RETRY_AFTER_SECONDS = 120.0
-_RETRY_STATUSES = (429, 503, 504)
-_RETRY_IDEMPOTENT_STATUSES = (500, 502)
-_IDEMPOTENT_METHODS = ("GET", "HEAD", "PUT", "DELETE")
-
-
-def _parse_retry_after(value: str) -> Optional[float]:
-    if not value:
-        return None
-    value = value.strip()
-    if not value:
-        return None
-    try:
-        parsed = float(value)
-        return min(max(0.0, parsed), MAX_RETRY_AFTER_SECONDS)
-    except ValueError:
-        return None
-
-
 def _normalise_written_mail_categories(values: Sequence[Any]) -> Tuple[List[str], bool]:
     out: List[str] = []
     changed = False
@@ -730,14 +711,8 @@ def _request_json(
             duration_ms = int((time.perf_counter() - start) * 1000)
             request_id = _response_header(exc.headers, "request-id")
             client_request_id = _response_header(exc.headers, "client-request-id")
-            retry_after = _parse_retry_after(str(exc.headers.get("Retry-After", ""))) if exc.headers else None
-            retryable = (status in _RETRY_STATUSES and not (status == 504 and method.upper() == "POST")) or (
-                status in _RETRY_IDEMPOTENT_STATUSES and method.upper() in _IDEMPOTENT_METHODS
-            )
-            if retryable and attempt < max_retries:
-                delay = retry_after if retry_after is not None else retry_base_seconds * (2**attempt)
-                if status == 429:
-                    graph_cooldown.record_429(delay)
+            if graph_cooldown.should_retry(status, method, idempotent_5xx=True) and attempt < max_retries:
+                delay = graph_cooldown.retry_delay(exc.headers, status, attempt, retry_base_seconds)
                 _audit_graph_call_best_effort(
                     {
                         "type": "graph-http-call",
@@ -1627,11 +1602,12 @@ _DRAFT_REFERENCE_RE = re.compile(r"\b\d{6}/\d{2}[A-Z]{2}\b")
 
 def _record_draft_created(created: Dict[str, Any], payload: Dict[str, Any], *, matter_id: str, client_name: str, source: str) -> None:
     try:
+        from documents.placeholder_check import plain_subject
         from usage.draft_change_log import snapshot_from_payload
         from usage.output_feedback import record_output_once
 
         snapshot_from_payload(created, payload)
-        subject = str(payload.get("subject") or "")
+        subject = plain_subject(payload.get("subject"))
         found = _DRAFT_REFERENCE_RE.search(subject)
         record_output_once(
             {
@@ -1660,11 +1636,13 @@ def _record_draft_created(created: Dict[str, Any], payload: Dict[str, Any], *, m
 def stale_ai_drafts(
     rows: List[Dict[str, Any]], *, recipient: str, subjects: Iterable[str], keep_id: str = "", body_has: str = ""
 ) -> tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    from documents.placeholder_check import plain_subject
+
     wanted, who = {str(s) for s in subjects}, str(recipient or "").strip().lower()
     delete: List[Dict[str, Any]] = []
     leave: List[Dict[str, Any]] = []
     for row in rows:
-        if not who or row.get("id") == keep_id or row.get("subject") not in wanted:
+        if not who or row.get("id") == keep_id or plain_subject(row.get("subject")) not in wanted:
             continue
         to = [str((x.get("emailAddress") or {}).get("address") or "").lower() for x in row.get("toRecipients") or []]
         if to != [who] or (body_has and body_has not in str((row.get("body") or {}).get("content") or "")):
@@ -1806,7 +1784,7 @@ def create_reply_draft(
     client_name: str = "",
     source: str = "",
 ) -> Dict[str, Any]:
-    from documents.placeholder_check import with_unfinished_note
+    from documents.placeholder_check import NOTE_PREFIX, with_unfinished_note
 
     original = str(message_id or "").strip()
     if not original:
@@ -1816,10 +1794,13 @@ def create_reply_draft(
         "categories": draft_categories(),
     }
     changes = with_unfinished_note(changes)
+    warned = NOTE_PREFIX in changes["body"]["content"]
     created = client.graph("POST", client.mailbox_path(f"/messages/{urllib.parse.quote(original, safe='')}/createReply"))
     draft_id = str((created or {}).get("id") or "").strip()
     if not draft_id:
         raise RuntimeError("Outlook did not return the reply draft.")
+    if warned:
+        changes["subject"] = f"{NOTE_PREFIX}: {(created or {}).get('subject') or ''}".strip()
     draft_path = client.mailbox_path(f"/messages/{urllib.parse.quote(draft_id, safe='')}")
     try:
         updated = client.graph("PATCH", draft_path, json_body=changes) or {}
@@ -2037,3 +2018,14 @@ if __name__ == "__main__":
             )
         )
         raise SystemExit(2)
+
+
+def extract_message_id_from_notification(notification: dict[str, Any]) -> str:
+    resource_data = notification.get("resourceData") or {}
+    if isinstance(resource_data, dict) and resource_data.get("id"):
+        return str(resource_data.get("id") or "").strip()
+    resource = str(notification.get("resource") or "").strip()
+    match = re.search(r"/messages(?:\('([^']+)'\)|/([^/?]+))", resource, flags=re.IGNORECASE)
+    if not match:
+        return ""
+    return urllib.parse.unquote(match.group(1) or match.group(2) or "").strip()

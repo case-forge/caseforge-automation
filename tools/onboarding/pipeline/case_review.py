@@ -184,7 +184,7 @@ def _quiet(read, default):
 
 
 def facts(matter_id: str, *, ctx: Context | None = None, db_path: str | Path | None = None) -> dict[str, Any]:
-    from onboarding.pipeline import lexcel
+    from onboarding.pipeline import accreditation
 
     ctx = ctx or load_context(matter_id)
     mid = ctx.matter_id
@@ -194,7 +194,7 @@ def facts(matter_id: str, *, ctx: Context | None = None, db_path: str | Path | N
         "order_text": ctx.order_text.strip(),
         "onboarded": _quiet(lambda: _onboarded(mid, ctx.company_reference), ("", "")),
         "referral_source": _quiet(lambda: _referral_source(mid), ""),
-        "letters": {row["kind"]: row for row in _quiet(lambda: lexcel.state(mid, db_path=db_path)["letters"], [])},
+        "letters": {row["kind"]: row for row in _quiet(lambda: accreditation.state(mid, db_path=db_path)["letters"], [])},
         "hearings": _quiet(lambda: _hearings(ctx), None),
         "last_backup": _quiet(_last_backup_day, ""),
     }
@@ -253,7 +253,9 @@ def prefill(known: dict[str, Any], *, today: dt.date | None = None) -> dict[str,
     fill("r_date_opened", onboarded_source, text=onboarded_day)
     referral_partner = _is_referral_partner(known.get("referral_source", ""))
     if referral_partner:
-        fill("s_source", "The referral source on the matter record.", text="referrer referral")
+        import firm_profile
+
+        fill("s_source", "The referral source on the matter record.", text=f"{firm_profile.load_profile().referrer_name()} referral")
         for key, check in (("r_check_conflict", "conflict of interest check"), ("r_check_aml", "AML check"), ("r_check_id", "ID check"), ("r_check_address", "address check")):
             fill(key, f"Tied to the referrer intro: the {check} is dated the day the referral email arrived. Check it.", text=onboarded_day)
     fill("s_risk_assigned", "Every file starts at Normal. Change it to High if it is.", value="normal")

@@ -209,24 +209,8 @@ def _redact_graph_url(url: str) -> str:
     return text
 
 
-_GRAPH_FILES_RETRY_STATUSES = (429, 503, 504)
-
-
-MAX_RETRY_AFTER_SECONDS = 120.0
-
-
 def _should_retry(status: int, method: str) -> bool:
-    return status in _GRAPH_FILES_RETRY_STATUSES and not (status == 504 and str(method).upper() == "POST")
-
-
-def _parse_retry_after(value: str) -> float | None:
-    value = str(value or "").strip()
-    if not value:
-        return None
-    try:
-        return min(max(0.0, float(value)), MAX_RETRY_AFTER_SECONDS)
-    except ValueError:
-        return None
+    return graph_cooldown.should_retry(status, method)
 
 
 def _graph_file_event(
@@ -468,6 +452,94 @@ def token() -> str:
         return access_token
 
 
+def _send(
+    req: urllib.request.Request,
+    url: str,
+    access_token: str,
+    *,
+    timeout: float,
+    telemetry_context: dict[str, Any] | None,
+    max_retries: int,
+    retry_base_seconds: float,
+    parse_response: bool,
+) -> tuple[int, bytes]:
+    method = req.get_method().upper()
+    renewed = False
+    for attempt in range(max_retries + 1):
+        graph_cooldown.wait_for_cooldown()
+        started = time.monotonic()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                duration_ms = int((time.monotonic() - started) * 1000)
+                parsed_ok: dict[str, Any] | None = None
+                if parse_response:
+                    try:
+                        parsed_ok = json.loads(raw) if raw else {}
+                    except ValueError:
+                        parsed_ok = None
+                status_ok = int(getattr(resp, "status", 200) or 200)
+                _emit_graph_file_event(
+                    _graph_file_event(
+                        url=url,
+                        method=method,
+                        status=status_ok,
+                        success=True,
+                        duration_ms=duration_ms,
+                        telemetry_context=telemetry_context,
+                        attempt=attempt + 1,
+                        retries=attempt,
+                        **({"response": parsed_ok} if parse_response else {}),
+                    )
+                )
+                return status_ok, raw
+        except urllib.error.HTTPError as exc:
+            duration_ms = int((time.monotonic() - started) * 1000)
+            status = int(exc.code or 0)
+            if status == 401 and not renewed and access_token in _ISSUED_TOKENS:
+                renewed = True
+                _reset_token_cache()
+                access_token = token()
+                req.headers.pop("Authorization", None)
+                req.add_header("Authorization", f"Bearer {access_token}")
+                continue
+            retry = _should_retry(status, method) and attempt < max_retries
+            _emit_graph_file_event(
+                _graph_file_event(
+                    url=url,
+                    method=method,
+                    status=status,
+                    success=False,
+                    duration_ms=duration_ms,
+                    failure_class="http_error",
+                    telemetry_context=telemetry_context,
+                    attempt=attempt + 1,
+                    retries=attempt,
+                )
+            )
+            if retry:
+                time.sleep(graph_cooldown.retry_delay(exc.headers, status, attempt, retry_base_seconds))
+                continue
+            raise
+        except Exception:
+            duration_ms = int((time.monotonic() - started) * 1000)
+            _emit_graph_file_event(
+                _graph_file_event(
+                    url=url,
+                    method=method,
+                    status=0,
+                    success=False,
+                    duration_ms=duration_ms,
+                    failure_class="request_error",
+                    telemetry_context=telemetry_context,
+                    attempt=attempt + 1,
+                    retries=attempt,
+                )
+            )
+            raise
+    raise AssertionError("unreachable: the last attempt returns or raises")
+
+
 def graph_json(
     url: str,
     access_token: str,
@@ -484,92 +556,11 @@ def graph_json(
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {access_token}"}, data=body, method=method_upper)
     if body is not None:
         req.add_header("Content-Type", content_type or "application/octet-stream")
-    renewed = False
-    for attempt in range(max_retries + 1):
-        graph_cooldown.wait_for_cooldown()
-        started = time.monotonic()
-        try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                raw = resp.read()
-                duration_ms = int((time.monotonic() - started) * 1000)
-                try:
-                    parsed_ok: dict[str, Any] | None = json.loads(raw) if raw else {}
-                except ValueError:
-                    parsed_ok = None
-                _emit_graph_file_event(
-                    _graph_file_event(
-                        url=url,
-                        method=method_upper,
-                        status=int(getattr(resp, "status", 200) or 200),
-                        success=True,
-                        duration_ms=duration_ms,
-                        telemetry_context=telemetry_context,
-                        attempt=attempt + 1,
-                        retries=attempt,
-                        response=parsed_ok,
-                    )
-                )
-                return json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as exc:
-            duration_ms = int((time.monotonic() - started) * 1000)
-            status = int(exc.code or 0)
-            if status == 401 and not renewed and access_token in _ISSUED_TOKENS:
-                renewed = True
-                _reset_token_cache()
-                access_token = token()
-                req.headers.pop("Authorization", None)
-                req.add_header("Authorization", f"Bearer {access_token}")
-                continue
-            if _should_retry(status, method) and attempt < max_retries:
-                retry_after = _parse_retry_after(exc.headers.get("Retry-After", "")) if exc.headers else None
-                delay = retry_after if retry_after is not None else retry_base_seconds * (2**attempt)
-                if status == 429:
-                    graph_cooldown.record_429(delay)
-                _emit_graph_file_event(
-                    _graph_file_event(
-                        url=url,
-                        method=method_upper,
-                        status=status,
-                        success=False,
-                        duration_ms=duration_ms,
-                        failure_class="http_error",
-                        telemetry_context=telemetry_context,
-                        attempt=attempt + 1,
-                        retries=attempt,
-                    )
-                )
-                time.sleep(delay)
-                continue
-            _emit_graph_file_event(
-                _graph_file_event(
-                    url=url,
-                    method=method_upper,
-                    status=status,
-                    success=False,
-                    duration_ms=duration_ms,
-                    failure_class="http_error",
-                    telemetry_context=telemetry_context,
-                    attempt=attempt + 1,
-                    retries=attempt,
-                )
-            )
-            raise
-        except Exception:
-            duration_ms = int((time.monotonic() - started) * 1000)
-            _emit_graph_file_event(
-                _graph_file_event(
-                    url=url,
-                    method=method_upper,
-                    status=0,
-                    success=False,
-                    duration_ms=duration_ms,
-                    failure_class="request_error",
-                    telemetry_context=telemetry_context,
-                    attempt=attempt + 1,
-                    retries=attempt,
-                )
-            )
-            raise
+    _status, raw = _send(
+        req, url, access_token, timeout=90, telemetry_context=telemetry_context,
+        max_retries=max_retries, retry_base_seconds=retry_base_seconds, parse_response=True,
+    )
+    return json.loads(raw) if raw else {}
 
 
 def _graph_post_json(
@@ -589,74 +580,19 @@ def _graph_post_json(
         data=body,
         method="POST",
     )
-    for attempt in range(max_retries + 1):
-        graph_cooldown.wait_for_cooldown()
-        started = time.monotonic()
+    try:
+        status, raw = _send(
+            req, url, access_token, timeout=30, telemetry_context=telemetry_context,
+            max_retries=max_retries, retry_base_seconds=retry_base_seconds, parse_response=True,
+        )
+    except urllib.error.HTTPError as exc:
+        parsed: dict[str, Any] = {}
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                raw = resp.read()
-                duration_ms = int((time.monotonic() - started) * 1000)
-                try:
-                    parsed_ok: dict[str, Any] | None = json.loads(raw) if raw else {}
-                except ValueError:
-                    parsed_ok = None
-                _emit_graph_file_event(
-                    _graph_file_event(
-                        url=url,
-                        method="POST",
-                        status=int(getattr(resp, "status", 200) or 200),
-                        success=True,
-                        duration_ms=duration_ms,
-                        telemetry_context=telemetry_context,
-                        attempt=attempt + 1,
-                        retries=attempt,
-                        response=parsed_ok,
-                    )
-                )
-                return resp.status, json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as exc:
-            duration_ms = int((time.monotonic() - started) * 1000)
-            status = int(exc.code or 0)
-            raw = exc.read()
-            parsed: dict[str, Any] = {}
-            try:
-                parsed = json.loads(raw)
-            except Exception:
-                pass
-            if _should_retry(status, "POST") and attempt < max_retries:
-                retry_after = _parse_retry_after(exc.headers.get("Retry-After", "")) if exc.headers else None
-                delay = retry_after if retry_after is not None else retry_base_seconds * (2**attempt)
-                if status == 429:
-                    graph_cooldown.record_429(delay)
-                _emit_graph_file_event(
-                    _graph_file_event(
-                        url=url,
-                        method="POST",
-                        status=status,
-                        success=False,
-                        duration_ms=duration_ms,
-                        failure_class="http_error",
-                        telemetry_context=telemetry_context,
-                        attempt=attempt + 1,
-                        retries=attempt,
-                    )
-                )
-                time.sleep(delay)
-                continue
-            _emit_graph_file_event(
-                _graph_file_event(
-                    url=url,
-                    method="POST",
-                    status=status,
-                    success=False,
-                    duration_ms=duration_ms,
-                    failure_class="http_error",
-                    telemetry_context=telemetry_context,
-                    attempt=attempt + 1,
-                    retries=attempt,
-                )
-            )
-            return exc.code, parsed
+            parsed = json.loads(exc.read())
+        except Exception:
+            pass
+        return exc.code, parsed
+    return status, json.loads(raw) if raw else {}
 
 
 def graph_bytes(
@@ -689,75 +625,11 @@ def _fetch_graph_bytes(
 ) -> bytes:
     _preflight_graph_file_call(url, "GET")
     req = urllib.request.Request(url, headers={**(headers or {}), "Authorization": f"Bearer {access_token}"})
-    for attempt in range(max_retries + 1):
-        graph_cooldown.wait_for_cooldown()
-        started = time.monotonic()
-        try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                raw = resp.read()
-                duration_ms = int((time.monotonic() - started) * 1000)
-                _emit_graph_file_event(
-                    _graph_file_event(
-                        url=url,
-                        method="GET",
-                        status=int(getattr(resp, "status", 200) or 200),
-                        success=True,
-                        duration_ms=duration_ms,
-                        attempt=attempt + 1,
-                        retries=attempt,
-                    )
-                )
-                return raw
-        except urllib.error.HTTPError as exc:
-            duration_ms = int((time.monotonic() - started) * 1000)
-            status = int(exc.code or 0)
-            if _should_retry(status, "GET") and attempt < max_retries:
-                retry_after = _parse_retry_after(exc.headers.get("Retry-After", "")) if exc.headers else None
-                delay = retry_after if retry_after is not None else retry_base_seconds * (2**attempt)
-                if status == 429:
-                    graph_cooldown.record_429(delay)
-                _emit_graph_file_event(
-                    _graph_file_event(
-                        url=url,
-                        method="GET",
-                        status=status,
-                        success=False,
-                        duration_ms=duration_ms,
-                        failure_class="http_error",
-                        attempt=attempt + 1,
-                        retries=attempt,
-                    )
-                )
-                time.sleep(delay)
-                continue
-            _emit_graph_file_event(
-                _graph_file_event(
-                    url=url,
-                    method="GET",
-                    status=status,
-                    success=False,
-                    duration_ms=duration_ms,
-                    failure_class="http_error",
-                    attempt=attempt + 1,
-                    retries=attempt,
-                )
-            )
-            raise
-        except Exception:
-            duration_ms = int((time.monotonic() - started) * 1000)
-            _emit_graph_file_event(
-                _graph_file_event(
-                    url=url,
-                    method="GET",
-                    status=0,
-                    success=False,
-                    duration_ms=duration_ms,
-                    failure_class="request_error",
-                    attempt=attempt + 1,
-                    retries=attempt,
-                )
-            )
-            raise
+    _status, raw = _send(
+        req, url, access_token, timeout=90, telemetry_context=None,
+        max_retries=max_retries, retry_base_seconds=retry_base_seconds, parse_response=False,
+    )
+    return raw
 
 
 _DRIVE_IDS: dict[str, str] = {}
@@ -855,6 +727,16 @@ def metadata(path: str, access_token: str | None = None) -> dict[str, Any]:
     payload["_caseforge_graph_path"] = graph_path.__dict__
     payload["_caseforge_drive_id"] = drive_id
     return payload
+
+
+def exists(path: str, access_token: str | None = None) -> bool:
+    try:
+        metadata(path, access_token=access_token)
+        return True
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return False
+        raise
 
 
 def list_children(path: str, access_token: str | None = None) -> dict[str, Any]:

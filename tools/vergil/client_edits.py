@@ -4,6 +4,7 @@ import datetime as dt
 import functools
 import re
 import sys
+import unicodedata
 import uuid
 from pathlib import Path
 from typing import Any
@@ -694,13 +695,53 @@ def _existing_child(matter_id: str, child_id: str) -> dict[str, Any]:
     return existing
 
 
+def _letters(value: Any) -> str:
+    plain = unicodedata.normalize("NFKD", str(value or ""))
+    return "".join(ch for ch in plain.lower() if ch.isalpha())
+
+
+def _child_first_last(row: dict[str, Any]) -> tuple[str, str]:
+    first, last = _letters(row.get("name_first")), _letters(row.get("name_last"))
+    words = str(row.get("child_name") or "").split()
+    if not first and not last and words:
+        first, last = _letters(words[0]), _letters(words[-1]) if len(words) > 1 else ""
+    return first, last
+
+
+def _same_or_mistyped(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 6 or a[:1] != b[:1]:
+        return False
+    from rapidfuzz.distance import OSA
+
+    return OSA.distance(a, b) == 1 and (len(a) != len(b) or sorted(a) == sorted(b))
+
+
+def same_child(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    dob = str(a.get("dob_iso") or "").strip()
+    if not dob or dob != str(b.get("dob_iso") or "").strip():
+        return False
+    (first_a, last_a), (first_b, last_b) = _child_first_last(a), _child_first_last(b)
+    if not first_a or not first_b or not _same_or_mistyped(first_a, first_b):
+        return False
+    return not last_a or not last_b or _same_or_mistyped(last_a, last_b)
+
+
 @_named_in_change_log
 def add_child(
     *, matter_id: str, fields: dict[str, Any], note: str = "", edited_by: str,
     db_path: str | Path | None = None,
 ) -> dict[str, Any]:
     _require_editor(edited_by)
-    previous = _children_summary_text(clientdb_sql.list_children(matter_id))
+    on_record = clientdb_sql.list_children(matter_id)
+    already = next((row for row in on_record if same_child(row, fields)), None)
+    if already is not None:
+        raise ClientEditError(
+            f"{already.get('child_name') or 'This child'} is already on record with this date of birth. Correct that entry "
+            "instead. If this is another child, such as a twin, add them without the date of birth, then fill it in."
+        )
+    previous = _children_summary_text(on_record)
     child = clientdb_sql.add_child(matter_id, fields)
     _record_child_edit(matter_id=matter_id, action="add", before=None, after=child, note=note, edited_by=edited_by, db_path=db_path)
     _rebuild_children_summary(matter_id, edited_by, db_path, previous=previous)

@@ -121,3 +121,13 @@ tr.dropped th, tr.dropped td.done { color: var(--dropped); text-decoration: line
 .bugs textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; font: inherit; resize: vertical; }
 .bugs-said:empty { display: none; }
 .bugs-row { display: flex; justify-content: flex-end; gap: 8px; }
+
+.scroll, .bugs, .bugs-frame {
+  --r: 10px;
+  clip-path: shape(evenodd from -200vmax -200vmax, hline to calc(100% + 200vmax), vline to calc(100% + 200vmax), hline to -200vmax, close,
+    move to calc(100% - var(--r)) 0, hline to 100%, vline to var(--r), arc to calc(100% - var(--r)) 0 of var(--r), close,
+    move to 100% calc(100% - var(--r)), vline to 100%, hline to calc(100% - var(--r)), arc to 100% calc(100% - var(--r)) of var(--r), close,
+    move to var(--r) 100%, hline to 0, vline to calc(100% - var(--r)), arc to var(--r) 100% of var(--r), close,
+    move to 0 var(--r), vline to 0, hline to var(--r), arc to 0 var(--r) of var(--r), close);
+}
+.bugs-frame { --r: 6px; }

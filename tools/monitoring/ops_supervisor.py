@@ -21,7 +21,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import ops_db
-from monitoring import disk_space, model_path_checks, same_name_matters
+from monitoring import disk_space, model_path_checks, package_floors, same_name_matters
 from mail_blocked_reasons import blocked_reason_label, unsorted_bucket, veto_kind
 
 
@@ -3044,6 +3044,36 @@ def _court_ws_signature_alerts(metrics: dict[str, Any]) -> list[dict[str, Any]]:
     return alerts
 
 
+def _package_floor_alerts(metrics: dict[str, Any]) -> list[dict[str, Any]]:
+    if not metrics.get("available"):
+        return [
+            _make_alert(
+                key="packages:check-unavailable",
+                severity="amber",
+                title="The installed Python packages could not be compared with requirements.txt",
+                summary=f"The check failed: {metrics.get('error')}.",
+                next_action="Run pip3 install --dry-run -r requirements.txt on the box: it lists what is missing or too old.",
+            )
+        ]
+    short = metrics.get("short") or []
+    if not short:
+        return []
+    named = ", ".join(row["name"] for row in short[:6]) + (f" and {len(short) - 6} more" if len(short) > 6 else "")
+    return [
+        _make_alert(
+            key="packages:below-requirements",
+            severity="amber",
+            title=f"{len(short)} Python package(s) are older than requirements.txt asks for, or missing: {named}",
+            summary="; ".join(f"{row['name']} {row['installed']} (wants {row['wanted']})" for row in short),
+            next_action=(
+                "A deploy does not install packages. On the box run pip3 install --dry-run -r requirements.txt, read what it would change, "
+                "then install and restart the Python services."
+            ),
+            metrics={"count": len(short), "packages": short},
+        )
+    ]
+
+
 NUDGES_REPORT = "nudges.json"
 NUDGES_STALE_HOURS = 80
 _NUDGE_RULE_WORDS = {"statement_unanswered": "statement", "statement_first_overdue": "first statement", "final_hearing_bundle": "final hearing bundle", "signing_loa_ws": "signing", "signing_ccl": "CCL"}
@@ -4476,6 +4506,8 @@ def evaluate_supervisor(
     alerts.extend(_broken_downloads_alerts(broken_downloads))
     court_ws_signature = _court_ws_signature_metrics(telemetry_base, now=current)
     alerts.extend(_court_ws_signature_alerts(court_ws_signature))
+    packages = package_floors.metrics(REPO_ROOT)
+    alerts.extend(_package_floor_alerts(packages))
     nudges = _nudges_metrics(telemetry_base, now=current)
     alerts.extend(_nudges_alerts(nudges))
     deploy_drift = _deploy_drift_metrics(now=current)
@@ -4547,6 +4579,7 @@ def evaluate_supervisor(
                 "stale_matter_folders": stale_matter_folders,
                 "broken_downloads": broken_downloads,
                 "court_ws_signature": court_ws_signature,
+                "packages": packages,
                 "nudges": nudges,
                 "deploy_drift": deploy_drift,
                 "live_demo_sync": live_demo_sync,

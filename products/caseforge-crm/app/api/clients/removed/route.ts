@@ -4,7 +4,7 @@ import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
 import { isStubFixedId, isStubMadeId, stubDeleteMadeClient } from "@/lib/stubClients";
 import { stubRemoved } from "@/lib/stubRemoved";
-import { hubGetJson, hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubGetJson, hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
 export const dynamic = "force-dynamic";
@@ -21,12 +21,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   if (crossSite) return crossSite;
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const text = (key: string) => String(payload[key] ?? "").trim();
   const action = text("action");
   const matterId = text("matter_id");

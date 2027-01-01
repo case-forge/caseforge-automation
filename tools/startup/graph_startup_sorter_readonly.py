@@ -376,8 +376,7 @@ def normalise_client_key(value: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def normalise_space(value: str) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+from text_clean import squash_space_re as normalise_space
 
 
 def _dedupe_keep_order(values: List[str]) -> List[str]:

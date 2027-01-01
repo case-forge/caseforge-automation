@@ -28,9 +28,11 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from graph_mail_safe_ops import GraphClient, GraphError, _must
+from graph_mail_safe_ops import extract_message_id_from_notification
 from env_bootstrap import load_repo_secrets
 import document_ocr
 import model_backend
+_parse_model_json = model_backend.parse_model_json
 from zip_safe import read_member
 import order_codes
 import firm_profile
@@ -916,20 +918,6 @@ def _model_runner(prompt: str, model: str, timeout_seconds: float) -> str:
             raise model_backend.ModelBackendRefusalError(f"{ladder_id} refused: {detail[:600]}")
         raise RuntimeError(f"{ladder_id} failed: {detail[:600]}")
     return result.text
-
-
-def _parse_model_json(text: str) -> dict[str, Any]:
-    raw = str(text or "").strip()
-    try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError:
-        match = JSON_OBJECT_RE.search(raw)
-        if not match:
-            raise
-        payload = json.loads(match.group(0))
-    if not isinstance(payload, dict):
-        raise ValueError("Model output was not a JSON object.")
-    return payload
 
 
 def _parse_confidence(value: Any) -> float:
@@ -2526,17 +2514,6 @@ def ensure_subscriptions(args: argparse.Namespace) -> dict[str, Any]:
     result = {"created": created, "renewed": renewed, "skipped": skipped}
     record_runtime("calendar-finder renew-subscriptions", ["tools/calendar_finder"], [str(RUN_LOG_PATH)], result)
     return result
-
-
-def extract_message_id_from_notification(notification: dict[str, Any]) -> str:
-    resource_data = notification.get("resourceData") or {}
-    if isinstance(resource_data, dict) and resource_data.get("id"):
-        return str(resource_data.get("id") or "").strip()
-    resource = str(notification.get("resource") or "").strip()
-    match = re.search(r"/messages(?:\('([^']+)'\)|/([^/?]+))", resource, flags=re.IGNORECASE)
-    if not match:
-        return ""
-    return urllib.parse.unquote(match.group(1) or match.group(2) or "").strip()
 
 
 def enqueue_webhook_notification(notification: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:

@@ -412,7 +412,10 @@
     outline: none;
   }
 
-  .stage-jump:focus-visible,
+  .stage-jump:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
 
   .hint-spotlight {
     position: fixed;
@@ -1423,14 +1426,14 @@
 
   .case-board-columns {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     overflow-x: auto;
     padding-bottom: 4px;
   }
 
   .board-col {
     flex: 1 1 0;
-    min-width: 108px;
+    min-width: 61px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -1438,20 +1441,16 @@
   }
 
   .board-col[data-empty="true"] {
-    flex: 0 0 44px;
-    min-width: 44px;
+    flex: 0 0 30px;
+    min-width: 30px;
     opacity: 0.7;
-  }
-
-  .board-col[data-empty="true"] .board-col-label {
-    display: none;
   }
 
   .board-col-head {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 7px;
+    padding: 6px 5px;
     font-size: 0.7rem;
     font-weight: 800;
     color: var(--muted);
@@ -1469,10 +1468,22 @@
     font-size: 0.66rem;
   }
 
+  .board-col-main {
+    display: flex;
+    padding-left: 6px;
+  }
+
   .board-col-label {
-    flex: 1;
-    min-width: 0;
+    flex: none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: end;
+    white-space: nowrap;
+    padding: 6px 0;
+    font-size: 0.74rem;
+    font-weight: 800;
     line-height: 1.2;
+    color: var(--muted);
   }
 
   .board-col-count {
@@ -1483,7 +1494,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 6px;
+    padding: 6px 4px;
   }
 
   .board-chip {

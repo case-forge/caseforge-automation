@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { editorFor } from "@/lib/editor";
-import { hubGetJson, hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubGetJson, hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
 export const dynamic = "force-dynamic";
@@ -34,12 +34,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   if (crossSite) return crossSite;
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const matterId = String(payload.matter_id ?? "").trim();
   if (!/^\d+$/.test(matterId)) return Response.json({ error: "matter_id must be a matter number" }, { status: 400 });
   if (typeof payload.called !== "boolean") return Response.json({ error: "called must be true or false" }, { status: 400 });

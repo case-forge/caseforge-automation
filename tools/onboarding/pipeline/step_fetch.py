@@ -16,12 +16,15 @@ from onboarding.pipeline import step_unpack as su
 from onboarding.pipeline import wetransfer as wt
 from onboarding.pipeline import wetransfer_gate
 
+import firm_profile
+
 STEP = FOLDER_STEP
 FAILURE_PREFIX = "Fetch: "
 RUN_LABEL = "Fetch from referral email"
 
 REFERRERS: dict[str, dict[str, Any]] = {
-    "referrer": {"label": "referrer", "attachments": True, "links": ("wetransfer",)},
+    p.match_key: {"label": p.display_name, "attachments": p.fetch_attachments, "links": tuple(p.fetch_links)}
+    for p in firm_profile.load_profile().referral_partners
 }
 FILE_HOSTS = (
     "wetransfer.com", "we.tl", "dropbox.com", "drive.google.com", "docs.google.com", "1drv.ms", "onedrive.live.com",
@@ -37,7 +40,7 @@ class FetchStop(RuntimeError):
 def referrer(ctx: Context) -> dict[str, Any] | None:
     from onboarding.pipeline import referralpartner_referral as du
 
-    return REFERRERS["referrer"] if du.from_referral_partner(ctx) else None
+    return REFERRERS.get(firm_profile.load_profile().referrer_name().lower()) if du.from_referral_partner(ctx) else None
 
 
 def _folder_missing(ctx: Context) -> bool:
@@ -159,16 +162,25 @@ def _intro(ctx: Context, message_id: str, tmp: Path, token: str) -> str:
         raise FetchStop("the referral email could not be printed to the intro PDF") from None
     if not local.is_file() or local.stat().st_size == 0:
         raise FetchStop("printing the referral email made no intro PDF")
-    saved = _save(local, _destination(ctx, local.name), local.name, token)
-    _record_intro(ctx)
+    folder = _destination(ctx, local.name)
+    saved = _save(local, folder, local.name, token)
+    _record_intro(ctx, f"{folder}/{local.name}", token)
     return saved
 
 
-def _record_intro(ctx: Context) -> None:
+def _record_intro(ctx: Context, path: str, token: str) -> None:
+    import graph_files
     from onboarding.pipeline import markers
 
+    item: dict[str, Any] | None = None
+    link = ""
     try:
-        markers.record_filed(ctx.matter_id, "intro", None)
+        item = graph_files.metadata(path, access_token=token)
+        link = graph_files.short_link_for_item(item, access_token=token)
+    except Exception as exc:
+        print(f"Intro filed, its link not read: {type(exc).__name__}", file=sys.stderr)
+    try:
+        markers.record_filed(ctx.matter_id, "intro", item, link)
     except Exception as exc:
         print(f"Intro not put on record: {type(exc).__name__}", file=sys.stderr)
 

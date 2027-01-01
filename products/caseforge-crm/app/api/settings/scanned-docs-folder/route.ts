@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
 import { refuseUnlessDev } from "@/lib/crmRole";
-import { hubGetJson, hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubGetJson, hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { DEFAULT_SCANNED_FOLDER, validScannedFolder } from "@/lib/scannedFolder";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -27,12 +27,8 @@ export async function PUT(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: { path?: unknown };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
   const value = payload.path;
   if (!validScannedFolder(value)) {
     return Response.json({ error: "the folder must be a OneDrive path such as Company_Data/Scanned Docs" }, { status: 400 });

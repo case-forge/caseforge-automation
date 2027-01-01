@@ -21,7 +21,7 @@ export function WindowActions({
 }) {
   return (
     <span className="fw-actions" role="group" aria-label={`${title} window controls`}>
-      <button type="button" className="cf-btn cf-btn--icon cf-btn--compact fw-action fw-action-min" aria-label={`Minimise ${title}`} title="Minimise to a tab on the screen edge" onClick={onMinimise}>
+      <button type="button" className="cf-btn cf-btn--icon cf-btn--compact fw-action fw-action-min" aria-label={`Minimise ${title}`} title="Minimise to the bottom of the page" onClick={onMinimise}>
         <IconMinus aria-hidden="true" />
       </button>
       <button

@@ -5,8 +5,9 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { createEngine } from "./engine/engine.gen.js";
+import { createEngine } from "./engine/engine.js";
 import { handlerFor, str } from "./engine/dispatch.js";
+import { controls } from "./engine/history.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const HOST = process.env.GAME_HOST || "127.0.0.1";
@@ -43,7 +44,7 @@ function session(req, res) {
   return s;
 }
 
-function respond(api, force, caseflow) {
+function respond(api, force, caseflow, travel) {
   const downloads = api.env.takeDownloads().map((d) => ({ name: d.name, type: d.type, b64: b64(d.bytes) }));
   const email = api.fns.activeEmail();
   return {
@@ -59,6 +60,8 @@ function respond(api, force, caseflow) {
       board: api.fns.caseflowBoard(),
       stepInfo: api.fns.caseflowStepInfo(email),
       caseflow,
+      travel,
+      controls: controls(api),
     },
   };
 }
@@ -104,7 +107,7 @@ async function handleApi(req, res, path) {
       api.fns.setStatus("That action failed on the server. Try again.");
     }
     api.helpers.logAction(type);
-    return send(res, 200, respond(api, false, type === "caseflow-next" && result ? result : undefined));
+    return send(res, 200, respond(api, false, type === "caseflow-next" && result ? result : undefined, result && typeof result.moved === "number" ? result : undefined));
   }
   return send(res, 404, { error: "not found" });
 }

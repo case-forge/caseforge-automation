@@ -30,6 +30,7 @@ from agents import job_queue
 import ops_db
 import firm_profile
 import model_backend
+_parse_model_json = model_backend.parse_model_json
 from onboarding.pipeline import step_ref
 from onboarding.casework_permissions import root_allows_casework
 from agents.email_print_archive import (
@@ -187,7 +188,7 @@ OWNER_BUCKETS = {root: owner.lower() for root, owner in OWN_BOOK_ROOT_OWNERS.ite
 MAIL_CATEGORY_ROOTS = {category: root for root, category in ROOT_MAIL_CATEGORIES.items()}
 CONCLUDED_FOLDER_RE = re.compile(r"(?:^|/)(?:20\d{2}-)?concluded(?:/|$)", re.IGNORECASE)
 WITHDRAWN_FOLDER_RE = re.compile(r"(?:^|/)[^/]*withdrawn[^/]*(?:/|$)", re.IGNORECASE)
-FIRM_DOMAINS = ("example.org",)
+FIRM_DOMAINS = firm_profile.load_base_profile().mail_domains
 STRONG_MATTER_MATCH_REASONS = {
     "case_ref",
     "party_surnames",
@@ -541,7 +542,7 @@ def _is_client_to_caseforge_only(meta: dict[str, str]) -> bool:
 
 def is_caseforge_folder_share_notification(message: dict[str, Any]) -> bool:
     meta = message_meta(message)
-    if sender_domain(message) != "example.org":
+    if sender_domain(message) not in FIRM_DOMAINS:
         return False
     haystack = f"{meta['subject']} {meta['body']}"
     return bool(FOLDER_SHARE_NOTIFICATION_RE.search(haystack))
@@ -2317,20 +2318,6 @@ def _model_runner(prompt: str, model: str, timeout_seconds: float) -> str:
         raise RuntimeError(f"{model or model_backend.primary_backend()} failed: {detail[:600]}")
     _LAST_CALL.info = {"model": result.model, "role": result.role or role, "backend": result.served_by}
     return result.text
-
-
-def _parse_model_json(text: str) -> dict[str, Any]:
-    raw = str(text or "").strip()
-    try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError:
-        match = JSON_OBJECT_RE.search(raw)
-        if not match:
-            raise
-        payload = json.loads(match.group(0))
-    if not isinstance(payload, dict):
-        raise ValueError("Model output was not a JSON object.")
-    return payload
 
 
 def ai_decision_needed(deterministic: RouteDecision) -> tuple[bool, str]:

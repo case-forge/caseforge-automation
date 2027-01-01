@@ -1135,3 +1135,20 @@ __all__ = [
     "run_text",
     "run_single_shot",
 ]
+
+
+_JSON_OBJECT_RE = re.compile(r"\{.*\}", re.DOTALL)
+
+
+def parse_model_json(text: str) -> dict:
+    raw = str(text or "").strip()
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError:
+        match = _JSON_OBJECT_RE.search(raw)
+        if not match:
+            raise
+        payload = json.loads(match.group(0))
+    if not isinstance(payload, dict):
+        raise ValueError("Model output was not a JSON object.")
+    return payload

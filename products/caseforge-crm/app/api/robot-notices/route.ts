@@ -1,7 +1,7 @@
 
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
-import { hubGetJson, isStubMode } from "@/lib/hubProxy";
+import { hubGetJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { stubAddRobotNotice, stubRobotNotices } from "@/lib/stubRobot";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
   if (!isStubMode()) return Response.json({ error: "not available" }, { status: 404 });
-  const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+  const body = (await readJsonObject(request)) ?? {};
   const text = (key: string) => String(body[key] ?? "").slice(0, 400);
   if (!text("title")) return Response.json({ error: "title required" }, { status: 400 });
   return Response.json(

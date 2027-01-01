@@ -161,7 +161,7 @@ def _candidates(today: dt.date) -> list[dict[str, str]]:
     with clientdb_sql.get_connection() as conn:
         cur = conn.cursor()
         cur.execute(
-            "SELECT matter_id, canonical_name, referral_sent_at, source_email_sent_at, referral_source, intake_source, live_matter_folder, closed_at "
+            "SELECT matter_id, canonical_name, referral_sent_at, source_email_sent_at, referral_source, intake_source, live_matter_folder, closed_at, primary_person_id "
             "FROM dbo.matters"
         )
         found = [r for r in cur.fetchall() if r[7] is None or str(r[0]) in dropped_now]
@@ -177,11 +177,11 @@ def _candidates(today: dt.date) -> list[dict[str, str]]:
             if not back or back < cutoff:
                 continue
             joined = back
-        out.append({"matter_id": mid, "client_name": str(r[1] or ""), "date_joined": joined, "_closed": r[7] is not None})
+        out.append({"matter_id": mid, "client_name": str(r[1] or ""), "date_joined": joined, "person": str(r[8] or ""), "left": r[7] is not None or mid in dropped_now})
     from onboarding.pipeline import board_sink
 
-    repeats = board_sink.repeat_referrals(out)
-    return [{k: v for k, v in r.items() if k != "_closed"} for r in out if not (r["_closed"] and r["matter_id"] in repeats)]
+    again = board_sink.second_rows(out)
+    return [{k: v for k, v in r.items() if k not in ("person", "left")} for r in out if r["matter_id"] not in again]
 
 
 def _dropped_ids() -> set[str]:

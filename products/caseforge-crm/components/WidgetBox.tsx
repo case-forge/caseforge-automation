@@ -67,7 +67,7 @@ export function WidgetBox({
     >
       <CardBar id={boxId} title={title} pinned={win.pinned} onClose={hide} closeHint="Hide (keeps what is in it)" onMinimise={win.minimise} barProps={win.barProps} extras={extras} />
       <div className="fw-body">{children}</div>
-      {!win.maximised && !win.pinned && RESIZE_EDGES.map((edge) => <div key={edge} className={`fw-grip fw-grip-${edge}`} aria-hidden="true" {...win.gripProps(edge)} />)}
+      {!win.pinned && RESIZE_EDGES.map((edge) => <div key={edge} className={`fw-grip fw-grip-${edge}`} aria-hidden="true" {...win.gripProps(edge)} />)}
     </aside>
   ));
 

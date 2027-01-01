@@ -740,6 +740,9 @@ def _save_state(rows: Sequence[Mapping[str, Any]]) -> None:
     atomic_write_json(_state_path(), list(rows))
 
 
+FINAL_STATUSES = ("COMPLETED", "VOIDED")
+
+
 def _update_recorded(changes: Mapping[str, Mapping[str, Any]]) -> None:
     if not changes:
         return
@@ -749,7 +752,11 @@ def _update_recorded(changes: Mapping[str, Mapping[str, Any]]) -> None:
         for row in rows:
             for key in (str(row.get("document_id")), str(row.get("envelope_id") or "")):
                 if key and key in changes:
-                    row.update(changes[key])
+                    change = dict(changes[key])
+                    final = str(row.get("status") or "").upper() in FINAL_STATUSES
+                    if final and str(change.get("status") or "").upper() not in FINAL_STATUSES:
+                        change.pop("status", None)
+                    row.update(change)
                     changed = True
                     break
         if changed:
@@ -984,8 +991,11 @@ def poll_envelopes(document_ids: Sequence[Any] = (), *, token: str | None = None
     rows = _load_state()
     wanted: dict[str, dict[str, Any]] = {}
     for row in rows:
-        if str(row.get("status", "")).upper() not in ("COMPLETED", "VOIDED"):
-            wanted[str(row.get("document_id"))] = row
+        if str(row.get("status", "")).upper() in FINAL_STATUSES:
+            continue
+        key = str(row.get("document_id") or row.get("envelope_id") or "")
+        if key:
+            wanted[key] = row
     for document_id in document_ids:
         wanted.setdefault(str(document_id), {"document_id": document_id, "title": "", "status": ""})
     results: list[dict[str, Any]] = []
@@ -997,7 +1007,7 @@ def poll_envelopes(document_ids: Sequence[Any] = (), *, token: str | None = None
         status = str(document.get("status") or "UNKNOWN")
         results.append(
             {
-                "document_id": row.get("document_id"),
+                "document_id": row.get("document_id") or row.get("envelope_id"),
                 "title": str(document.get("title") or row.get("title") or ""),
                 "status": status,
             }

@@ -518,7 +518,7 @@ def select_batch(rows: list[dict[str, Any]], size: int) -> list[str]:
 
 def redrive(*, db_path: str | Path, job_ids: Iterable[str], apply: bool = True) -> dict[str, Any]:
     "Put these blocked jobs back on the normal queue (``blocked`` -> ``queued``), nothing else."
-    from tools.agents import job_queue
+    from agents import job_queue
 
     requeued: list[str] = []
     skipped: dict[str, str] = {}
@@ -612,10 +612,10 @@ def memoise_matter_lookups(module: Any) -> None:
 
 def _live_wiring(args: argparse.Namespace):
     "The replay function and mailbox probe over a real, read-only Graph client."
-    from tools.mail_intake import replay
-    from tools.mail_intake.core import make_mail_client
+    from mail_intake import replay
+    from mail_intake.core import make_mail_client
 
-    from tools.mail_intake import classifier
+    from mail_intake import classifier
 
     memoise_matter_lookups(classifier)
     base = replay.build_parser().parse_args([])
@@ -659,7 +659,7 @@ def main(argv: list[str] | None = None) -> int:
     from env_bootstrap import load_repo_secrets
 
     load_repo_secrets(repo_root=REPO_ROOT, required_keys=())
-    from tools.agents import job_queue
+    from agents import job_queue
 
     db_path = job_queue.resolve_db_path(args.db_path or None)
     replay_fn, probe = _live_wiring(args)

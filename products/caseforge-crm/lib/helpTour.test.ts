@@ -58,6 +58,7 @@ describe("help tour", () => {
     for (const list of [HELP_STEPS, HEADER_HELP_STEPS]) {
       const titles = list.map((s) => s.title);
       expect(titles).not.toContain("Smiley");
+      expect(titles).not.toContain("Menu: Vergil");
       expect(titles).not.toContain("Frowny");
       expect(titles).toContain("Menu: Notification Board");
     }
@@ -71,7 +72,7 @@ describe("help tour", () => {
   it("lights the applicant line and every apps-menu line, in both tours", () => {
     for (const list of [HELP_STEPS, HEADER_HELP_STEPS]) {
       const titles = list.map((s) => s.title);
-      for (const t of ["Referral Info", "Menu: Case Flow Board", "Menu: Bugs & Features", "Menu: Settings", "Menu: Home"]) expect(titles).toContain(t);
+      for (const t of ["Referral Info", "Menu: Status Board", "Menu: Bugs & Features", "Menu: Settings", "Menu: Home"]) expect(titles).toContain(t);
       for (const step of list.filter((s) => s.title.startsWith("Menu: "))) {
         expect(step.openMenu).toBe(true);
         expect(step.selector).toBeTruthy();

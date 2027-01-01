@@ -297,10 +297,12 @@ def find_pack_draft(mail_client: Any, client_email: str, subject: str, signing_u
 
     from graph_mail_safe_ops import search_messages
 
+    from documents.placeholder_check import plain_subject
+
     address = client_email.strip().lower()
     want = " ".join(subject.lower().split())
     for row in search_messages(mail_client, address, folder="drafts", top=25):
-        if not row.get("isDraft") or " ".join(str(row.get("subject") or "").lower().split()) != want:
+        if not row.get("isDraft") or " ".join(plain_subject(row.get("subject")).lower().split()) != want:
             continue
         to = {str(((r or {}).get("emailAddress") or {}).get("address") or "").strip().lower() for r in row.get("toRecipients") or []}
         if address not in to or not row.get("id"):

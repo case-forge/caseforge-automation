@@ -842,7 +842,6 @@ CREATE TABLE public.matter_permissions (
     notes text,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL,
-    allow_casework boolean,
     casework_set_at timestamp without time zone,
     casework_set_by text,
     allow_folder_create boolean,

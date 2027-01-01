@@ -32,7 +32,10 @@ class Page:
     width: float
     height: float
     words: list[Word] = field(default_factory=list)
+    picture: float = 0.0
 
+
+PICTURE_SHARE = 0.1
 
 _PAGE_RE = re.compile(r'<page width="([\d.]+)" height="([\d.]+)">')
 _WORD_RE = re.compile(
@@ -58,7 +61,24 @@ def read_pages(pdf: Path) -> list[Page]:
                 Word(html.unescape(m.group(5)), (float(m.group(1)), float(m.group(2)), float(m.group(3)), float(m.group(4))))
             )
         pages.append(page)
+    for n, area in image_areas(_run(["pdfimages", "-list", str(pdf)]).stdout.decode("utf-8", "replace")).items():
+        if 1 <= n <= len(pages) and pages[n - 1].width and pages[n - 1].height:
+            pages[n - 1].picture = min(1.0, area / (pages[n - 1].width * pages[n - 1].height))
     return pages
+
+
+def image_areas(listing: str) -> dict[int, float]:
+    "Square points covered by images on each page, from ``pdfimages -list`` (pixels and the resolution they are drawn at)."
+    areas: dict[int, float] = {}
+    for line in listing.splitlines():
+        cols = line.split()
+        if len(cols) < 12 or not cols[0].isdigit() or cols[2] not in ("image", "stencil"):
+            continue
+        x_ppi, y_ppi = float(cols[-4]), float(cols[-3])
+        if x_ppi > 0 and y_ppi > 0:
+            page = int(cols[0])
+            areas[page] = areas.get(page, 0.0) + (float(cols[3]) / x_ppi * 72) * (float(cols[4]) / y_ppi * 72)
+    return areas
 
 
 def parse_pages(spec: str | None, count: int) -> set[int]:
@@ -170,6 +190,16 @@ def unlocated(pages: list[Page], terms: list[str], regions: list[tuple[str, Box]
     return missing, blind
 
 
+def unseen(pages: list[Page], regions: list[tuple[str, Box]], only: set[int], optional_terms: list[str]) -> tuple[int, list[int]]:
+    "What a person must look at: how many C8 details are found on no page searched, and the pages searched whose"
+    searched = [n for n in sorted(only) if 1 <= n <= len(pages)]
+    wanted = [t for t in optional_terms if _squash(t)]
+    not_found = sum(1 for t in wanted if not any(find_term_boxes(pages[n - 1], t) for n in searched))
+    if not wanted:
+        return 0, []
+    return not_found, [n for n in searched if pages[n - 1].picture >= PICTURE_SHARE and not any(rp == "*" or int(rp) == n for rp, _ in regions)]
+
+
 def redact(
     pdf: Path, terms: list[str], regions: list[tuple[str, Box]], pages_spec: str | None, out: Path | None, dpi: int = 200,
     *, optional_terms: list[str] = (),
@@ -188,7 +218,9 @@ def redact(
             why.append(f"page(s) {', '.join(map(str, blind))} have no text layer (a scan?) and no --region")
         raise RedactionError("cannot confirm the redaction: " + "; ".join(why) + ". Give --region boxes for what the text layer cannot locate.")
     boxes, must_vanish = plan(pages, [*terms, *optional_terms], regions, only)
-    counts = {"pages": len(pages), "pages_with_boxes": len(boxes), "boxes": sum(len(v) for v in boxes.values()), "written": False}
+    not_found, by_eye = unseen(pages, regions, only, list(optional_terms))
+    counts = {"pages": len(pages), "pages_with_boxes": len(boxes), "boxes": sum(len(v) for v in boxes.values()), "written": False,
+              "c8_not_found": not_found, "check_by_eye": by_eye}
     if out is None:
         log.info("dry run: %s", counts)
         return counts
@@ -246,6 +278,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"FAILED: {type(exc).__name__}: {exc}" if not isinstance(exc, subprocess.CalledProcessError) else "FAILED: poppler error", file=sys.stderr)
         return 1
     print(counts)
+    if counts["c8_not_found"]:
+        print(f"WARNING: {counts['c8_not_found']} C8 detail(s) were not found in the text. They may not be in this document, or "
+              "may be on a page where the text cannot be read. Check the pages by eye.", file=sys.stderr)
+    if counts["check_by_eye"]:
+        print(f"WARNING: page(s) {', '.join(map(str, counts['check_by_eye']))} hold pictures, and writing in a picture is not searched. "
+              "Check these pages by eye and give a --region for any protected detail.", file=sys.stderr)
     return 0
 
 

@@ -1,5 +1,5 @@
 [Unit]
-Description=CaseForge alert digest (one morning Telegram message for what was held off the phone)
+Description=CaseForge alert digest (what was held off the phone goes on the CRM to-do list each working morning)
 After=network-online.target
 Wants=network-online.target
 OnFailure=caseforge-failure-alert@%n.service

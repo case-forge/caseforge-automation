@@ -11,7 +11,7 @@ graph-index,jobs-graph-index,graph-index-refresh-full,25
 graph-index,jobs-graph-index,graph-index-refresh-hot,2
 graph-index,jobs-graph-index,graph-index-refresh-rolling,3
 casework,jobs-casework,casework-scans,2
-casework,jobs-casework,caseflow-sync-scan,25
+casework,jobs-casework,caseflow-sync-scan,27
 casework,jobs-casework,scanned-docs-monitor,64
 casework,jobs-casework,prospect-queue,25
 casework,jobs-casework,startup-monitor,25

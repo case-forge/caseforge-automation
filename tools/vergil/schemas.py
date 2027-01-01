@@ -2247,6 +2247,10 @@ class DraftItem(BaseModel):
     web_link: str = ""
     scheduled_utc: str = ""
     human_touched: bool = False
+    to_finish: list[dict[str, str]] = Field(default_factory=list)
+    unread: list[str] = Field(default_factory=list)
+    checking: bool = False
+    marked: bool = False
 
 
 class DraftsResponse(BaseModel):

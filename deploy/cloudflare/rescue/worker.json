@@ -1,0 +1,6 @@
+{
+  "worker": "caseforge-rescue",
+  "compatibility_date": "2026-12-01",
+  "database": "caseforge-rescue",
+  "schema": "CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL); CREATE TABLE IF NOT EXISTS log (at INTEGER NOT NULL, text TEXT NOT NULL);"
+}

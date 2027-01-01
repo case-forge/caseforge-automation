@@ -1,7 +1,7 @@
 
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
-import { hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { asText, hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { stubRetryAttendanceNote } from "@/lib/stub";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -13,13 +13,9 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: { draft_id?: string };
-  try {
-    payload = await request.json();
-  } catch {
-    return Response.json({ error: "malformed request body" }, { status: 400 });
-  }
-  const draftId = (payload.draft_id ?? "").trim();
+  const payload = await readJsonObject(request);
+  if (!payload) return Response.json({ error: "malformed request body" }, { status: 400 });
+  const draftId = asText(payload.draft_id);
   if (!draftId) return Response.json({ error: "draft_id is required" }, { status: 400 });
 
   if (isStubMode()) return Response.json(stubRetryAttendanceNote(draftId));

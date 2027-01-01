@@ -28,7 +28,6 @@ const APPLICANT_STEP: HelpStep = {
 };
 
 const MENU_STEPS: HelpStep[] = [
-  menuStep("Case Flow Board", "Every client as a card, in the column for the step they are at.", entry, "Case Flow Board"),
   menuStep("Scans", "What is waiting in Scanned Docs, for the whole firm. Read only.", entry, "Scans"),
   menuStep(
     "Notification Board",
@@ -37,17 +36,22 @@ const MENU_STEPS: HelpStep[] = [
     "Notification Board",
   ),
   menuStep("Improve Classifier", "The labelling sheet for the mail classifier: say which kind each email is.", 'a[href$="/review-mail"]'),
-  menuStep("Help", "Help runs this tour again.", entry, "Help"),
+  menuStep("Status Board", "Every open matter in a row, with the date it reached each stage. Its Hearings view lists the clients with a hearing coming up.", entry, "Status Board"),
+  menuStep("Billing by Day", "What was billed each day across every matter, before VAT. Read only.", entry, "Billing by Day"),
+  menuStep("Audit Trail", "What changed, when, and whether a person or automation did it.", entry, "Audit Trail"),
   menuStep("Client Lists", "Every client list, one tab each: To Check, Concluded, Transferred, Dropped out, Removed, Merged, Waiting.", entry, "Client Lists"),
   menuStep("Demo", "The demo: a practice copy of the CRM with made-up clients, in a tab of its own. On the demo itself this tile is Home.", entry, "Demo"),
   menuStep("Home", "Back to the live CRM, in a tab of its own. Only the demo has this tile.", entry, "Home"),
-  menuStep("Vergil", "The assistant: ask it about clients and matters. Opens in a tab of its own.", entry, "Vergil"),
+  menuStep("Switchboard", "For telephone calls: the script, the flowchart and the prices, side by side over the page. Press it again to put them away.", entry, "Switchboard"),
   menuStep("E-Signatures", "E-signing of documents.", entry, "E-Signatures"),
-  menuStep("Chambers Finder", "Finds barristers' chambers.", entry, "Chambers Finder"),
   menuStep("BundleTool", "Builds court bundles.", entry, "BundleTool"),
+  menuStep("Chambers Finder", "Finds barristers' chambers.", entry, "Chambers Finder"),
   menuStep("Envelope Guide", "Which envelope and stamp a letter needs.", entry, "Envelope Guide"),
   menuStep("Bugs & Features", "Report a fault or ask for something new: it takes a picture of this page to draw on and send. Full pages have the same button, a bug, at the top.", entry, "Bugs & Features"),
-  menuStep("Settings", "Your personal settings; a developer also has System health and Network here. The theme picker (light, system or dark) sits just below it.", entry, "Settings"),
+  menuStep("Help", "Help runs this tour again.", entry, "Help"),
+  menuStep("Theme", "Light, dark or the same as your computer. Each press changes to the next.", entry, "Theme"),
+  menuStep("C8 Guard", "While it is on, every contact detail of a client with any C8 protection is treated as C8, not only the ones ticked. The ticks themselves do not change.", entry, "C8 Guard"),
+  menuStep("Settings", "Your personal settings. A developer also has System health and Network here.", entry, "Settings"),
 ];
 
 const win = (name: string) => `.demo-window[aria-label="${name}"]`;
@@ -59,7 +63,7 @@ export const HELP_STEPS: HelpStep[] = [
   },
   {
     title: "DEMO",
-    text: "Press DEMO to open the training windows: Demo, Inbox, Email, Explorer and Case flow. Each case you start in them appears here as a client.",
+    text: "Press DEMO to open the training windows: Demo, Inbox, Email, Next, Explorer and Case flow. Each case you start in them appears here as a client.",
     selector: ".header-demo",
   },
   {
@@ -91,24 +95,29 @@ export const HELP_STEPS: HelpStep[] = [
   APPLICANT_STEP,
   {
     title: "Apps menu",
-    text: "The nine squares. Quick lists, the Case flow board, Scans, Settings, Help, the demo windows and the other firm apps are all in here: the next steps open it and go through each line.",
+    text: "The nine squares. Quick lists, the Status Board, Scans, Settings, Help, the demo windows and the other firm apps are all in here: the next steps open it and go through each line.",
     selector: ".app-drawer-trigger",
   },
   ...MENU_STEPS,
   {
     title: "Window: Demo",
-    text: "Go to stage jumps a case ahead. Beside it, Hint lights the next thing to press and the bin resets everything. New client in the CRM header (Add auto referral or Add manual referral) makes a fake referral email.",
+    text: "New auto client adds a made-up client whose case runs by itself; New manual client adds one that waits for you at each step. The bar shows how far the selected client has got, and Go to stage moves them straight to a later stage.",
     selector: win("Demo"),
   },
   {
     title: "Window: Inbox",
-    text: "Referral emails arrive here. Select one and open it in the New clients tray. Caseflow then does each job the system can do by itself and stops where you must act, which is reading and sending each drafted email.",
+    text: "Referral emails arrive here. Select one and open it in the New clients tray. Under each email are that client's own controls: back a stage or a step, play or pause, forward a step or a stage, the speed, Auto or Manual, how much of the case is done, and a cross to remove the client.",
     selector: win("Inbox"),
   },
   {
     title: "Window: Email",
     text: "The selected email. Print it as a PDF and save its attachments, as in the real Case Flow's first steps.",
     selector: win("Email"),
+  },
+  {
+    title: "Window: Next",
+    text: "What the system just did, and what happens or what you do next.",
+    selector: win("Next"),
   },
   {
     title: "Window: Explorer",
@@ -122,13 +131,8 @@ export const HELP_STEPS: HelpStep[] = [
   },
   {
     title: "Moving the windows",
-    text: "Drag a title bar to move a window and any edge or corner to resize it. At the right of the bar, the dash shrinks it to a tab on the screen edge (press the tab to bring it back), the pin locks it on top and in place (it cannot be moved or resized until you unpin it), and the cross closes it. Double-click a title bar to put the window back where it started.",
+    text: "Drag a title bar to move a window and any edge or corner to resize it. At the right of the bar, the dash shrinks it to a button at the bottom left (press the button to bring it back), the pin locks it on top and in place (it cannot be moved or resized until you unpin it), and the cross closes it. Double-click a title bar to put the window back where it started.",
     selector: ".fw-actions",
-  },
-  {
-    title: "The floating tutorial card",
-    text: "While a case runs, a card says what is happening and what you do next. Drag it by its top edge to wherever it is out of the way; the cross hides it until the next step.",
-    selector: "#stepCard:not([hidden])",
   },
 ];
 
@@ -145,7 +149,7 @@ export const HEADER_HELP_STEPS: HelpStep[] = [
   },
   {
     title: "Hearings Panel",
-    text: "On the home page, this button opens the next fortnight's hearings in a window. Move, resize, pin (locks it) or shrink it to an edge tab. Double-click its title bar to reset it.",
+    text: "On the home page, this button opens the next fortnight's hearings in a window. Move, resize, pin (locks it) or shrink it to a button at the bottom left. Double-click its title bar to reset it.",
     selector: ".teaser-launcher",
   },
   {

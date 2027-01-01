@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 import firm_pack
+import firm_profile
 
 def _load_routing_config() -> dict:
     candidate = firm_pack.path("context", "email-routing-rules.json")
@@ -26,6 +27,7 @@ def _merge_list(config: dict, key: str, default: tuple) -> tuple:
 
 
 _ROUTING_CONFIG: dict = _load_routing_config()
+_PROFILE = firm_profile.load_base_profile()
 
 _OVERRIDES_TTL_SECONDS = 60.0
 _overrides_cache: dict = {"at": 0.0, "data": None}
@@ -121,60 +123,13 @@ def _folder_slug(value: str) -> str:
     words = re.findall(r"[A-Za-z0-9]+", str(value or ""))
     return "-".join(word[:1].upper() + word[1:] for word in words) or "Other"
 
-_CHAMBERS_DOMAINS_DEFAULT = (
-    "chambers.example",
-    "12oldsquare.com",
-    "onepumpcourt.co.uk",
-    "10kbw.co.uk",
-    "33br.co.uk",
-    "1gc.com",
-    "harcourtchambers.co.uk",
-    "stjohnsbuildings.co.uk",
-    "exchangechambers.co.uk",
-    "kenworthys.co.uk",
-    "newbailey.com",
-    "18sjs.com",
-    "deanscourt.co.uk",
-    "centralchambers.co.uk",
-    "lhchambers.co.uk",
-    "7hs.co.uk",
-    "nsqb.co.uk",
-    "parklaneplowden.com",
-    "parklaneplowden.co.uk",
-    "derestreet.co.uk",
-    "broadwayhouse.co.uk",
-    "39parksquare.com",
-    "trinitychambers.co.uk",
-    "newparkcourt.co.uk",
-    "fountainchambers.co.uk",
-    "cornwallstreet.co.uk",
-    "stmarysfamily.co.uk",
-    "st-philips.com",
-    "no5.com",
-    "kchgardensquare.co.uk",
-    "regentchambers.co.uk",
-    "northampton-chambers.co.uk",
-    "2newstreet.co.uk",
-    "kingsbench.co.uk",
-    "2kbw.com",
-    "no18chambers.com",
-    "becket-chambers.co.uk",
-    "pumpcourtchambers.com",
-    "fennerschambers.com",
-    "ealaw.co.uk",
-    "guildfordchambers.com",
-    "3pb.co.uk",
-    "qsc.law",
-    "magdalenchambers.co.uk",
-    "kbgchambers.co.uk",
-    "albionchambers.co.uk",
-)
+_CHAMBERS_DOMAINS_DEFAULT: Tuple[str, ...] = ()
 CHAMBERS_DOMAINS = _live_list(_ROUTING_CONFIG, "chambers_domains", _CHAMBERS_DOMAINS_DEFAULT)
 
 _COURT_DOMAINS_DEFAULT = ("justice.gov.uk", "ejudiciary.net", "hmcts.net")
 COURT_DOMAINS = _live_list(_ROUTING_CONFIG, "court_domains", _COURT_DOMAINS_DEFAULT)
 
-_REFERRALPARTNER_ADDRESSES_DEFAULT = ("support@referrer.example", "advice@referrer.example")
+_REFERRALPARTNER_ADDRESSES_DEFAULT: Tuple[str, ...] = ()
 REFERRALPARTNER_ADDRESSES = _live_list(_ROUTING_CONFIG, "referralpartner_addresses", _REFERRALPARTNER_ADDRESSES_DEFAULT)
 
 REFERRAL_SOURCE_ADDRESSES: Dict[str, Tuple[str, ...]] = {
@@ -188,7 +143,7 @@ def match_referral_source(fields: Sequence[str]) -> str:
             return source_name
     return ""
 
-_DOCUMENSO_ADDRESSES_DEFAULT = ("no-reply@example.net",)
+_DOCUMENSO_ADDRESSES_DEFAULT = tuple(a for a in (_PROFILE.signing.notify_from,) if a)
 DOCUMENSO_ADDRESSES = _live_list(_ROUTING_CONFIG, "documenso_addresses", _DOCUMENSO_ADDRESSES_DEFAULT)
 
 _ESIGN_SENDERS_DEFAULT: Dict[str, Tuple[str, ...]] = {
@@ -1259,8 +1214,8 @@ def is_automatic_reply(message: Dict[str, Any]) -> bool:
 
 
 
-FIRM_MAIL_DOMAINS = ("example.org",)
-FIRM_INTERNAL_ADDRESS = "internal-sender@example.org"
+FIRM_MAIL_DOMAINS = _PROFILE.mail_domains
+FIRM_INTERNAL_ADDRESS = _PROFILE.internal_sender_address
 _LEGACY_DN_RE = re.compile(r"^/o=[^/]+/ou=", re.IGNORECASE)
 _SENT_ITEMS_IDS: Dict[str, str] = {}
 

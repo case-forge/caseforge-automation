@@ -88,6 +88,9 @@ def _listed(rule: dict[str, Any], key: str, env: Mapping[str, str]) -> tuple[lis
     return values, bool(rule.get(key) or setting)
 
 
+NOT_READY = "NOT READY TO SEND"
+
+
 def _kind_refusal(policy: dict[str, Any], draft_class: str, subject: str) -> str:
     listed = [(name, kind) for name, kind in (policy.get("kinds") or {}).items() if isinstance(kind, dict) and draft_class in (kind.get("classes") or [])]
     if not listed:
@@ -140,6 +143,8 @@ def check_policy(
     if allowed_required and (not allowed or any(a not in allowed for a in to)):
         reasons.append("recipient not on the class's own allow-list")
     body = _body_text(draft)
+    if NOT_READY in " ".join(re.sub(r"<[^>]*>", " ", html.unescape(f"{subject} {body}")).split()).upper():
+        reasons.append("the draft carries the NOT READY TO SEND warning")
     for pattern in policy.get("forbidden_body_patterns") or []:
         if re.search(pattern, body, flags=re.IGNORECASE):
             reasons.append("body holds placeholder or unfinished text")

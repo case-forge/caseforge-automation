@@ -1,0 +1,44 @@
+---
+- name: Program folder for the rescue page's reporter
+  ansible.builtin.file:
+    path: "{{ rescue_beat_app_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Copy the reporter and the troubleshooter
+  ansible.builtin.copy:
+    src: "{{ rescue_beat_source_dir }}/{{ item }}"
+    dest: "{{ rescue_beat_app_dir }}/{{ item }}"
+    remote_src: true
+    owner: root
+    group: root
+    mode: "0644"
+  loop: [rescue_beat.py, troubleshoot.py]
+
+- name: Settings file for the reporter (root only, no key written)
+  ansible.builtin.copy:
+    content: |
+      RESCUE_URL={{ rescue_beat_url }}
+      RESCUE_CRM_URL={{ rescue_beat_crm_url }}
+      RESCUE_VAULT_URL=https://{{ key_vault_name }}.vault.azure.net/secrets?api-version=7.4
+      RESCUE_KEY=
+    dest: "{{ rescue_beat_env_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+
+- name: Settings file for the troubleshooter (root only, no key written)
+  ansible.builtin.copy:
+    content: |
+      TROUBLESHOOTER_MODEL={{ rescue_beat_troubleshooter_model }}
+      TROUBLESHOOTER_CODE={{ repo_checkout_dir }}
+      TROUBLESHOOTER_GOOSE={{ rescue_beat_goose }}
+      TROUBLESHOOTER_KEY=
+    dest: "{{ rescue_beat_troubleshooter_env_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false

@@ -16,8 +16,7 @@ MAX_CLIENTS_PER_REQUEST = 10
 LIVE_ROOT_PREFIX = f"{firm_profile.load_profile().library_root}/"
 
 
-def clean_text(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "").replace("\xa0", " ")).strip()
+from text_clean import squash_space as clean_text
 
 
 def normalise_key(value: Any) -> str:

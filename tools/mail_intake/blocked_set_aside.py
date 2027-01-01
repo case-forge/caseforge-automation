@@ -15,8 +15,8 @@ for _path in (REPO_ROOT, REPO_ROOT / "tools"):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 
-from tools.agents import job_queue
-from tools.mail_intake import blocked_triage
+from agents import job_queue
+from mail_intake import blocked_triage
 
 JOB_TYPE = "mail-intake"
 EVENT = "set_aside_message_gone"

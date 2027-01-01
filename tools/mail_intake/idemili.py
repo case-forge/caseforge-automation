@@ -12,7 +12,7 @@ from typing import Any, Callable
 from atomic_json import atomic_write_json
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-INTAKE_SCRIPT = REPO_ROOT / "tools" / "onboarding" / "referralpartner-intake-check.py"
+INTAKE_SCRIPT = REPO_ROOT / "tools" / "onboarding" / "referrer_intake_check.py"
 RECORDED = {"inserted", "already-in-sql", "returning-client-review"}
 HANDLED_NO_MATTER = {"not-a-referral"}
 EVENT = "operator"
@@ -23,7 +23,7 @@ def enabled() -> bool:
 
 
 def _intake_module() -> Any:
-    spec = importlib.util.spec_from_file_location("referralpartner_intake_check", INTAKE_SCRIPT)
+    spec = importlib.util.spec_from_file_location("referrer_intake_check", INTAKE_SCRIPT)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

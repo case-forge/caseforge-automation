@@ -6,7 +6,7 @@ import { WindowActions } from "./WindowActions";
 import { useWindowLayer } from "@/lib/windowPins";
 import { clampBox, sameBox } from "@/lib/windowFit";
 import { useViewportKey } from "@/lib/useViewportKey";
-import { flightVector } from "@/lib/demoDock";
+import { flightVector } from "@/lib/minimisedTabs";
 import { RESIZE_EDGES, demoWindows, headerBottom, resizeBox, viewportWidth } from "@/lib/demoWindows";
 import { attachDrag, attachHeadingChrome } from "@/lib/windowChrome";
 import type { DemoWindow } from "@/lib/demoWindows";
@@ -33,11 +33,11 @@ function DemoWindowView({ win, parts }: { win: DemoWindow; parts: GameParts | nu
 
   const viewportKey = useViewportKey();
   useEffect(() => {
-    if (win.minimised || win.maximised) return;
+    if (win.minimised) return;
     const fit = clampBox(win, { w: viewportWidth(), h: window.innerHeight, top: headerBottom() });
     if (!sameBox(fit, win)) demoWindows.patch(win.id, fit);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [win.minimised, win.maximised, viewportKey]);
+  }, [win.minimised, viewportKey]);
   useEffect(() => {
     const body = bodyRef.current;
     if (part && body && part.parentElement !== body) body.appendChild(part);
@@ -57,17 +57,12 @@ function DemoWindowView({ win, parts }: { win: DemoWindow; parts: GameParts | nu
     }
   }, [part, heading, win.id, win.open]);
 
-  const vpSize = typeof window === "undefined" ? { w: 1200, h: 800 } : { w: viewportWidth(), h: window.innerHeight, top: headerBottom() };
-  const centre = win.maximised ? { x: vpSize.w / 2, y: vpSize.h / 2 } : { x: win.x + win.w / 2, y: win.y + win.h / 2 };
-  const flight = flightVector(centre, win.side, win.slot, vpSize);
-  const away = { "--away-x": `${flight.x}px`, "--away-y": `${flight.y}px` } as React.CSSProperties;
-  const style = win.maximised
-    ? { zIndex: zIndex ?? 900 + win.z, top: headerBottom(), ...away }
-    : { left: win.x, top: win.y, width: win.w, height: win.h, zIndex: zIndex ?? 900 + win.z, ...away };
+  const flight = flightVector({ x: win.x + win.w / 2, y: win.y + win.h / 2 }, typeof window === "undefined" ? 800 : window.innerHeight);
+  const style = { left: win.x, top: win.y, width: win.w, height: win.h, zIndex: zIndex ?? 900 + win.z, "--away-x": `${flight.x}px`, "--away-y": `${flight.y}px` } as React.CSSProperties;
 
   return (
     <section
-      className={`fw fw-layer-${layer}${pinned ? " fw-pinned" : ""}${win.maximised ? " fw-max" : ""}${win.minimised ? " fw-away" : ""}`}
+      className={`fw fw-layer-${layer}${pinned ? " fw-pinned" : ""}${win.minimised ? " fw-away" : ""}`}
       data-window-id={win.id}
       style={style}
       aria-hidden={win.minimised}
@@ -84,7 +79,7 @@ function DemoWindowView({ win, parts }: { win: DemoWindow; parts: GameParts | nu
       <div className="demo-window-body demo-game" ref={bodyRef}>
         {!parts && <p className="demo-window-loading">Loading the demo…</p>}
       </div>
-      {!win.maximised && !pinned &&
+      {!pinned &&
         RESIZE_EDGES.map((edge) => (
           <div
             key={edge}
@@ -97,7 +92,7 @@ function DemoWindowView({ win, parts }: { win: DemoWindow; parts: GameParts | nu
             }}
             onPointerMove={(event) => {
               const g = grip.current;
-              if (g) demoWindows.patch(win.id, { ...resizeBox(edge, g, event.clientX - g.px, event.clientY - g.py), snapPrev: null });
+              if (g) demoWindows.patch(win.id, { ...resizeBox(edge, g, event.clientX - g.px, event.clientY - g.py) });
             }}
             onPointerUp={() => {
               grip.current = null;

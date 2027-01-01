@@ -67,6 +67,23 @@ export function draftLinkText(item: TodayItem): string {
   return label ? `Open draft, ${label}` : "Open draft";
 }
 
+const NAMED = 3;
+
+export function draftWarnings(item: TodayItem): string[] {
+  const check = item.check as { to_finish?: { where: string; what: string }[]; unread?: string[]; checking?: boolean; marked?: boolean } | undefined;
+  if (!check || typeof check !== "object") return [];
+  const found = new Map<string, string[]>();
+  for (const { where, what } of check.to_finish ?? []) found.set(where, [...(found.get(where) ?? []), what]);
+  const places = [...found].map(([where, what]) => `${what.join(", ")} in the ${where === "email" || where === "subject" ? where : `attachment ${where}`}`);
+  const more = places.length - NAMED;
+  const lines: string[] = [];
+  if (places.length) lines.push(`Not ready to send. Still to fill in: ${places.slice(0, NAMED).join("; ")}${more > 0 ? `; and ${more} more` : ""}.`);
+  if (check.marked) lines.push(`Before sending, delete the "NOT READY TO SEND" warning from the subject and the top of the email.`);
+  if (check.unread?.length) lines.push(`Could not check ${check.unread.join(", ")}. Open it before sending.`);
+  if (check.checking) lines.push("Still checking the attachments. Refresh in a minute.");
+  return lines;
+}
+
 export function safeLink(value: unknown): string | null {
   return typeof value === "string" && /^https:\/\//i.test(value) ? value : null;
 }

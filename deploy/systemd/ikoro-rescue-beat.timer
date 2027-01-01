@@ -1,0 +1,11 @@
+[Unit]
+Description=Report to the rescue page every minute
+
+[Timer]
+OnCalendar=*:*:33
+AccuracySec=1s
+Persistent=false
+Unit=ikoro-rescue-beat.service
+
+[Install]
+WantedBy=timers.target

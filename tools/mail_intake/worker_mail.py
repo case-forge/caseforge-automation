@@ -5,10 +5,11 @@ import os
 from pathlib import Path
 from typing import Any
 
+import firm_profile
 import ops_db
 from agents import job_queue
 
-FIRM_DOMAINS = ("example.org",)
+FIRM_DOMAINS = firm_profile.load_base_profile().mail_domains
 DEFAULT_MAX_AGE_DAYS = 3
 _CASEWORK_DDL = """
 CREATE TABLE IF NOT EXISTS matter_casework (

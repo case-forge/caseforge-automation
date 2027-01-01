@@ -72,8 +72,7 @@
 .teasers-tabs { order: 2; flex-basis: 100%; flex-wrap: nowrap; padding-inline: calc(var(--radius-sm) + 10px); margin-bottom: -2px; position: relative; z-index: 2; }
 @media (max-width: 640px) {
 
-  .teasers-tabs { gap: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-top: var(--sp-2); padding-inline: var(--sp-3); }
-  .teasers-tabs::-webkit-scrollbar { display: none; }
+  .teasers-tabs { gap: 0; overflow-x: auto; overflow-y: hidden; padding-top: var(--sp-2); padding-inline: var(--sp-3); }
   .front-tab { font-size: var(--fs-label); padding-inline: var(--sp-2); gap: var(--sp-1); }
 
   .front-tab .view-tab-icon { display: none; }

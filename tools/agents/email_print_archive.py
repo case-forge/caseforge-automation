@@ -32,6 +32,7 @@ import firm_profile
 import name_match
 from sql.client_name_resolver import surname_matches_within_one_edit
 from graph_mail_safe_ops import GraphClient, GraphError, _must, set_message_hidden_state
+from graph_mail_safe_ops import extract_message_id_from_notification
 from billing import ledger as billing_ledger
 from agents import attachment_duplicate_guard
 from agents import court_attachment_rules
@@ -40,6 +41,7 @@ import email_pdf_label
 from field_shapes import is_unknown_placeholder
 import csv_safe
 import graph_files
+destination_exists = graph_files.exists
 from monitoring import folder_lint
 import ops_db
 from onboarding.casework_permissions import root_allows_casework
@@ -2325,16 +2327,6 @@ def _attachment_notes(decisions: dict[int, dict[str, Any]]) -> tuple[list[dict[s
     return listed, "; ".join(bits)
 
 
-def destination_exists(destination: str, access_token: str) -> bool:
-    try:
-        graph_files.metadata(destination, access_token=access_token)
-        return True
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            return False
-        raise
-
-
 def allocate_destination(destination: str, access_token: str) -> str:
     path = normalise_graph_path(destination)
     if not destination_exists(path, access_token):
@@ -3228,17 +3220,6 @@ def run_daemon(args: Any) -> dict[str, Any]:
         if int(getattr(args, "max_loops", 0) or 0) and completed >= int(getattr(args, "max_loops", 0) or 0):
             return {"loops": completed, "last": last}
         time.sleep(max(5, int(getattr(args, "poll_seconds", 60) or 60)))
-
-
-def extract_message_id_from_notification(notification: dict[str, Any]) -> str:
-    resource_data = notification.get("resourceData") or {}
-    if isinstance(resource_data, dict) and resource_data.get("id"):
-        return str(resource_data.get("id") or "").strip()
-    resource = str(notification.get("resource") or "").strip()
-    match = re.search(r"/messages(?:\('([^']+)'\)|/([^/?]+))", resource, flags=re.IGNORECASE)
-    if not match:
-        return ""
-    return urllib.parse.unquote(match.group(1) or match.group(2) or "").strip()
 
 
 def enqueue_webhook_notification(notification: dict[str, Any], args: Any) -> dict[str, Any]:

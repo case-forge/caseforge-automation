@@ -90,6 +90,15 @@
   }
 }
 
+.today-draft-warning {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-bottom: var(--sp-2);
+  color: var(--error-fg);
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+}
+
 .today-progress-row {
   flex: 1 1 100%;
   padding-bottom: var(--sp-2);

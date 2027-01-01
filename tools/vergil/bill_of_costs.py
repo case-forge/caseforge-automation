@@ -13,8 +13,7 @@ if str(TOOLS_DIR) not in sys.path:
 from billing import billing_items
 
 
-def clean_text(value: Any) -> str:
-    return str(value or "").strip()
+from text_clean import strip_text as clean_text
 
 
 _PARTY_LINES = (

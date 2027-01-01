@@ -236,3 +236,13 @@ del { background: #fecaca; color: #7f1d1d; border-radius: 3px; padding: 0 2px; }
 
 .finish-only .boxes .b-amend, .finish-only .boxes .infobox { grid-column: 2; }
 @media (max-width: 560px) { .finish-only .boxes .b-amend, .finish-only .boxes .infobox { grid-column: 1; } }
+
+.bugs, .bugs-frame {
+  --r: 10px;
+  clip-path: shape(evenodd from -200vmax -200vmax, hline to calc(100% + 200vmax), vline to calc(100% + 200vmax), hline to -200vmax, close,
+    move to calc(100% - var(--r)) 0, hline to 100%, vline to var(--r), arc to calc(100% - var(--r)) 0 of var(--r), close,
+    move to 100% calc(100% - var(--r)), vline to 100%, hline to calc(100% - var(--r)), arc to 100% calc(100% - var(--r)) of var(--r), close,
+    move to var(--r) 100%, hline to 0, vline to calc(100% - var(--r)), arc to var(--r) 100% of var(--r), close,
+    move to 0 var(--r), vline to 0, hline to var(--r), arc to 0 var(--r) of var(--r), close);
+}
+.bugs-frame { --r: 6px; }

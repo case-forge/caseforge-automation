@@ -131,7 +131,8 @@ Apache-2.0 (project licence)
 ISC Licence (icons)
   Lucide (ISC; the interface icons of the client viewer, the chat app and the amend page, as
   SVG elements in each product's lib/lucideIconNodes.ts, generated from
-  lucide-static by tools/web/gen_lucide_icons.mjs)
+  lucide-static by tools/web/gen_lucide_icons.mjs; and the six animals of the
+  demo, in products/training-engine/public/app.js)
                                 https://github.com/lucide-icons/lucide
 
 SIL Open Font Licence 1.1 (typeface)

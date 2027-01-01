@@ -13,8 +13,7 @@ if str(TOOLS_DIR) not in sys.path:
 import clientdb_sql
 
 
-def clean_text(value: Any) -> str:
-    return str(value or "").strip()
+from text_clean import strip_text as clean_text
 
 
 def sibling_matter_ids(matter_id: str) -> list[str]:

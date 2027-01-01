@@ -1,7 +1,7 @@
 
 import { NextRequest } from "next/server";
 import { resolveIdentityForRoute } from "@/lib/accessIdentity";
-import { hubPostJson, isStubMode } from "@/lib/hubProxy";
+import { hubPostJson, isStubMode, readJsonObject } from "@/lib/hubProxy";
 import { STUB_MISSED_REFERRALS } from "@/lib/stubClients";
 import { refuseCrossSiteWrite } from "@/lib/writeGuard";
 
@@ -13,12 +13,7 @@ export async function POST(request: NextRequest): Promise<Response> {
   const { rejection, remoteUser } = await resolveIdentityForRoute(request.headers);
   if (rejection) return rejection;
 
-  let payload: Record<string, unknown> = {};
-  try {
-    payload = await request.json();
-  } catch {
-    payload = {};
-  }
+  const payload = (await readJsonObject(request)) ?? {};
   const name = String(payload.name ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
 
   if (isStubMode()) {

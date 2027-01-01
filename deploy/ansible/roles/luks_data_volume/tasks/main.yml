@@ -360,7 +360,8 @@
           {{ luks_data_volume_telemetry_dir_entries.matched | default(0) }} entries.
           This role will not delete it. Merge it onto
           {{ luks_data_volume_mount_path }}/telemetry and move the leftovers aside
-          (docs/2026-10-02-telemetry-luks-cutover.md), then re-run with --tags luks.
+          (docs/2026-10-02-telemetry-luks-cutover.md in the caseforge-archive repository),
+          then re-run with --tags luks.
       when:
         - luks_data_volume_telemetry_is_real_dir | bool
         - (luks_data_volume_telemetry_dir_entries.matched | default(0) | int) > 0

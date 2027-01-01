@@ -36,7 +36,7 @@ describe("proxyGame", () => {
     for (const parts of [["app.js"], ["api", "state"], ["api", "version"], undefined]) {
       expect((await proxyGame(req("/training/" + (parts ?? []).join("/")), parts)).status).toBe(200);
     }
-    for (const parts of [["api", "clients"], ["..", "etc"], ["server.mjs"], ["engine", "engine.gen.js"], ["a%2Fb"], ["api/state"]]) {
+    for (const parts of [["api", "clients"], ["..", "etc"], ["server.mjs"], ["engine", "engine.js"], ["a%2Fb"], ["api/state"]]) {
       expect((await proxyGame(req("/training/x"), parts)).status).toBe(404);
     }
     expect(f).toHaveBeenCalledTimes(4);

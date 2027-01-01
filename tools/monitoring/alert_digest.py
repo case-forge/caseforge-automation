@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"The one morning Telegram message: what was held off the phone since the last digest."
+"The morning digest: what was held off the phone since the last one goes on the CRM to-do list."
 
 from __future__ import annotations
 
@@ -130,30 +130,27 @@ def build(rows: list[dict[str, Any]], since: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--dry-run", action="store_true", help="print the message, send nothing")
+    parser.add_argument("--dry-run", action="store_true", help="print the counts, write nothing")
     args = parser.parse_args(argv)
     now = dt.datetime.now(dt.timezone.utc)
     last = telegram_log.last_digest_utc()
     since = window_start(now, last)
-    rows = [r for r in telegram_log.held(since) if not last or r.get("sent_utc", "") > last]
+    rows = [r for r in telegram_log.held(since) if r.get("kind") != "digest" and (not last or r.get("sent_utc", "") > last)]
     text = build(rows, since)
     if not text:
-        print("alert_digest: nothing held; nothing sent")
+        print("alert_digest: nothing held; nothing written")
         return 0
     if args.dry_run:
         print(text)
         return 0
     try:
-        add_todos(rows, now.date().isoformat())
+        added = add_todos(rows, now.date().isoformat())
     except Exception as exc:
         print(f"alert_digest: to-do list not written ({type(exc).__name__})", file=sys.stderr)
-    from monitoring import telegram_secretary_alert
-
-    result = telegram_secretary_alert.send_ops_alert(text, route="page", kind="digest")
-    if result.get("sent"):
-        return 0
-    print(f"alert_digest: not sent ({result.get('reason')})", file=sys.stderr)
-    return 1
+        return 1
+    telegram_log.send(bot="counsel_ops", source="alert_digest.main", kind="digest", token="", chat_id="", text=text, route="board")
+    print(f"alert_digest: {added} added to the to-do list")
+    return 0
 
 
 if __name__ == "__main__":

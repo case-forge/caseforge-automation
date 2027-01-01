@@ -1,5 +1,5 @@
 {
-  "_about": "Where each Telegram message goes. Read by tools/monitoring/telegram_log.py for every send. Rules are tried in order; the first whose `source` (a part of the sender's module.function) and `match` (a regular expression on the text) both fit wins. Routes: `page` reaches the phone at once, at any hour; `digest` is held for the one morning message; `board` is logged for the system health page and never sent. The test for `page`: only the owner can act, acting now beats acting at 08:00, and the message says what to do.",
+  "_about": "Where each Telegram message goes. Read by tools/monitoring/telegram_log.py for every send. Rules are tried in order; the first whose `source` (a part of the sender's module.function) and `match` (a regular expression on the text) both fit wins. Routes: `page` reaches the phone at once, at any hour; `digest` is held until 08:00 on working days, then goes on the CRM to-do list and never to Telegram; `board` is logged for the system health page and never sent. The test for `page`: only the owner can act, acting now beats acting at 08:00, and the message says what to do.",
   "default": "digest",
   "routes": [
     {"match": "^CRITICAL:", "route": "page", "label": "critical"},
@@ -17,7 +17,7 @@
     {"source": "signin_watch", "route": "page", "label": "new sign-in"},
     {"source": "new_client_unsent_watch", "route": "page", "label": "new client pack not sent"},
     {"source": "malware_scan", "route": "page", "label": "malware found in a download"},
-    {"source": "alert_digest", "route": "page", "label": "morning digest"},
+    {"source": "alert_digest", "route": "board", "label": "morning digest"},
 
     {"source": "_court_reply_alert", "route": "digest", "label": "court replies waiting"},
     {"source": "_court_papers_unplaced_alert", "route": "digest", "label": "court papers on no matter"},

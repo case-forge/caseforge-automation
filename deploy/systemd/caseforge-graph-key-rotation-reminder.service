@@ -1,5 +1,5 @@
 [Unit]
-Description=Reminder: Graph Mail/Calendar/Files/To Do app secrets expire 2027-09-01
+Description=Reminder: the send gate's Graph secret expires 2027-11-12
 OnFailure=caseforge-failure-alert@%n.service
 
 [Service]
@@ -12,4 +12,4 @@ Environment=HOME=/root
 EnvironmentFile=-/root/caseforge-automation/.secrets/azure-sp-env
 Type=oneshot
 WorkingDirectory=/root/caseforge-automation
-ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/telegram_secretary_alert.py --critical "Graph app secrets (Mail, Calendar, Files, To Do) expire 2027-09-01 -- rotate now via the Entra portal (use production or the portal directly)."'
+ExecStart=/bin/bash -c 'exec /usr/bin/python3 tools/load_kv_secrets.py exec -- /usr/bin/python3 tools/monitoring/telegram_secretary_alert.py --critical "The send gate'\''s Graph secret (app Email Send API) expires 2027-11-12, and automatic emails stop then. Renew it in the Entra portal and store it in caseforge-send-kv-01."'

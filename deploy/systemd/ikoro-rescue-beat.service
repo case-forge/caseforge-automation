@@ -1,0 +1,16 @@
+[Unit]
+Description=Tell the rescue page what is working, and carry out a restart asked for there
+After=network-online.target
+OnFailure=caseforge-failure-alert@%n.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/caseforge-rescue.env
+ExecStart=/usr/bin/python3 /opt/caseforge-rescue/rescue_beat.py
+TimeoutStartSec=300
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

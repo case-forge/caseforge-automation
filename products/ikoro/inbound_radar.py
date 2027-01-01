@@ -4,10 +4,18 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import sys
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+TOOLS_DIR = REPO_ROOT / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+import firm_profile
+
+_REFERRER = firm_profile.load_profile().referrer_name()
 INTAKE_PATH = REPO_ROOT / "telemetry" / "referralpartner-intake" / "intake.jsonl"
 
 ALERT_STATUSES = {
@@ -19,9 +27,9 @@ ALERT_STATUSES = {
 QUIET_STATUSES = {"already-in-sql"}
 
 _STATUS_LABEL = {
-    "inserted": "New referrer referral",
-    "insert-failed": "referrer referral failed to record",
-    "name-extract-failed": "referrer referral needs manual name",
+    "inserted": f"New {_REFERRER} referral",
+    "insert-failed": f"{_REFERRER} referral failed to record",
+    "name-extract-failed": f"{_REFERRER} referral needs manual name",
     "returning-client-review": "Returning client — review",
 }
 

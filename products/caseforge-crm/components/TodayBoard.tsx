@@ -7,6 +7,7 @@ import { SameNameHint, SameNameSuffix } from "./SameNameLabel";
 import {
   asOf,
   draftLinkText,
+  draftWarnings,
   isStepTile,
   itemLine,
   stepLine,
@@ -94,6 +95,9 @@ export function TodayBoard({
                         {link.label} <IconExternalLink aria-hidden="true" />
                       </a>
                     )}
+                    {draftWarnings(item).map((line) => (
+                      <p key={line} className="today-draft-warning">{line}</p>
+                    ))}
                     {age && (
                       <div className="today-progress-row">
                         <span className="today-item-line">{[stepLine(age), asOf(item.checked_utc)].filter(Boolean).join(" · ")}</span>

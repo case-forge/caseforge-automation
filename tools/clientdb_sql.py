@@ -2329,6 +2329,28 @@ def _utc_now_iso() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
+def matters_by_party_surnames(client_surname: str, other_surname: str) -> list[dict]:
+    ours, theirs = str(client_surname or "").strip().lower(), str(other_surname or "").strip().lower()
+    if not ours or not theirs:
+        return []
+    _require_pyodbc()
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            SELECT m.matter_id AS matter_id, p.canonical_name AS client_name, mp.display_name AS other_party
+            FROM matters m
+            JOIN people p ON p.person_id = m.primary_person_id
+            JOIN matter_parties mp ON mp.matter_id = m.matter_id
+            WHERE lower(trim(COALESCE(mp.role, ''))) <> lower(trim(COALESCE(NULLIF(m.client_role, ''), 'Applicant')))
+              AND lower(p.canonical_name) LIKE ? AND lower(mp.display_name) LIKE ?
+            ORDER BY m.matter_id
+            """,
+            (f"%{ours}%", f"%{theirs}%"),
+        )
+        return _rows_as_dicts(cursor)
+
+
 def list_parties(matter_id: str) -> list[dict]:
     matter = str(matter_id or "").strip()
     if not matter:
