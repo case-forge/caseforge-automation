@@ -4,7 +4,15 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import sys
+from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
+
+_TOOLS = str(Path(__file__).resolve().parents[2] / "tools")
+if _TOOLS not in sys.path:
+    sys.path.insert(0, _TOOLS)
+
+from hearing_calendar import bank_holidays
 
 
 OBLIGATION_TYPES: dict[str, str] = {
@@ -26,32 +34,7 @@ OBLIGATION_THRESHOLDS: dict[str, dict[str, int]] = {
 RED_AGE_MULTIPLIER = 2
 RED_HEARING_WD = 3
 
-BANK_HOLIDAYS: set[dt.date] = {
-    dt.date(2026, 1, 1),
-    dt.date(2026, 4, 3),
-    dt.date(2026, 4, 6),
-    dt.date(2026, 5, 4),
-    dt.date(2026, 5, 25),
-    dt.date(2026, 8, 31),
-    dt.date(2026, 12, 25),
-    dt.date(2026, 12, 28),
-    dt.date(2027, 1, 1),
-    dt.date(2027, 3, 26),
-    dt.date(2027, 3, 29),
-    dt.date(2027, 5, 3),
-    dt.date(2027, 5, 31),
-    dt.date(2027, 8, 30),
-    dt.date(2027, 12, 27),
-    dt.date(2027, 12, 28),
-    dt.date(2028, 1, 3),
-    dt.date(2028, 4, 14),
-    dt.date(2028, 4, 17),
-    dt.date(2028, 5, 1),
-    dt.date(2028, 5, 29),
-    dt.date(2028, 8, 28),
-    dt.date(2028, 12, 25),
-    dt.date(2028, 12, 26),
-}
+BANK_HOLIDAYS: set[dt.date] = {dt.date.fromisoformat(day) for day in bank_holidays.holidays()}
 
 _NONE_TOKENS = {"", "none", "n/a", "na", "tbc", "-", "unknown", "no order", "none yet"}
 _DATE_RE = re.compile(
